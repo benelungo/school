@@ -902,6 +902,9 @@ button[aria-pressed="true"]{background:var(--pen);border-color:var(--pen);color:
 #bar #next:hover{background:color-mix(in srgb,var(--pen) 86%,var(--ink))}
 #bar button[aria-pressed="true"]{background:var(--pen);color:var(--on-pen)}
 #bar .mini{padding:9px 11px;font-size:16px}
+/* B12 · «низ під перо»: лишається шапка слайда, решта невидима (верстка не стрибає) */
+:root[data-low="1"] .slide.on>:not(.modes):not(.eyebrow):not(h1):not(h2):not(.cond):not(.rem):not(.lede):not(.prm):not(.timerslot){visibility:hidden!important}
+:root[data-low="1"] .slide.on>*:not(.modes):not(.eyebrow):not(h1):not(h2):not(.cond):not(.rem):not(.lede):not(.prm):not(.timerslot) *{visibility:hidden!important}
 .ico{display:block;width:20px;height:20px;fill:none!important;stroke:currentColor!important;stroke-width:2.1;
   stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 .ico *{fill:none!important;stroke:currentColor!important;vector-effect:none}

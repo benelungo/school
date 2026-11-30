@@ -140,7 +140,8 @@ var ICO = {
   erase:'<path d="m7 21-4.3-4.3a1 1 0 0 1 0-1.4l9.6-9.6a1 1 0 0 1 1.4 0l5.6 5.6a1 1 0 0 1 0 1.4L11 21"/><path d="M22 21H7M5 11l9 9"/>',
   laser:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>',
   clear:'<path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v5M14 11v5"/>',
-  done:'<path d="M20 6 9 17l-5-5"/>'
+  done:'<path d="M20 6 9 17l-5-5"/>',
+  low:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 8h10M7 11.5h6"/><path d="M3 15h2M8 15h2M13 15h2M18 15h3"/>'
 };
 function ico(n){ return '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">' + ICO[n] + '</svg>'; }
 var rail = $('#rail'), count = $('#count'), tip = $('#tip');
@@ -152,6 +153,7 @@ if(bar){
   extra.innerHTML =
     '<button id="btnOv"  type="button" title="Огляд слайдів (O)" aria-label="Огляд слайдів" class="mini">' + ico('ov') + '</button>' +
     '<button id="btnInk" type="button" title="Малювати (D)" aria-label="Малювати" class="mini">' + ico('ink') + '</button>' +
+    '<button id="btnLow" type="button" title="Сховати низ слайда — місце писати пером (H)" aria-label="Сховати низ слайда" aria-pressed="false" class="mini">' + ico('low') + '</button>' +
     '<button id="btnTh"  type="button" title="Тема й колір (Y — світла / темна)" aria-label="Тема й колір" class="mini">' + ico('th') + '</button>' +
     '<button id="btnHelp" type="button" title="Клавіші (?)" aria-label="Клавіші й налаштування" class="mini">' + ico('help') + '</button>';
   bar.insertBefore(extra, fsb);
@@ -448,8 +450,20 @@ function applyState(i, revealAll){
   refit();
 }
 
+/* B12 · «низ під перо» (30.11.2026, вимога вчителя: «по натиску на кнопку має
+   приховуватись нижня частина змісту слайду, щоб я міг писати ручкою»). Кнопка на
+   панелі або H: на поточному слайді лишається шапка — чипи, eyebrow, заголовок,
+   умова, «Згадаймо», таймер; решта стає невидимою (visibility — верстка й масштаб
+   не стрибають, приховані кроки так само відкриваються пробілом). Перо вмикається
+   само. Перехід на інший слайд повертає зміст. */
+function setLow(v){
+  if(v) root.setAttribute('data-low','1'); else root.removeAttribute('data-low');
+  var b = $('#btnLow'); if(b) b.setAttribute('aria-pressed', String(!!v));
+  if(v && typeof inkMode !== 'undefined' && inkMode === 'off') setInk('pen');
+}
 function go(i, revealAll){
   if(i < 0 || i >= slides.length || i === cur) { if(i===cur){ paint(); } return; }
+  if(root.hasAttribute('data-low')) setLow(false);
   lesAuto();
   stopTick(); resetTimer(slides[cur]);
   var run = function(){ applyState(i, revealAll); };
@@ -1004,6 +1018,7 @@ help.innerHTML =
      '<span class="k"><kbd>Ctrl</kbd> <kbd>Z</kbd></span><span>скасувати останній штрих</span>' +
      '<span class="k"><kbd>C</kbd></span><span>стерти намальоване на слайді (Shift+C — у всьому деку)</span>' +
      '<span class="k"><kbd>B</kbd></span><span>затемнити екран — увага на вчителя</span>' +
+     '<span class="k"><kbd>H</kbd></span><span>сховати низ слайда (лишається умова) — місце писати пером; ще раз — повернути</span>' +
      '<span class="k"><kbd>F</kbd></span><span>на весь екран</span>' +
      '<span class="k"><kbd>Y</kbd></span><span>тема: світла / темна / як у системі; колір — кнопка ◐ на панелі</span>' +
      '<span class="k"><kbd>P</kbd></span><span>режим проєктора (чорне на білому)</span>' +
@@ -10517,6 +10532,7 @@ function bind(id,fn){ var b = $('#'+id); if(b) on(b,'click',function(e){ e.stopP
 bind('next',next); bind('prev',prev); bind('fs',fsToggle);
 bind('btnOv',toggleOv); bind('btnHelp',openHelp); bind('btnTh',toggleThPop);
 bind('btnInk',function(){ setInk(inkMode === 'off' ? 'pen' : 'off'); });
+bind('btnLow',function(){ setLow(!root.hasAttribute('data-low')); });
 
 var downXY = null;
 on(sheet,'pointerdown',function(e){ downXY = [e.clientX, e.clientY]; });
@@ -10561,6 +10577,7 @@ on(D,'keydown',function(e){
   else if(k === 'KeyC'){ e.preventDefault(); if(e.shiftKey) clearAllInk(); else clearInk(); }
   else if(k === 'KeyE'){ e.preventDefault(); setInk(inkMode === 'erase' ? 'pen' : 'erase'); }
   else if(k === 'KeyB'){ e.preventDefault(); toggleBlack(); }
+  else if(k === 'KeyH'){ e.preventDefault(); setLow(!root.hasAttribute('data-low')); }
   else if(k === 'KeyY'){ e.preventDefault(); cycleTheme(); }
   else if(k === 'KeyP'){ e.preventDefault(); toggleProj(); }
 });
