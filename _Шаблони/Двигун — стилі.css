@@ -671,6 +671,11 @@ table.cl td.op{color:var(--soft);padding-right:.25em;vertical-align:middle}
 .steps .st .dg{border-radius:var(--r-xs);transition:color .3s,background-color .3s}
 .steps .st.hide:not(.on) .dg{color:transparent!important;background-color:var(--soft);
   -webkit-text-fill-color:transparent}
+/* 30.11.2026, рішення вчителя після рецензії критиків: план теж не видно — у
+   нерозкритому кроці ховається весь вміст (знаки, букви, формула-план на кшталт
+   «AC = AD − CD»), лишається притьмарена картка з номером: клас бачить лише,
+   СКІЛЬКИ буде кроків. visibility, а не display — висота картки не стрибає. */
+.steps .st.hide:not(.on)>:not(.i){visibility:hidden}
 .steps .st.now{border-color:var(--pen);background:var(--pen-soft);transform:translateX(5px)}
 .steps .st .i{flex:none;width:1.75em;height:1.75em;border-radius:50%;display:grid;place-items:center;
   background:var(--edge);color:var(--ink);font-family:"JetBrains Mono",monospace;font-weight:700;
