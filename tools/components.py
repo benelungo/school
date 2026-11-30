@@ -168,7 +168,7 @@ ANIM = {
            "(data-neg — другий ряд номерів з кінця); зріз a[i:j:step] — вибрані шафки нумеруються по черзі, "
            "шафка j червоним пунктиром; + / * / in; sum, min, max; методи insert, remove, pop, count, index, "
            "clear — шафки зсуваються, номери праворуч підсвічуються, index відсутнього — ValueError",
-        коли="одновимірний масив, список у Python, індекс елемента, звернення a[i], зміна елемента, append, len, "
+        коли="сортування списку, sort, sort reverse, сортування вибором (data-ops='sel'), одновимірний масив, список у Python, індекс елемента, звернення a[i], зміна елемента, append, len, "
              "IndexError, цикл for i in range(n) по списку, сума / добуток елементів, трасування фрагмента програми, "
              "опрацювання списків, відʼємні індекси, зріз списку, найбільший / найменший елемент, sum min max, "
              "методи списку insert remove pop count index clear, операція in, скільки елементів більших за, вищих за, "
@@ -187,7 +187,7 @@ ANIM = {
                  'data-ops="for:max" (for:min) — пошук найбільшого  ·  data-neg data-ops="get:-1|get:-2"  ·  '
                  'data-wide data-ops="slice:2:6|slice:1:8:2|slice:9:5:-1|slice:::-1"  ·  '
                  'data-ops="plus:10,12|times:2|in:6|sum|min|max"  ·  '
-                 'data-ops="count:4|index:4|insert:1:3|remove:4|pop:2|pop|index:5|clear"'),
+                 'data-ops="count:4|index:4|insert:1:3|remove:4|pop:2|pop|index:5|clear|sort|sort:rev"'),
     ".typ": dict(
         що="змінні як коробки з наклейкою типу: зліва код, пробіл виконує рядок, праворуч від нього вивід Python; "
            "праворуч «памʼять» — кожна змінна коробкою з імʼям, значенням і наклейкою int / float / str / bool, "

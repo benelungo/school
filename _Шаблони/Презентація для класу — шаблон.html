@@ -3366,6 +3366,12 @@ h1{font-weight:700} h2{font-weight:650}
   <div class="box"><div class="arr" data-vals="2,4,6,8,4" data-ops="count:4|insert:1:3|remove:4|pop:2|index:5"></div></div>
 </section>
 
+<section class="slide" data-t="Сортування вибором" data-chapter="Нова тема">
+  <p class="eyebrow">Анімація</p>
+  <h2>Сортування списку <span class="mut">(.arr data-ops="sel"; sort, sort:rev)</span></h2>
+  <div class="box"><div class="arr" data-vals="8,3,6,1" data-ops="sel"></div></div>
+</section>
+
 <section class="slide" data-t="Двоє в дорозі" data-chapter="Нова тема">
   <p class="eyebrow">Анімація</p>
   <h2>Назустріч і в протилежні боки <span class="mut">(.vst data-mode="meet" / "apart")</span></h2>
@@ -13071,6 +13077,8 @@ $$('.ppt').forEach(function(box){
          in:3       print(3 in a) · sum / min / max — print(sum(a)) …
          insert:1:3 a.insert(1, 3) · remove:4 · pop:2 (x = a.pop(2)) · pop
          count:4    print(a.count(4)) · index:4 (немає — ValueError) · clear
+         sort · sort:rev  a.sort() / a.sort(reverse=True)
+         sel        сортування вибором: мінімум решти ↔ її перша шафка, крок за кроком
        Рядки без print — праворуч сірий коментар «# a = [...]».
        data-wide — код зверху, шафки під ним на всю ширину (довгий список).
        Цикл: один пробіл — одна шафка (стрілка i переходить, значення
@@ -13244,6 +13252,35 @@ $$('.arr').forEach(function(box){
     } else if(k === 'clear'){
       var CLL = lines.push(NM + '.clear()') - 1; n = 0;
       steps.push({ line: CLL, run: function(S){ S.a = []; S.note[CLL] = 1; S.out[CLL] = NM + ' = []'; S.say = 'clear прибирає всі шафки: список порожній, len(' + NM + ') = 0.'; }});
+    } else if(k === 'sort'){
+      var rv0 = p[1] === 'rev', SOL = lines.push(NM + '.sort(' + (rv0 ? 'reverse=True' : '') + ')') - 1;
+      steps.push({ line: SOL, run: function(S){
+        S.a.sort(function(x, y){ return rv0 ? y.v - x.v : x.v - y.v; });
+        S.mv = 0; S.note[SOL] = 1; S.out[SOL] = NM + ' = ' + lst(S.a);
+        S.say = 'sort переставляє елементи ' + (rv0 ? 'від найбільшого до найменшого (reverse=True — навпаки)' : 'від найменшого до найбільшого') +
+          '. Змінюється сам список ' + NM + '; номери шафок лишаються на місці.';
+      }});
+    } else if(k === 'sel'){                    /* сортування вибором: мінімум невідсортованої частини ↔ її перша шафка */
+      var sn = n, SF = lines.push('for i in range(' + (sn - 1) + '):') - 1;
+      var S1 = lines.push('    m = min(' + NM + '[i:])') - 1, S2 = lines.push('    k = ' + NM + '.index(m, i)') - 1;
+      var S3 = lines.push('    ' + NM + '[i], ' + NM + '[k] = ' + NM + '[k], ' + NM + '[i]') - 1, SP = lines.push('print(' + NM + ')') - 1;
+      var mnAt = function(a, i){ var b = i; for(var q = i; q < a.length; q++) if(a[q].v < a[b].v) b = q; return b; };
+      for(var js = 0; js < sn - 1; js++) (function(i){
+        steps.push({ line: S2, run: function(S){
+          var b = mnAt(S.a, i); S.ptr = i; S.hi = b;
+          S.say = 'i = ' + i + ': серед шафок від № ' + i + ' до кінця найменше — ' + F(S.a[b]) + ' (шафка № ' + b + ').';
+        }});
+        steps.push({ line: S3, run: function(S){
+          var b = mnAt(S.a, i), t = S.a[i], same = b === i; S.ptr = i; S.a[i] = S.a[b]; S.a[b] = t; S.chg = i;
+          S.note[S3] = 1; S.out[S3] = lst(S.a);
+          S.say = (same ? F(t) + ' уже на своєму місці — обмін нічого не змінив.' : 'Міняємо місцями шафки № ' + i + ' і № ' + b + '.') +
+            ' Шафка № ' + i + ' готова, її більше не чіпаємо.';
+        }});
+      })(js);
+      steps.push({ line: SP, run: function(S){
+        S.ptr = -1; S.sel = S.a.map(function(_, q){ return q; }); S.out[SP] = lst(S.a);
+        S.say = 'Вистачило ' + (sn - 1) + ' кроків на ' + sn + ' елементів: остання шафка стала на місце сама.';
+      }});
     } else if(k === 'for' && /^(max|min)$/.test(p[1])){
       var mm = p[1], big = mm === 'max', mvn = box.dataset.acc || 'm', mn = n, sg = big ? '>' : '<';
       var ML0 = lines.push(mvn + ' = ' + NM + '[0]') - 1, MLF = lines.push('for i in range(1, ' + mn + '):') - 1;
