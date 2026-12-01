@@ -1441,6 +1441,9 @@ dialog textarea{width:100%;min-height:150px;border:var(--bw) solid var(--edge);b
 .wrd .wd-b>b.wd-x{margin:0;color:inherit}
 .wrd .wd-x{display:inline-block;min-width:1em;text-align:center}
 .wrd .wd-a{border-bottom:3px solid #d0312d;line-height:1.1}
+.wrd .wd-pg.gm .wd-tx{padding:.8% 4%;font-size:1.12em;line-height:1.36}
+.wrd .gm .wd-ar p{margin:0;font-size:1em;line-height:1.36}
+.wrd .wd-mk{border-bottom:4px solid #0057b8;line-height:1.1}
 .wrd .asay{margin-top:clamp(6px,.9vw,12px);min-height:2.6em;text-align:center;font-size:clamp(12px,calc(1.5*var(--u)),18px);color:var(--ink)}
 /* C15 · .vang — вертикальні кути */
 .vang{display:flex;flex-wrap:wrap;gap:clamp(8px,2vw,20px);align-items:center}
@@ -2143,6 +2146,8 @@ dialog textarea{width:100%;min-height:150px;border:var(--bw) solid var(--edge);b
 .trkind text.tv{font:700 16px "JetBrains Mono",monospace;text-anchor:middle;fill:var(--ink)}
 .trkind text.tv.big{fill:var(--marker)}
 .trkind[data-mode] .tk{transition:opacity .3s}
+.trkind[data-mode^="iso"] .asay{flex:1 0 100%;text-align:center;font-size:clamp(14px,calc(1.8*var(--u)),22px);color:var(--ink)}
+.trkind .cp{fill:var(--sun-soft);fill-opacity:.7;stroke:var(--sun);stroke-width:4;stroke-linejoin:round;transition:opacity .3s}
 .trkind[data-mode] .tr-svg{flex:1 1 360px;max-width:min(100%,calc(52*var(--u)))}/*compat{*/@supports not ((width:min(1px,2px))){.trkind[data-mode] .tr-svg{max-width:100%}}/*}compat*/
 
 /* C46–C47 · коло й чотирикутник: .qinsc, .qcirc */

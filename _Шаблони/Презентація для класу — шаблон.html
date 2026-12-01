@@ -1472,6 +1472,9 @@ dialog textarea{width:100%;min-height:150px;border:var(--bw) solid var(--edge);b
 .wrd .wd-b>b.wd-x{margin:0;color:inherit}
 .wrd .wd-x{display:inline-block;min-width:1em;text-align:center}
 .wrd .wd-a{border-bottom:3px solid #d0312d;line-height:1.1}
+.wrd .wd-pg.gm .wd-tx{padding:.8% 4%;font-size:1.12em;line-height:1.36}
+.wrd .gm .wd-ar p{margin:0;font-size:1em;line-height:1.36}
+.wrd .wd-mk{border-bottom:4px solid #0057b8;line-height:1.1}
 .wrd .asay{margin-top:clamp(6px,.9vw,12px);min-height:2.6em;text-align:center;font-size:clamp(12px,calc(1.5*var(--u)),18px);color:var(--ink)}/*compat{*/@supports not ((width:clamp(1px,2px,3px))){.wrd .asay{margin-top:6px;font-size:12px}}/*}compat*/
 /* C15 · .vang — вертикальні кути */
 .vang{display:flex;flex-wrap:wrap;gap:clamp(8px,2vw,20px);align-items:center}/*compat{*/@supports not ((width:clamp(1px,2px,3px))){.vang{gap:8px}}/*}compat*//*compat{*/.no-fgap .vang>*{margin-right:8px;margin-bottom:8px}/*}compat*/
@@ -2174,6 +2177,8 @@ dialog textarea{width:100%;min-height:150px;border:var(--bw) solid var(--edge);b
 .trkind text.tv{font:700 16px "JetBrains Mono",monospace;text-anchor:middle;fill:var(--ink)}
 .trkind text.tv.big{fill:var(--marker)}
 .trkind[data-mode] .tk{transition:opacity .3s}
+.trkind[data-mode^="iso"] .asay{flex:1 0 100%;text-align:center;font-size:clamp(14px,calc(1.8*var(--u)),22px);color:var(--ink)}/*compat{*/@supports not ((width:clamp(1px,2px,3px))){.trkind[data-mode^="iso"] .asay{font-size:14px}}/*}compat*/
+.trkind .cp{fill:var(--sun-soft);fill-opacity:.7;stroke:var(--sun);stroke-width:4;stroke-linejoin:round;transition:opacity .3s}
 .trkind[data-mode] .tr-svg{flex:1 1 360px;max-width:min(100%,calc(52*var(--u)))}/*compat{*/@supports not ((width:min(1px,2px))){.trkind[data-mode] .tr-svg{max-width:100%}}/*}compat*/
 
 /* C46–C47 · коло й чотирикутник: .qinsc, .qcirc */
@@ -3781,6 +3786,18 @@ h1{font-weight:700} h2{font-weight:650}
   <h2>Види трикутника за сторонами <span class="mut">(.trkind data-mode="side" — анімація)</span></h2>
   <div class="modes"><span class="mode listen"><span class="dot"></span>слухаємо пояснення</span></div>
   <div class="trkind" data-mode="side"></div>
+</section>
+
+<section class="slide" data-t="Рівнобедрений трикутник: властивість" data-chapter="Нова тема">
+  <h2>Кути при основі рівні <span class="mut">(.trkind data-mode="iso" — анімація)</span></h2>
+  <div class="modes"><span class="mode listen"><span class="dot"></span>слухаємо пояснення</span></div>
+  <div class="trkind" data-mode="iso"></div>
+</section>
+
+<section class="slide" data-t="Рівнобедрений трикутник: ознака" data-chapter="Нова тема">
+  <h2>Ознака рівнобедреного трикутника <span class="mut">(.trkind data-mode="isot" — анімація)</span></h2>
+  <div class="modes"><span class="mode listen"><span class="dot"></span>слухаємо пояснення</span></div>
+  <div class="trkind" data-mode="isot"></div>
 </section>
 
 <section class="slide" data-t="Вписаний чотирикутник" data-chapter="Нова тема">
@@ -10056,6 +10073,7 @@ $$('.trkind').forEach(function(box){
      data-labels="A,B,C" — свої букви. Праворуч ознаки, як у трапеції.
    ───────────────────────────────────────────────────────────────────── */
 $$('.trkind[data-mode]').forEach(function(box){
+  if(/^iso/.test(box.dataset.mode)) return;
   var sd = box.dataset.mode === 'side';
   var L = (box.dataset.labels || 'A,B,C').split(',');
   var A = sd ? [110,230] : [80,210], B = sd ? [310,230] : [330,210];
@@ -10140,6 +10158,78 @@ $$('.trkind[data-mode]').forEach(function(box){
       paint(cur);
       if(k >= 1) ticks(f);
     }); }
+    fit();
+  };
+  box.__paint();
+});
+
+/* ─────────────────────────────────────────────────────────────────────
+   C42b · .trkind data-mode="iso" | "isot" — рівнобедрений трикутник: копія
+     перевертається навколо вертикалі й лягає на той самий трикутник.
+     <div class="trkind" data-mode="iso"></div> — властивість: AC = BC →
+       △ACB = △BCA за I ознакою → ∠A = ∠B.
+     <div class="trkind" data-mode="isot"></div> — ознака: ∠A = ∠B →
+       △ACB = △BCA за II ознакою → AC = BC.
+     data-labels="A,B,C" (C — вершина проти основи). Рядки праворуч
+     зʼявляються лише разом зі своїм кроком.
+   ───────────────────────────────────────────────────────────────────── */
+$$('.trkind[data-mode^="iso"]').forEach(function(box){
+  var inv = box.dataset.mode === 'isot';
+  var L = (box.dataset.labels || 'A,B,C').split(','), a = L[0], b = L[1], c = L[2];
+  var A = [110,230], B = [310,230], C = [210,64], X = 210;
+  var ANG = '∠' + a + ' = ∠' + b, SID = a + c + ' = ' + b + c;
+  var T1 = '△' + a + c + b + ' = △' + b + c + a;
+  var ST = inv ? [
+    {p: ANG, say: 'Дано трикутник, у якого ' + ANG + '. Сторони поки не порівнюємо — саме це й доводимо.'},
+    {p: a + b + ' — спільна сторона', say: 'Беремо копію трикутника й перевертаємо її: ' + a + ' лягає на ' + b + ', а ' + b + ' — на ' + a + '. Сторона ' + a + b + ' лягла сама на себе.'},
+    {p: T1 + ' — за II ознакою', say: 'Сторона і два прилеглі кути рівні: трикутник дорівнює своїй перевернутій копії.'},
+    {p: SID, say: 'Відповідні сторони рівних трикутників рівні: ' + SID + '. Трикутник рівнобедрений.'}
+  ] : [
+    {p: SID, say: 'Трикутник рівнобедрений: ' + SID + ', основа — ' + a + b + '.'},
+    {p: '∠' + c + ' — спільний', say: 'Беремо копію трикутника й перевертаємо її: ' + c + a + ' лягає на ' + c + b + ', ' + c + b + ' — на ' + c + a + '. Кут ' + c + ' лишився на місці.'},
+    {p: T1 + ' — за I ознакою', say: 'Дві сторони й кут між ними рівні: трикутник дорівнює своїй перевернутій копії.'},
+    {p: ANG, say: 'Кут ' + a + ' ліг на кут ' + b + ': відповідні кути рівних трикутників. ' + ANG + '.'}
+  ];
+  box.textContent = '';
+  var s = trSvg(box, '50 22 320 250', inv ? 'Ознака рівнобедреного трикутника' : 'Властивість кутів рівнобедреного трикутника');
+  s.__n('polygon', {'class':'sh', points: trPts([A, B, C])});
+  var copy = s.__n('polygon', {'class':'cp'});
+  var tk = [s.__n('line', {'class':'tk'}), s.__n('line', {'class':'tk'})];
+  trTick(tk[0], A, C); trTick(tk[1], B, C);
+  var arc = [[A, B, C], [B, C, A]].map(function(t){
+    return s.__n('path', {'class':'ta big', d: qcAng(t[0], t[1], t[2], 34, 50).d});
+  });
+  var ac = s.__n('path', {'class':'ta', d: qcAng(C, A, B, 34, 50).d});
+  var ab = s.__n('line', {'class':'bs'}); qcLine(ab, A, B);
+  [[a, 92, 248], [b, 328, 248], [c, 210, 52]].forEach(function(t){
+    var e = s.__n('text', {'class':'lb', x: t[1], y: t[2]}); e.textContent = t[0];
+  });
+  var list = el('ul', 'tr-prop');
+  list.innerHTML = ST.map(function(t){ return '<li><b>·</b><span>' + t.p + '</span></li>'; }).join('');
+  box.appendChild(list);
+  var pr = $$('li', list), say = asay(box);
+  var marks = el('div', 'hmk');
+  marks.innerHTML = new Array(ST.length).join('<i class="hide"></i>');
+  box.appendChild(marks);
+  function flip(k){ copy.setAttribute('points', trPts([A, B, C].map(function(p){ return [X + (p[0] - X)*k, p[1]]; }))); }
+  box.__at = -1;
+  box.__paint = function(){
+    var st = trStep(marks, ST.length);
+    if(st === box.__at) return;
+    var was = box.__at; box.__at = st;
+    pr.forEach(function(li, i){
+      li.classList.toggle('on', i <= st); $('b', li).textContent = i <= st ? '✓' : '·';
+      $('span', li).style.visibility = i <= st ? 'visible' : 'hidden';
+    });
+    var sides = inv ? st >= 3 : true, ang = inv ? true : st >= 3;
+    tk.forEach(function(t){ t.style.opacity = sides ? 1 : 0; });
+    arc.forEach(function(t){ t.style.opacity = ang ? 1 : 0; });
+    ac.style.opacity = !inv && st >= 1 ? 1 : 0;
+    ab.style.opacity = inv && st >= 1 ? 1 : 0;
+    copy.style.opacity = st >= 1 ? 1 : 0;
+    say.textContent = ST[st].say;
+    if(st >= 1 && was === 0) atween(box, 1, -1, 1300, flip);
+    else if(!(st === 2 && was === 1)) flip(st >= 1 ? -1 : 1);
     fit();
   };
   box.__paint();
@@ -13858,10 +13948,12 @@ $$('.eqop').forEach(function(box){
      <div class="wrd" data-mode="ex15"></div>  вправа 15 (§ 15) точно за підручником: текст
        Arial 10; 1-й абзац Arial 12 К червоний; 2-й Times New Roman 14 П; 3-й 14 Ж,
        інтервал «Ущільнений» 0,8 пт (Ctrl + D → «Додатково»).
+     <div class="wrd" data-mode="gimn" data-part="paste"></div>  ПР № 4 (Гімн України): paste — вставити
+       з буфера й розкласти рядки по абзацах; song — куплет (Calibri 30, Ж, жовтий на синьому).
    ───────────────────────────────────────────────────────────────────── */
 $$('.wrd').forEach(function(box){
-  var md = /^(new|page|save|open|sel|clip|edit|fmt|ex15)$/.test(box.dataset.mode || '') ? box.dataset.mode : 'new';
-  var RICH = /^(sel|clip|edit|fmt|ex15)$/.test(md);
+  var md = /^(new|page|save|open|sel|clip|edit|fmt|ex15|gimn)$/.test(box.dataset.mode || '') ? box.dataset.mode : 'new';
+  var RICH = /^(sel|clip|edit|fmt|ex15|gimn)$/.test(md);
   /* data-text="" — без абзаців: у режимі new лише створити документ */
   var TXT = String(box.hasAttribute('data-text') ? box.dataset.text : 'Тарас Шевченко|учень 5-З класу|Ліцей № 1').split('|').filter(function(t){ return t.trim(); });
   var NAME = box.dataset.name || 'Вправа 14', FOLD = box.dataset.folder || '5-З Шевченко';
@@ -13943,6 +14035,26 @@ $$('.wrd').forEach(function(box){
       P.push({html: line(w1[3], 0, w2[3], 0, w3[1], 1), kb: '', ms: 'клацнути', say: 'Неправильний символ: «о» замість «е». Ставимо курсор перед ним…'});
       P.push({html: line(w1[3], 0, w2[3], 0, w3[2], 1), ms: '', kb: 'Delete', say: '…Delete — видаляємо неправильний символ…'});
       P.push({html: line(w1[3], 0, w2[3], 0, w3[3], 0), kb: 'е', say: '…і набираємо правильний «е». Помилок немає — червона хвиля зникла.'});
+    } else if(md === 'gimn'){
+      var GM = ['Ще не вмерла України і слава, і воля,', 'Ще нам, браття молодії, усміхнеться доля.', 'Згинуть наші воріженьки, як роса на сонці.', 'Запануєм і ми, браття, у своїй сторонці.', 'Приспів:', 'Душу й тіло ми положим за нашу свободу,', 'І покажем, що ми, браття, козацького роду.'];
+      var Z0 = 'font-size:' + (box.dataset.part !== 'song' ? '1.02em' : '.9em'), gr = GM.map(function(t){ return all(t, '', Z0); });
+      if(box.dataset.part !== 'song'){
+        var v1 = GM[0] + ' ' + GM[1], v2 = GM[2] + ' ' + GM[3], v3 = GM[5] + ' ' + GM[6];
+        var lump = function(t){ return all(t, '', Z0); };
+        P.push({html: [CUR], clip: 'текст Гімну', say: 'Текст Гімну знайшли в браузері, виділили й натиснули Ctrl + C — він у буфері обміну. У Word створили порожній документ.'});
+        P.push({html: [lump(v1), lump(v2), lump(GM[4]), lump(v3) + CUR], kb: 'Ctrl + V', hot: 'paste', say: 'Вставити — Ctrl + V. Рядки злиплися: по два в одному абзаці. А за умовою кожен рядок — окремий абзац.'});
+        P.push({html: [gr[0], CUR + gr[1], lump(v2), gr[4], lump(v3)], kb: 'Enter', hot: '', say: 'Курсор перед «Ще нам» → Enter: рядок став окремим абзацом.'});
+        P.push({html: gr.slice(), kb: '', say: 'Так само ще двічі: перед «Запануєм» і перед «І покажем». Тепер сім абзаців: чотири рядки куплета, слово «Приспів:» і два рядки приспіву.'});
+      } else {
+        var gs = function(css){ return GM.map(function(t, i){ return i < 4 ? all(t, 'wd-sel', css) : gr[i]; }); };
+        var G2 = 'font-size:1.1em', G3 = G2 + ';font-weight:800', G4 = G3 + ';color:#ffd500', G5 = G4 + ';background:#0057b8';
+        P.push({html: gr.slice(), say: 'Текст на місці. Оформлюємо куплет — перші чотири абзаци. З чого починаємо?'});
+        P.push({html: gs(Z0), ms: 'протягнути лівим полем', say: 'Виділяємо: протягуємо мишею лівим полем навпроти чотирьох рядків.'});
+        P.push({html: gs(G2), ms: '', hot: 'fs', font: 'Calibri', fs: '30', say: 'Шрифт уже Calibri. Розмір → 30: літери стали великі.'});
+        P.push({html: gs(G3), hot: 'b', say: 'Ж — жирний.'});
+        P.push({html: gs(G4), hot: 'col', say: 'Колір шрифту (літера А) → жовтий. На білому жовте майже не видно — далі буде тло.'});
+        P.push({html: GM.map(function(t, i){ return i < 4 ? all(t, '', G5) : gr[i]; }), hot: 'mk', say: 'Колір виділення тексту (маркер) → синій: це тло за літерами. Інтервал звичайний — його не змінюємо. Куплет готовий.'});
+      }
     } else if(md === 'ex15'){
       var AR = 'font-family:Arial,Helvetica,sans-serif', TN = 'font-family:\'Times New Roman\',Times,serif';
       var B0 = AR + ';font-size:.91em', Q1 = AR + ';font-size:1.09em', Q2 = Q1 + ';font-style:italic', Q3 = Q2 + ';color:#d0312d';
@@ -13997,7 +14109,7 @@ $$('.wrd').forEach(function(box){
   function rib(s){
     if(RICH) return '<div class="wd-g">' + B(s, 'paste', '<b>▤</b>Вставити') + '<span class="wd-col">' + B(s, 'cut', '✂ Вирізати') + B(s, 'copy', '❐ Копіювати') + '</span><small>Буфер обміну</small></div>'
       + '<div class="wd-g">' + B(s, 'font', E(s.font) + ' ▾', 'wd-in wd-fo') + B(s, 'fs', E(s.fs) + ' ▾', 'wd-in')
-      + B(s, 'b', '<b class="wd-x">Ж</b>') + B(s, 'i', '<i class="wd-x">К</i>') + B(s, 'u', '<u class="wd-x">П</u>') + B(s, 'col', '<span class="wd-x wd-a">А</span>') + '<small>Шрифт</small></div>';
+      + B(s, 'b', '<b class="wd-x">Ж</b>') + B(s, 'i', '<i class="wd-x">К</i>') + B(s, 'u', '<u class="wd-x">П</u>') + (md === 'gimn' ? B(s, 'mk', '<span class="wd-x wd-mk">✎</span>') : '') + B(s, 'col', '<span class="wd-x wd-a">А</span>') + '<small>Шрифт</small></div>';
     if(s.tab === 'layout') return '<div class="wd-g">' + B(s, 'mg', '<b>▣</b>Поля ▾') + B(s, 'or', '<b>▯</b>Орієнтація ▾') + B(s, 'size', '<b>▭</b>Розмір ▾') + '<small>Параметри сторінки</small></div>';
     if(s.tab === 'view') return '<div class="wd-g">' + B(s, 'zoom', '<b>⌕</b>Масштаб') + B(s, 'z100', '100 %') + B(s, 'one', '<b>▯</b>Одна сторінка') + B(s, 'fitw', '<b>↔</b>За шириною сторінки') + '<small>Масштаб</small></div>';
     return '<div class="wd-g">' + B(s, 'font', E(s.font) + ' ▾', 'wd-in wd-fo') + B(s, 'fs', E(s.fs) + ' ▾', 'wd-in') + '<span class="wd-bi"><b>Ж</b> <i>К</i> <u>П</u></span><small>Шрифт</small></div>'
@@ -14005,7 +14117,7 @@ $$('.wrd').forEach(function(box){
   }
   function page(s){
     var t = '';
-    if(s.html) return '<div class="wd-pg fit rich"><div class="wd-tx"><div class="wd-ar">' + s.html.map(function(h){ return '<p>' + h + '</p>'; }).join('') + '</div></div></div>';
+    if(s.html) return '<div class="wd-pg fit rich' + (md === 'gimn' ? ' gm' : '') + '"><div class="wd-tx"><div class="wd-ar">' + s.html.map(function(h){ return '<p>' + h + '</p>'; }).join('') + '</div></div></div>';
     for(var i = 0; i < s.lines; i++) t += '<p>' + E(TXT[i]) + '</p>';
     var st = (s.font !== 'Calibri' ? 'font-family:&quot;' + E(s.font) + '&quot;,Times,serif;' : '') + (s.fs !== '11' ? 'font-size:' + (Math.round(+s.fs / 11 * 100) / 100) + 'em' : '');
     return '<div class="wd-pg' + (s.a5 ? ' a5' : '') + (s.fit ? ' fit' : '') + '"><div class="wd-tx"><div class="wd-ar' + (s.mg ? ' mg' : '') + '"' + (st ? ' style="' + st + '"' : '') + '>'
