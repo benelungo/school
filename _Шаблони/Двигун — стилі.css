@@ -1444,6 +1444,26 @@ dialog textarea{width:100%;min-height:150px;border:var(--bw) solid var(--edge);b
 .wrd .wd-pg.gm .wd-tx{padding:.8% 4%;font-size:1.12em;line-height:1.36}
 .wrd .gm .wd-ar p{margin:0;font-size:1em;line-height:1.36}
 .wrd .wd-mk{border-bottom:4px solid #0057b8;line-height:1.1}
+/* .wrd par — абзаци: кнопки вирівнювання, ¶, лінійка з маркерами відступів */
+.wrd .wd-alg{display:inline-flex;flex-direction:column;justify-content:center;width:1.1em;height:1em;vertical-align:middle}
+.wrd .wd-alg i{display:block;height:2px;margin:1px 0;background:currentColor;width:100%}
+.wrd .wd-alg i:nth-child(even){width:60%}
+.wrd .wd-alg.c i{margin-left:auto;margin-right:auto}
+.wrd .wd-alg.r i{margin-left:auto}
+.wrd .wd-alg.j i:nth-child(even){width:100%}
+.wrd .wd-alg.j i:last-child{width:60%}
+.wrd .wd-pil{color:var(--pen);font-weight:700;margin-left:.1em}
+.wrd .wd-pg.par .wd-tx{font-size:1.05em;padding:2% 6%}
+.wrd .par .wd-ar p{margin:0 0 .3em;line-height:1.3;transition:padding .5s,text-indent .5s,margin .5s,line-height .5s}
+.wrd .wd-rul{position:relative;height:1.1em;margin-bottom:.45em;background:repeating-linear-gradient(90deg,var(--soft) 0 1px,transparent 1px 1em) bottom/100% 35% no-repeat,var(--paper);border:1px solid var(--edge)}
+.wrd .wd-rul i{position:absolute;width:0;height:0;margin-left:-.4em;border-left:.4em solid transparent;border-right:.4em solid transparent;transition:left .5s,right .5s}
+.wrd .wd-rul i.f{top:-.15em;border-top:.55em solid var(--pen)}
+.wrd .wd-rul i.l{bottom:-.15em;border-bottom:.55em solid var(--pen)}
+.wrd .wd-rul i.l::after{content:"";position:absolute;left:-.4em;top:.55em;width:.8em;height:.3em;background:var(--pen)}
+.wrd .wd-rul i.r{bottom:-.15em;margin-left:0;margin-right:-.4em;border-bottom:.55em solid var(--pen)}
+.wrd .wd-rul i.f.now{border-top-color:var(--marker)}
+.wrd .wd-rul i.l.now,.wrd .wd-rul i.r.now{border-bottom-color:var(--marker)}
+.wrd .wd-rul i.l.now::after{background:var(--marker)}
 .wrd .asay{margin-top:clamp(6px,.9vw,12px);min-height:2.6em;text-align:center;font-size:clamp(12px,calc(1.5*var(--u)),18px);color:var(--ink)}
 /* C15 · .vang — вертикальні кути */
 .vang{display:flex;flex-wrap:wrap;gap:clamp(8px,2vw,20px);align-items:center}

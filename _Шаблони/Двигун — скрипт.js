@@ -9877,12 +9877,14 @@ $$('.eqop').forEach(function(box){
      <div class="wrd" data-mode="ex15"></div>  вправа 15 (§ 15) точно за підручником: текст
        Arial 10; 1-й абзац Arial 12 К червоний; 2-й Times New Roman 14 П; 3-й 14 Ж,
        інтервал «Ущільнений» 0,8 пт (Ctrl + D → «Додатково»).
+     <div class="wrd" data-mode="par" data-part="align|ind|int"></div>  § 16: абзаци — ¶, вирівнювання (центр, праворуч, за шириною),
+                                              лінійка (перший рядок, лівий і правий відступ, виступ), вікно «Абзац», інтервали
      <div class="wrd" data-mode="gimn" data-part="paste"></div>  ПР № 4 (Гімн України): paste — вставити
        з буфера й розкласти рядки по абзацах; song — куплет (Calibri 30, Ж, жовтий на синьому).
    ───────────────────────────────────────────────────────────────────── */
 $$('.wrd').forEach(function(box){
-  var md = /^(new|page|save|open|sel|clip|edit|fmt|ex15|gimn)$/.test(box.dataset.mode || '') ? box.dataset.mode : 'new';
-  var RICH = /^(sel|clip|edit|fmt|ex15|gimn)$/.test(md);
+  var md = /^(new|page|save|open|sel|clip|edit|fmt|ex15|gimn|par)$/.test(box.dataset.mode || '') ? box.dataset.mode : 'new';
+  var RICH = /^(sel|clip|edit|fmt|ex15|gimn|par)$/.test(md);
   /* data-text="" — без абзаців: у режимі new лише створити документ */
   var TXT = String(box.hasAttribute('data-text') ? box.dataset.text : 'Тарас Шевченко|учень 5-З класу|Ліцей № 1').split('|').filter(function(t){ return t.trim(); });
   var NAME = box.dataset.name || 'Вправа 14', FOLD = box.dataset.folder || '5-З Шевченко';
@@ -9984,6 +9986,30 @@ $$('.wrd').forEach(function(box){
         P.push({html: gs(G4), hot: 'col', say: 'Колір шрифту (літера А) → жовтий. На білому жовте майже не видно — далі буде тло.'});
         P.push({html: GM.map(function(t, i){ return i < 4 ? all(t, '', G5) : gr[i]; }), hot: 'mk', say: 'Колір виділення тексту (маркер) → синій: це тло за літерами. Інтервал звичайний — його не змінюємо. Куплет готовий.'});
       }
+    } else if(md === 'par'){
+      /* § 16: властивості абзацу — вирівнювання, відступи (лінійка), інтервали; стиль <p> — у pst, лінійка — rul {f, l, r} в em */
+      var PT = ['Абзац — частина тексту від одного натискання Enter до наступного. Він може мати кілька рядків.',
+                'Рядки абзацу можна вирівняти за лівим краєм, по центру, за правим краєм або за шириною сторінки.',
+                'Відступи й інтервали роблять текст охайним. Їх задають для кожного абзацу окремо.'];
+      var pp = PT.map(E);
+      var c = function(i){ var r = pp.slice(); r[i] = CUR + r[i]; return r; };
+      var ind = function(f, l, r){ return 'padding-left:' + l + 'em;padding-right:' + r + 'em;text-indent:' + (f - l) + 'em'; };
+      base.pst = ['', '', '']; base.pil = 0; base.rul = null;
+      P.push({html: pp, say: 'Три абзаци. Де закінчується абзац? Там, де натиснули Enter.'});
+      P.push({hot: 'pil', pil: 1, say: 'Основне → кнопка ¶ «Відобразити всі знаки»: знак ¶ стоїть у кінці кожного абзацу. На друк він не виходить.'});
+      P.push({html: c(1), hot: '', ms: 'клацнути в абзаці', say: 'Щоб змінити властивості абзацу, досить поставити в нього курсор — виділяти не треба.'});
+      P.push({ms: '', hot: 'ac', pst: ['', 'text-align:center', ''], say: 'Вирівнювання «По центру»: кожен рядок посередині. Так оформлюють заголовки.'});
+      P.push({hot: 'ar', pst: ['', 'text-align:right', ''], say: '«За правим краєм»: рядки притиснуті праворуч. Так пишуть підпис або дату.'});
+      P.push({hot: 'aj', pst: ['', 'text-align:justify', ''], say: '«За шириною»: рядки рівні з обох боків — Word розтягує пропуски між словами. Останній рядок — як звичайно, ліворуч.'});
+      P.push({html: c(0), hot: '', rul: {f: 0, l: 0, r: 0}, ms: 'клацнути в абзаці', say: 'Курсор — у першому абзаці. Над текстом — лінійка (Вигляд → Лінійка). Її маркери показують відступи абзацу, де стоїть курсор.'});
+      P.push({hot: 'rf', ms: 'тягнемо верхній трикутник', rul: {f: 2, l: 0, r: 0}, pst: [ind(2, 0, 0), 'text-align:justify', ''], say: 'Верхній трикутник — відступ першого рядка: тягнемо праворуч — зсувається лише перший рядок («червоний рядок»).'});
+      P.push({html: c(2), hot: '', ms: 'клацнути в абзаці', rul: {f: 0, l: 0, r: 0}, say: 'Тепер третій абзац: у нього відступів ще немає — маркери біля полів.'});
+      P.push({hot: 'rl', ms: 'тягнемо нижній прямокутник', rul: {f: 2, l: 2, r: 0}, pst: [ind(2, 0, 0), 'text-align:justify', ind(2, 2, 0)], say: 'Нижній прямокутник — лівий відступ: увесь абзац відсувається від лівого поля.'});
+      P.push({hot: 'rr', ms: 'тягнемо правий трикутник', rul: {f: 2, l: 2, r: 3}, pst: [ind(2, 0, 0), 'text-align:justify', ind(2, 2, 3)], say: 'Трикутник праворуч — правий відступ: рядки закінчуються раніше, ніж поле.'});
+      P.push({hot: 'rf', ms: 'тягнемо верхній трикутник ліворуч', rul: {f: 0, l: 2, r: 3}, pst: [ind(2, 0, 0), 'text-align:justify', ind(0, 2, 3)], say: 'Виступ: перший рядок починається лівіше за інші. Відступ першого рядка — праворуч, виступ — ліворуч.'});
+      P.push({hot: '', ms: 'правою кнопкою → «Абзац…»', dlg: {k: 'par', hot: 'ind'}, say: 'Точно, у сантиметрах, — у вікні «Абзац» (значок у куті групи «Абзац» або правою кнопкою → «Абзац…»): відступ ліворуч, праворуч і перший рядок — відступ чи виступ.'});
+      P.push({ms: '', dlg: {k: 'par', hot: 'int'}, say: 'Там само — інтервали: перед абзацом і після нього (у пунктах, пт) та міжрядковий — між рядками абзацу. Далі «ОК».'});
+      P.push({html: c(1), dlg: null, rul: {f: 0, l: 0, r: 0}, pst: [ind(2, 0, 0), 'text-align:justify;margin:.6em 0 .3em;line-height:1.45', ind(0, 2, 3)], say: 'Другий абзац: інтервал перед — 12 пт, після — 6 пт, міжрядковий — множник 1,25. Проміжки між абзацами робимо так, а не порожніми Enter.'});
     } else if(md === 'ex15'){
       var AR = 'font-family:Arial,Helvetica,sans-serif', TN = 'font-family:\'Times New Roman\',Times,serif';
       var B0 = AR + ';font-size:.91em', Q1 = AR + ';font-size:1.09em', Q2 = Q1 + ';font-style:italic', Q3 = Q2 + ';color:#d0312d';
@@ -10027,6 +10053,8 @@ $$('.wrd').forEach(function(box){
   }
   var S = [], cur = base;
   P.forEach(function(p){ cur = Object.assign({}, cur, p); S.push(cur); });
+  /* par: data-part — частина послідовності (align 0–5 · ind 6–11 · int 12–14), стан накопичено з попередніх */
+  if(md === 'par' && /^(align|ind|int)$/.test(box.dataset.part || '')) S = box.dataset.part === 'align' ? S.slice(0, 6) : box.dataset.part === 'ind' ? S.slice(6, 12) : S.slice(11);
 
   function B(s, k, html, cls){
     return '<span class="wd-b' + (cls ? ' ' + cls : '') + (s.hot === k ? ' now' : '') + '">' + html + menu(s, k) + '</span>';
@@ -10036,6 +10064,11 @@ $$('.wrd').forEach(function(box){
     return '<span class="wd-menu">' + s.menu.it.map(function(t, i){ return '<i' + (i === s.menu.pick ? ' class="pk"' : '') + '>' + E(t) + '</i>'; }).join('') + '</span>';
   }
   function rib(s){
+    if(md === 'par'){
+      var al = function(k, a){ return B(s, k, '<span class="wd-x wd-alg ' + a + '"><i></i><i></i><i></i><i></i></span>'); };
+      return '<div class="wd-g">' + B(s, 'font', E(s.font) + ' ▾', 'wd-in wd-fo') + B(s, 'fs', E(s.fs) + ' ▾', 'wd-in') + '<small>Шрифт</small></div>'
+        + '<div class="wd-g">' + al('al', 'l') + al('ac', 'c') + al('ar', 'r') + al('aj', 'j') + B(s, 'pil', '<b class="wd-x">¶</b>') + '<small>Абзац ↘</small></div>';
+    }
     if(RICH) return '<div class="wd-g">' + B(s, 'paste', '<b>▤</b>Вставити') + '<span class="wd-col">' + B(s, 'cut', '✂ Вирізати') + B(s, 'copy', '❐ Копіювати') + '</span><small>Буфер обміну</small></div>'
       + '<div class="wd-g">' + B(s, 'font', E(s.font) + ' ▾', 'wd-in wd-fo') + B(s, 'fs', E(s.fs) + ' ▾', 'wd-in')
       + B(s, 'b', '<b class="wd-x">Ж</b>') + B(s, 'i', '<i class="wd-x">К</i>') + B(s, 'u', '<u class="wd-x">П</u>') + (md === 'gimn' ? B(s, 'mk', '<span class="wd-x wd-mk">✎</span>') : '') + B(s, 'col', '<span class="wd-x wd-a">А</span>') + '<small>Шрифт</small></div>';
@@ -10046,7 +10079,12 @@ $$('.wrd').forEach(function(box){
   }
   function page(s){
     var t = '';
-    if(s.html) return '<div class="wd-pg fit rich' + (md === 'gimn' ? ' gm' : '') + '"><div class="wd-tx"><div class="wd-ar">' + s.html.map(function(h){ return '<p>' + h + '</p>'; }).join('') + '</div></div></div>';
+    if(s.html){
+      var rl = '';
+      if(s.rul) rl = '<div class="wd-rul"><i class="f' + (s.hot === 'rf' ? ' now' : '') + '" style="left:' + s.rul.f + 'em"></i><i class="l' + (s.hot === 'rl' ? ' now' : '') + '" style="left:' + s.rul.l + 'em"></i><i class="r' + (s.hot === 'rr' ? ' now' : '') + '" style="right:' + s.rul.r + 'em"></i></div>';
+      return '<div class="wd-pg fit rich' + (md === 'gimn' ? ' gm' : '') + (md === 'par' ? ' par' : '') + '"><div class="wd-tx">' + rl + '<div class="wd-ar">' + s.html.map(function(h, i){
+        return '<p' + (s.pst && s.pst[i] ? ' style="' + s.pst[i] + '"' : '') + '>' + h + (s.pil ? '<span class="wd-pil">¶</span>' : '') + '</p>'; }).join('') + '</div></div></div>';
+    }
     for(var i = 0; i < s.lines; i++) t += '<p>' + E(TXT[i]) + '</p>';
     var st = (s.font !== 'Calibri' ? 'font-family:&quot;' + E(s.font) + '&quot;,Times,serif;' : '') + (s.fs !== '11' ? 'font-size:' + (Math.round(+s.fs / 11 * 100) / 100) + 'em' : '');
     return '<div class="wd-pg' + (s.a5 ? ' a5' : '') + (s.fit ? ' fit' : '') + '"><div class="wd-tx"><div class="wd-ar' + (s.mg ? ' mg' : '') + '"' + (st ? ' style="' + st + '"' : '') + '>'
@@ -10066,6 +10104,14 @@ $$('.wrd').forEach(function(box){
   }
   function dlg(s){
     var d = s.dlg, h = '';
+    if(d.k === 'par'){
+      var f = function(l, v, hot){ return '<span class="wd-f"><span>' + l + '</span><span class="wd-fi' + (hot ? ' now' : '') + '">' + v + '</span></span>'; };
+      var I = d.hot === 'ind', N = d.hot === 'int';
+      return '<div class="wd-dlg"><div class="wd-dh"><span>Абзац</span><span>✕</span></div><div class="wd-dt"><b>Відступи та інтервали</b> · Положення на сторінці</div>'
+        + f('Вирівнювання:', 'За шириною') + '<div class="wd-2">' + f('Ліворуч:', '0,5 см', I) + f('Праворуч:', '0,7 см', I) + f('Перший рядок:', 'Відступ', I) + f('на:', '1 см', I)
+        + f('Перед:', '12 пт', N) + f('Після:', '6 пт', N) + f('Міжрядковий:', 'Множник', N) + f('значення:', '1,25', N) + '</div>'
+        + '<div class="wd-btns"><span class="wd-btn pri' + (N ? ' now' : '') + '">ОК</span><span class="wd-btn">Скасувати</span></div></div>';
+    }
     if(d.k === 'mg'){
       h = '<div class="wd-dh"><span>Параметри сторінки</span><span>✕</span></div><div class="wd-dt"><b>Поля</b> · Папір · Макет</div><div class="wd-2">';
       ['Верхнє', 'Нижнє', 'Ліве', 'Праве'].forEach(function(f){ h += '<span class="wd-f"><span>' + f + ':</span><span class="wd-fi now">' + E(MG) + ' см</span></span>'; });
