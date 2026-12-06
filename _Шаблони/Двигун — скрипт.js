@@ -7744,7 +7744,83 @@ $$('.fan').forEach(function(box){
      2) порожні розряди заповнюються нулями, праворуч — «= 230».
      Останній крок — правило «скільки нулів у множнику, стільки дописуємо».
    ───────────────────────────────────────────────────────────────────── */
+/* .shl data-mode="std" — стандартний вигляд числа (8 кл., алгебра § 11)
+     <div class="shl" data-mode="std" data-n="4700000"></div>   ·   data-n="0,00032"
+     Цифри в клітинках, кома — між ними. Кроки:
+     1) «де має стати кома?» — місце після першої ненульової цифри (1 ≤ a < 10);
+     2) кома переходить туди: над кожною пройденою цифрою дуга з номером стрибка,
+        стара кома блякне; ліворуч — порядок додатний, праворуч — відʼємний;
+     3) запис a · 10ⁿ, нулі в кінці мантиси блякнуть (їх не пишемо), порядок числа. */
+function shlStd(box){
+  var raw = String(box.dataset.n || '4700000').replace(/\s/g,'').replace('.', ',');
+  var ip = raw.split(',')[0] || '0', fp = raw.split(',')[1] || '';
+  var ds = (ip + fp).split(''), orig = ip.length, fnz = -1;
+  for(var i = 0; i < ds.length; i++){ if(ds[i] !== '0'){ fnz = i; break; } }
+  if(fnz < 0) fnz = 0;
+  var tgt = fnz + 1, p = orig - tgt;
+  var last = ds.length - 1; while(last > fnz && ds[last] === '0') last--;
+  var mant = ds[fnz] + (last > fnz ? ',' + ds.slice(fnz + 1, last + 1).join('') : '');
+  var shown = ip.replace(/\B(?=(\d{3})+(?!\d))/g,' ') + (fp ? ',' + fp : '');
+  var SUP = {'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','-':'⁻'};
+  function sup(k){ return String(k).split('').map(function(ch){ return SUP[ch] || ch; }).join(''); }
+  var res = shown + ' = ' + mant + ' · 10<sup>' + (p < 0 ? '−' + (-p) : p) + '</sup>';
+  box.textContent = '';
+  var row = el('div','sd-row'), gaps = [], cols = [];
+  for(var g = 0; g <= ds.length; g++){
+    gaps[g] = el('span','sd-g'); row.appendChild(gaps[g]);
+    if(g < ds.length){
+      var col = el('span','sd-c'), arc = el('i','sd-a'), d = el('b','sd-d', ds[g]);
+      col.appendChild(arc); col.appendChild(d); row.appendChild(col);
+      cols.push({ arc:arc, d:d });
+    }
+  }
+  box.appendChild(row);
+  var rl = el('div','sd-res', res); box.appendChild(rl);
+  var say = asay(box), steps = 3;
+  var marks = el('div','hmk');
+  marks.innerHTML = new Array(steps + 1).join('<i class="hide"></i>');
+  box.appendChild(marks);
+  var ap = Math.abs(p), dir = p > 0 ? 'ліворуч' : 'праворуч';
+  function zn(k){ var a = k % 10, b = k % 100; return a === 1 && b !== 11 ? 'знак' : (a >= 2 && a <= 4 && (b < 12 || b > 14)) ? 'знаки' : 'знаків'; }
+  box.__at = -1;
+  box.__paint = function(){
+    var st = 0;
+    $$('i.hide', marks).forEach(function(x){ if(x.classList.contains('on')) st++; });
+    if(st === box.__at) return;
+    var fwd = st > box.__at; box.__at = st;
+    gaps.forEach(function(x){ x.className = 'sd-g'; x.textContent = ''; });
+    cols.forEach(function(c){ c.d.className = 'sd-d'; c.arc.className = 'sd-a'; c.arc.textContent = ''; c.arc.style.animationDelay = ''; c.arc.style.animation = ''; });
+    if(st < 2){ gaps[orig].textContent = ','; if(!fp) gaps[orig].className = 'sd-g gh0'; }
+    if(st >= 1) cols[fnz].d.className = 'sd-d hi';
+    if(st === 1) gaps[tgt].className = 'sd-g tg';
+    if(st >= 2){
+      gaps[orig].textContent = ','; gaps[orig].className = 'sd-g gh';
+      gaps[tgt].textContent = ','; gaps[tgt].className = 'sd-g';
+      for(var h = 1; h <= ap; h++){
+        var c = cols[p > 0 ? orig - h : orig + h - 1];
+        c.arc.className = 'sd-a on'; c.arc.textContent = h;
+        if(fwd && st === 2) c.arc.style.animationDelay = (h * 0.35) + 's'; else c.arc.style.animation = 'none';
+      }
+    }
+    if(st >= 3){ for(var z = 0; z < ds.length; z++) if(z < fnz || z > last) cols[z].d.className = 'sd-d off'; }
+    rl.classList.toggle('on', st >= 3);
+    var pw = '10' + (p < 0 ? '⁻' + sup(ap) : sup(p));
+    say.textContent = st === 0
+      ? 'Стандартний вигляд: a · 10ⁿ, де 1 ≤ a < 10. Де має стати кома, щоб перед нею була рівно одна ненульова цифра?'
+      : st === 1
+      ? 'Кома — одразу після першої ненульової цифри ' + ds[fnz] + ': тоді a = ' + mant + ', і 1 ≤ ' + mant + ' < 10.'
+      : st === 2
+      ? (ap ? 'Кома перейшла на ' + ap + ' ' + zn(ap) + ' ' + dir + ': a в 10' + (ap > 1 ? sup(ap) : '') + ' разів ' + (p > 0 ? 'менше' : 'більше') +
+          ' за число, тому множимо на ' + pw + '. ' + (p > 0 ? 'Кома пішла ліворуч — порядок додатний.' : 'Кома пішла праворуч — порядок відʼємний.')
+          : 'Кома вже на місці: множимо на 10⁰ = 1.')
+      : 'Записуємо: ' + mant + ' · ' + pw + (last < ds.length - 1 ? '. Нулі в кінці не пишемо' : '') + '. Порядок числа — ' + (p < 0 ? '−' + ap : p) + '.';
+    fit();
+  };
+  box.__paint();
+}
+
 $$('.shl').forEach(function(box){
+  if(box.dataset.mode === 'std'){ shlStd(box); return; }
   var n = String(box.dataset.n || '23').replace(/\D/g,'') || '23';
   n = String(+n);
   var by = String(box.dataset.by || '10,100,1000').split(',').map(function(x){ return x.replace(/\D/g,''); })
@@ -7836,6 +7912,11 @@ $$('.shl').forEach(function(box){
    сума (1500 + 30 = 1530).
    collect — навпаки: дуги збирають однакові букви в одну за дужки,
    7b + 5b → (7 + 5) · b → 12b. Букву без числа (x) читаємо як 1x.
+   poly (з 06.12.2026, 7-І алг. 42) — многочлен на многочлен:
+     <div class="rainbow" data-mode="poly" data-mul="2x − 7" data-in="x − 3"></div>
+     дуги 1, 2, … від кожного члена першої дужки до кожного члена другої (перший член — зверху,
+     другий — знизу, як схема в підручнику), рядок добутків зі знаком «+»/«−» між ними,
+     далі одночлени, далі — подібні зведено (якщо є).
    Кожен крок — пробіл; рядок, що відкрився останнім, підсвічено.
    ───────────────────────────────────────────────────────────────────── */
 $$('.rainbow').forEach(function(box){
@@ -7882,11 +7963,12 @@ $$('.rainbow').forEach(function(box){
     var lt = Object.keys(L).sort().map(function(c){ return c + supN(L[c]); }).join('');
     return (k === 1 && lt ? '' : dec(k)) + lt;
   }
-  var monoM = box.dataset.mode === 'mono';
+  var monoM = box.dataset.mode === 'mono', polyM = box.dataset.mode === 'poly';
   var collect = box.dataset.mode === 'collect';
-  var T = monoM ? polyT(box.dataset.in) : terms(collect ? box.dataset.expr : box.dataset.in);
+  var T = monoM || polyM ? polyT(box.dataset.in) : terms(collect ? box.dataset.expr : box.dataset.in);
   var MM = monoM ? monoP(box.dataset.mul) : null;
-  var M = monoM ? (MM ? 1 : 0) : +(String(box.dataset.mul || '').replace(/\D/g,''));
+  var PA = polyM ? polyT(box.dataset.mul) : null;
+  var M = monoM ? (MM ? 1 : 0) : polyM ? (PA ? 1 : 0) : +(String(box.dataset.mul || '').replace(/\D/g,''));
   if(!T || (!collect && !M)) return;
   var right = box.dataset.side === 'right';
   box.textContent = '';
@@ -7896,7 +7978,63 @@ $$('.rainbow').forEach(function(box){
   function sp(cls, txt){ var s = el('span', cls); s.textContent = txt; return s; }
 
   var anchors = [], target = null, steps = [], fin;
-  if(monoM){
+  var aAnch = [], NP = 0;
+  if(polyM){
+    /* (2x − 7)(x − 3): дуги від кожного члена першої дужки до кожного члена другої,
+       перший член — дуги зверху, другий — знизу (як схема в підручнику), номер на кожній дузі */
+    box.classList.add('rb-mono','rb-poly');
+    var A = PA; NP = A.length * T.length;
+    function abS(t, i){ return (!i && t.sg < 0 ? MIN : '') + t.ab; }
+    top.appendChild(sp('br','('));
+    A.forEach(function(t,i){ if(i) top.appendChild(sp('op', t.sg < 0 ? MIN : '+')); aAnch.push(top.appendChild(sp(i % 2 ? 'rb-m rb-m2' : 'rb-m', abS(t,i)))); });
+    top.appendChild(sp('br',')')); top.appendChild(sp('br','('));
+    T.forEach(function(t,i){ if(i) top.appendChild(sp('op', t.sg < 0 ? MIN : '+')); anchors.push(top.appendChild(sp('rb-t', abS(t,i)))); });
+    top.appendChild(sp('br',')'));
+    var mEl = aAnch[0];
+    var prod = el('div','rb-l rb-p'), simp = el('div','rb-l rb-s'), R = [], k2 = 0;
+    A.forEach(function(a,i){ T.forEach(function(b,j){
+      var sg = a.sg * b.sg, g = el('span','rb-g');
+      if(k2 || sg < 0) g.appendChild(sp('op', sg < 0 ? MIN : '+'));
+      g.appendChild(sp('rb-m', a.ab)); g.appendChild(sp('op', MUL)); g.appendChild(sp('rb-t', b.ab));
+      prod.appendChild(g);
+      var L = {}, q;
+      for(q in a.L) L[q] = a.L[q];
+      for(q in b.L) L[q] = (L[q] || 0) + b.L[q];
+      var r = { sg: sg, k: a.k * b.k, L: L, a: a, b: b };
+      R.push(r);
+      var h = el('span','rb-g');
+      if(k2) h.appendChild(sp('op', sg < 0 ? MIN : '+'));
+      h.appendChild(sp('rb-r', (!k2 && sg < 0 ? MIN : '') + mTxt(r.k, r.L)));
+      simp.appendChild(h);
+      k2++;
+    }); });
+    /* подібні: однакова буквена частина */
+    function key(L){ return Object.keys(L).sort().map(function(c){ return c + L[c]; }).join(''); }
+    var grp = [], gi = {};
+    R.forEach(function(r){ var kk = key(r.L); if(!(kk in gi)){ gi[kk] = grp.length; grp.push({ L: r.L, v: 0, n: 0, m: [] }); }
+      var g = grp[gi[kk]]; g.v += r.sg * r.k; g.n++; g.m.push(r); });
+    var fT = grp.filter(function(g){ return Math.abs(g.v) > 1e-9; });
+    fin = fT.length ? fT.map(function(g,i){ return (i ? (g.v < 0 ? ' − ' : ' + ') : (g.v < 0 ? MIN : '')) + mTxt(Math.abs(g.v), g.L); }).join('') : '0';
+    var like = grp.filter(function(g){ return g.n > 1; });
+    lines = [prod, simp];
+    if(like.length){ var res = el('div','rb-l rb-s'); res.appendChild(sp('op','=')); res.appendChild(sp('rb-r', fin)); lines.push(res); }
+    [top, prod, simp].concat(like.length ? [lines[2]] : []).forEach(function(l){ $$('span', l).forEach(function(e){
+      if(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/.test(e.textContent) && !e.children.length)
+        e.innerHTML = e.textContent.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, function(z){
+          return '<sup>' + z.split('').map(function(ch){ return SUP.indexOf(ch); }).join('') + '</sup>'; });
+    }); });
+    function sw(x){ return x < 0 ? '«−»' : '«+»'; }
+    R.forEach(function(r,k){
+      steps.push({ arc: k, say: 'Дуга ' + (k + 1) + ': ' + (r.a.sg < 0 ? MIN : '') + r.a.ab + ' множимо на ' + (r.b.sg < 0 ? MIN : '') + r.b.ab +
+        '; знаки ' + sw(r.a.sg) + ' і ' + sw(r.b.sg) + ' → ' + sw(r.sg) + '.' +
+        (k === NP - 1 ? ' Кожен член першої дужки помножено на кожен член другої: ' + NP + ' добутки.' : '') });
+    });
+    steps.push({ say: 'Кожен добуток — одночленом: ' + R.map(function(r){ return (r.sg < 0 ? MIN : '+') + mTxt(r.k, r.L); }).join(', ') +
+      '.' + (like.length ? '' : ' Подібних немає. Відповідь: ' + fin + '.') });
+    if(like.length) steps.push({ say: 'Зводимо подібні: ' + like.map(function(g){
+      return g.m.map(function(r,i){ return (i ? (r.sg < 0 ? ' − ' : ' + ') : (r.sg < 0 ? MIN : '')) + mTxt(r.k, r.L); }).join('') + ' = ' +
+        (Math.abs(g.v) > 1e-9 ? (g.v < 0 ? MIN : '') + mTxt(Math.abs(g.v), g.L) : '0'); }).join('; ') + '. Відповідь: ' + fin + '.' });
+  } else if(monoM){
     box.classList.add('rb-mono');
     var mAb = (MM.sg < 0 ? MIN : '') + MM.ab;
     var mEl = sp('rb-m', right && MM.sg < 0 ? '(' + mAb + ')' : mAb);
@@ -8062,7 +8200,17 @@ $$('.rainbow').forEach(function(box){
     svg.style.width = box.offsetWidth + 'px'; svg.style.height = box.offsetHeight + 'px';
     function c(e){ var r = e.getBoundingClientRect(); return { x: (r.left - br.left + r.width / 2) / k, t: (r.top - br.top) / k, b: (r.bottom - br.top) / k }; }
     var html = '';
-    if(!collect){
+    if(polyM){
+      var m = T.length;
+      for(var q = 0; q < n; q++){
+        var ia = Math.floor(q / m), jb = q % m, pa = c(aAnch[ia]), pb = c(anchors[jb]), up = ia % 2 === 0;
+        var hh = Math.max(16, (pa.b - pa.t) * .7) * (1 + jb * .45);
+        var yy = up ? Math.min(pa.t, pb.t) + 2 : Math.max(pa.b, pb.b) - 2, ctl = up ? yy - hh : yy + hh, ap = up ? yy - hh * .75 : yy + hh * .75;
+        html += '<path class="rb-a' + (ia % 2 ? ' dn' : '') + (anim && q === n - 1 ? ' go' : '') + '" d="M ' + pa.x.toFixed(1) + ' ' + yy.toFixed(1) +
+          ' C ' + pa.x.toFixed(1) + ' ' + ctl.toFixed(1) + ', ' + pb.x.toFixed(1) + ' ' + ctl.toFixed(1) + ', ' + pb.x.toFixed(1) + ' ' + yy.toFixed(1) + '"></path>' +
+          '<text class="rb-n" x="' + ((pa.x + pb.x) / 2).toFixed(1) + '" y="' + ap.toFixed(1) + '">' + (q + 1) + '</text>';
+      }
+    } else if(!collect){
       var a = c(mEl), lift = Math.max(18, (a.b - a.t) * .9);
       for(var i = 0; i < n; i++){
         var b = c(anchors[i]), y = Math.min(a.t, b.t) + 2, h = lift * (1 + i * .3);
@@ -8099,7 +8247,17 @@ $$('.rainbow').forEach(function(box){
     var fwd = st > box.__at;
     box.__at = st;
     var nArc = 0;
-    if(monoM){
+    if(polyM){
+      nArc = Math.min(st, NP);
+      $$('.rb-g', lines[0]).forEach(function(g,i){ g.classList.toggle('on', i < nArc); });
+      lines[0].classList.toggle('on', st > 0);
+      $$('.rb-g', lines[1]).forEach(function(g){ g.classList.toggle('on', st > NP); });
+      lines[1].classList.toggle('on', st > NP);
+      if(lines[2]) lines[2].classList.toggle('on', st > NP + 1);
+      var mA = Math.ceil(nArc / T.length);
+      aAnch.forEach(function(e,i){ e.classList.toggle('hit', i < mA); });
+      anchors.forEach(function(e,i){ e.classList.toggle('hit', nArc > 0 && (nArc >= T.length || i < nArc)); });
+    } else if(monoM){
       nArc = Math.min(st, T.length);
       $$('.rb-g', lines[0]).forEach(function(g,i){ g.classList.toggle('on', i < nArc); });
       lines[0].classList.toggle('on', st > 0);
@@ -8124,7 +8282,8 @@ $$('.rainbow').forEach(function(box){
     lines.forEach(function(l){ l.classList.remove('now'); if(l.classList.contains('on')) last = l; });
     if(last) last.classList.add('now');
     say.textContent = st === 0
-      ? (monoM ? 'Одночлен ' + (MM.sg < 0 ? MIN : '') + MM.ab + ' має помножитися на КОЖНИЙ член многочлена в дужках.' :
+      ? (polyM ? 'Многочлен на многочлен: КОЖЕН член першої дужки множимо на КОЖЕН член другої — ' + PA.length + ' · ' + T.length + ' = ' + NP + ' добутки.' :
+         monoM ? 'Одночлен ' + (MM.sg < 0 ? MIN : '') + MM.ab + ' має помножитися на КОЖНИЙ член многочлена в дужках.' :
          collect ? 'Що спільного в доданках? Дивимось на букви.' :
          'Множник ' + fmt(M) + ' стоїть ' + (right ? 'після дужок' : 'перед дужками') + '. Він має дістатися до КОЖНОГО доданка в дужках.')
       : steps[st - 1].say;

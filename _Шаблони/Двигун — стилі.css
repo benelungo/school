@@ -1932,6 +1932,21 @@ dialog textarea{width:100%;min-height:150px;border:var(--bw) solid var(--edge);b
 .shl td b.mv{animation:shlIn .9s ease both}
 @keyframes shlIn{from{transform:translateX(calc(var(--k) * 110%))}to{transform:none}}
 .shl .asay{margin-top:clamp(8px,1.2vw,14px);min-height:3em}
+/* .shl data-mode="std" — стандартний вигляд числа: кома стрибає по цифрах */
+.shl .sd-row{display:flex;justify-content:center;align-items:flex-end;font-size:clamp(24px,calc(3.6*var(--u)),46px);font-weight:800;margin:clamp(6px,1vw,12px) 0}
+.shl .sd-c{display:flex;flex-direction:column;align-items:center;margin:0 1px}
+.shl .sd-d{display:block;min-width:1.05em;text-align:center;padding:.06em .05em;border-radius:var(--r-s);background:var(--pen-soft);box-shadow:inset 0 0 0 1px var(--edge);transition:opacity .4s}
+.shl .sd-d.hi{background:var(--sun-soft);color:var(--sun)}
+.shl .sd-d.off{opacity:.3}
+.shl .sd-a{display:block;box-sizing:border-box;height:1.2em;width:90%;font-style:normal;font-size:.42em;line-height:1.5;color:var(--pen);text-align:center;border:2px solid transparent;border-bottom:0;border-radius:50% 50% 0 0;opacity:0}
+.shl .sd-a.on{border-color:var(--pen);opacity:1;animation:sdHop .45s ease both}
+@keyframes sdHop{from{opacity:0;transform:translateY(.5em)}to{opacity:1;transform:none}}
+.shl .sd-g{display:block;min-width:.34em;text-align:center;color:var(--sun);line-height:1.25}
+.shl .sd-g.tg{outline:2px dashed var(--sun);outline-offset:-1px;border-radius:4px;min-height:1.25em}
+.shl .sd-g.gh{color:var(--soft);opacity:.45}
+.shl .sd-g.gh0{color:var(--soft);opacity:.35}
+.shl .sd-res{text-align:center;font-size:clamp(20px,calc(2.8*var(--u)),36px);font-weight:800;opacity:0;transition:opacity .4s}
+.shl .sd-res.on{opacity:1}
 .packs .hmk{display:none}
 .packs .pk-sh{display:flex;flex-wrap:wrap;gap:clamp(8px,1.4vw,18px);justify-content:center;min-height:clamp(70px,calc(10*var(--u)),120px)}
 .packs .pk-b{position:relative;display:grid;gap:5px;align-content:center;padding:clamp(8px,1.1vw,14px);
@@ -2041,6 +2056,15 @@ dialog textarea{width:100%;min-height:150px;border:var(--bw) solid var(--edge);b
 .rainbow.rb-mono{max-width:calc(96*var(--u))}
 .rainbow.rb-mono .rb-l{font-size:clamp(16px,calc(2.6*var(--u)),34px)}
 .rainbow.rb-mono sup{font-size:.6em;line-height:0;vertical-align:.75em;margin-left:.04em}
+/* .rainbow data-mode="poly" — многочлен на многочлен: дуги зверху й знизу з номерами */
+.rainbow.rb-poly .rb-top{font-size:clamp(22px,calc(3.4*var(--u)),44px);padding-top:clamp(26px,calc(3.8*var(--u)),50px);padding-bottom:clamp(26px,calc(3.8*var(--u)),50px)}
+.rainbow.rb-poly .rb-top .op{margin:0 .45em}
+.rainbow.rb-poly .rb-top .br{margin:0 .08em}
+.rainbow .rb-a.dn{stroke:var(--pen)}
+.rainbow .rb-n{fill:var(--ink);font-family:"JetBrains Mono",monospace;font-weight:800;font-size:clamp(11px,calc(1.5*var(--u)),18px);text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:var(--card);stroke-width:4px}
+.rainbow.rb-poly .rb-top .rb-m{color:var(--marker)}
+.rainbow.rb-poly .rb-top .rb-m2{color:var(--pen)}
+.rainbow.rb-poly .rb-top .rb-m2.hit{background:var(--pen-soft)}
 @supports not (aspect-ratio:1){
   .slide.hero .glow{height:0;padding-top:58%}
   .cnv .cl::before,.cnv .kg div::before,.hist .hg .cl::before,.ocr .og .cl::before{

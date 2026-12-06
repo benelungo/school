@@ -120,7 +120,7 @@ function __comp(){ return {
     qinscBoxes:document.querySelectorAll('.qinsc').length,
     qcirc:[].filter.call(document.querySelectorAll('.qcirc'),function(b){var p=b.querySelector('.tr-svg .sh');return p&&p.getAttribute('points');}).length,
     qcircBoxes:document.querySelectorAll('.qcirc').length,
-    shl:document.querySelectorAll('.shl table.sh-t td').length ? document.querySelectorAll('.shl').length : 0,
+    shl:[].filter.call(document.querySelectorAll('.shl'),function(b){return b.querySelector('table.sh-t td,.sd-row .sd-d');}).length,
     shlBoxes:document.querySelectorAll('.shl').length,
     rainbow:[].filter.call(document.querySelectorAll('.rainbow'),function(b){return b.querySelector('.rb-top .rb-t, .rb-top .rb-v');}).length,
     rainbowBoxes:document.querySelectorAll('.rainbow').length,
