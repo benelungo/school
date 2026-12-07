@@ -258,7 +258,7 @@ footer kbd{font-family:"JetBrains Mono",monospace;border:1.5px solid var(--edge)
 
 /* ── смуга робіт ── */
 .sect{font-size:1.05rem;margin:26px 0 10px}
-#works-list{display:grid;gap:10px}/*compat{*/@supports not ((gap:1px)){#works-list{grid-gap:10px}}/*}compat*/
+#extra{margin-top:14px}#extra-list{display:grid;gap:10px;margin-top:10px}/*compat{*/@supports not ((gap:1px)){#extra-list{grid-gap:10px}}/*}compat*/#works-list{display:grid;gap:10px}/*compat{*/@supports not ((gap:1px)){#works-list{grid-gap:10px}}/*}compat*/
 .work{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:14px;
   border:2px solid var(--pen);background:var(--card);text-decoration:none;color:inherit;
   box-shadow:var(--sh1);transition:transform .16s,box-shadow .16s,border-color .16s}/*compat{*/.no-fgap .work>*{margin-right:14px}.no-fgap .work>*:last-child{margin-right:0}/*}compat*/
@@ -460,6 +460,12 @@ html:root:not(#mm) .note.ok{color:var(--check)}
   <h2 class="sect">Роботи</h2>
   <p class="note" id="works-note" hidden></p>
   <div id="works-list"></div>
+</section>
+
+<!-- Додаткові — окремо від самостійних і КР, за кнопкою (вчитель, 07.12.2026) -->
+<section id="extra" hidden>
+  <button class="btn ghost" id="extra-btn" type="button" aria-expanded="false">Додаткові роботи</button>
+  <div id="extra-list" hidden></div>
 </section>
 
 <div class="controls" id="clsrow" hidden>
@@ -7517,7 +7523,9 @@ html:root:not(#mm) .note.ok{color:var(--check)}
   function малюватиРоботи(){
     var box = D.getElementById('works'), сп = D.getElementById('works-list');
     var нота2 = D.getElementById('works-note');
+    var дБокс = D.getElementById('extra'), дСп = D.getElementById('extra-list');
     сп.innerHTML = ''; нота2.hidden = true;
+    дСп.innerHTML = ''; дБокс.hidden = true;
 
     if (!стан.код || !стан.клас){ box.hidden = true; return; }
 
@@ -7551,10 +7559,32 @@ html:root:not(#mm) .note.ok{color:var(--check)}
     var мої = ДАНІ.works.filter(function(w){
       return w.cls === стан.клас && роботиКласу.indexOf(w.key) >= 0;
     });
+    /* Додаткові — не в стрічці робіт, а за окремою кнопкою (вчитель, 07.12.2026):
+       самостійні й КР мають вікно й лишаються на виду, додаткові — для бажаючих. */
+    var додаткові = мої.filter(function(w){ return w.kind === 'додаткова'; });
+    мої = мої.filter(function(w){ return w.kind !== 'додаткова'; });
+    if (додаткові.length){
+      var дКн = D.getElementById('extra-btn');
+      дБокс.hidden = false;
+      var розкрито = дКн.getAttribute('aria-expanded') === 'true';
+      дСп.hidden = !розкрито;
+      дКн.textContent = (розкрито ? '▾ ' : '▸ ') + 'Додаткові роботи · ' + додаткові.length;
+      if (!дКн._є){
+        дКн._є = 1;
+        дКн.addEventListener('click', function(){
+          дКн.setAttribute('aria-expanded', дКн.getAttribute('aria-expanded') === 'true' ? 'false' : 'true');
+          малюватиРоботи();
+        });
+      }
+      додаткові.forEach(function(w){ дСп.appendChild(картка(w)); });
+    }
     if (!мої.length){ box.hidden = true; return; }
 
     box.hidden = false;
-    мої.forEach(function(w){
+    мої.forEach(function(w){ сп.appendChild(картка(w)); });
+  }
+
+  function картка(w){
       var a = D.createElement('a');
       a.className = 'work' + (seen['w:' + w.key] ? ' done' : '');
       a.href = w.href + (стан.код ? '?код=' + encodeURIComponent(стан.код) : '');
@@ -7567,8 +7597,7 @@ html:root:not(#mm) .note.ok{color:var(--check)}
       a.addEventListener('click', function(){
         seen['w:' + w.key] = 1; store('seen', JSON.stringify(seen));
       });
-      сп.appendChild(a);
-    });
+      return a;
   }
 
   function esc(t){ return String(t == null ? '' : t)
