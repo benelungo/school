@@ -15,7 +15,7 @@
      .numline[data-from][data-to][data-value][data-round]
      .coladd[data-a][data-b]
      .colsub[data-a][data-b]  — віднімання стовпчиком, крок = пробіл
-     .quiz > button[data-ok]
+     .quiz > button[data-ok]   (+ .quiz-say/.quiz-hint/.quiz-sol, самостійне — data-self, C5b)
      .roster
      .qr[data-url][data-code]
    ═══════════════════════════════════════════════════════════════════════ */
@@ -463,6 +463,11 @@ function setLow(v){
 }
 function go(i, revealAll){
   if(i < 0 || i >= slides.length || i === cur) { if(i===cur){ paint(); } return; }
+  /* C5b · самостійне: уперед — не далі першої нерозвʼязаної задачі */
+  if(SELF && i > cur) for(var j = cur; j < i; j++) if(blocking(j)){
+    if(j === cur){ nudge(blocking(j)); return; }
+    i = j; revealAll = false; break;
+  }
   if(root.hasAttribute('data-low')) setLow(false);
   lesAuto();
   stopTick(); resetTimer(slides[cur]);
@@ -478,6 +483,7 @@ function go(i, revealAll){
 function next(){
   lesAuto();
   var h = hiddenOf(cur);
+  if(!h.length){ var bq = blocking(cur); if(bq){ nudge(bq); return; } }
   if(h.length){
     h[0].classList.add('on');
     runCount(h[0]);
@@ -1406,22 +1412,136 @@ $$('.colsub').forEach(function(box){
 
 /* ─────────────────────────────────────────────────────────────────────
    C5 · вибір відповіді
+   Класний дек: клік — зелене/червоне й data-why у .quiz-say під тестом.
+   C5b · самостійне опрацювання (з 07.12.2026, 7-І алг. 42) — <html data-self="7І-А42">:
+     <div class="quiz" data-n="3"> <button data-ok="1" data-why="…">…</button> … </div>
+     <p class="quiz-say"></p>            — пояснення саме до обраної пастки
+     <div class="quiz-hint">…</div>      — підказка; двигун ставить кнопку «Підказка»
+     <div class="quiz-sol">…</div>       — повний розвʼязок, видно лише після правильної
+     data-free на .quiz — задача за бажанням: далі можна й без відповіді.
+   Неправильний варіант гасне, учень обирає ще раз; поки задача не розвʼязана,
+   «далі» не пускає. Спроби (літери по черзі, * — брав підказку) лежать у
+   localStorage і складаються в код-рядок .selfcode, який учень надсилає
+   вчителеві в Teams; розбирає код tools/код_опрацювання.py. .selfrate > button[data-v]
+   — самооцінка 1–5, теж іде в код. Імені й оцінки в коді немає.
    ───────────────────────────────────────────────────────────────────── */
+var SELF = root.getAttribute('data-self') || '';
+var LET = 'АБВГДЕЄЖ';
+var selfLog = {};
+if(SELF){ try{ selfLog = JSON.parse(ls(KEY + ':self') || '{}') || {}; }catch(err){ selfLog = {}; } }
+function selfSave(){ ls(KEY + ':self', JSON.stringify(selfLog)); selfCode(); }
+function sib(q, cls){
+  var p = q.parentNode;
+  return p ? $$('.' + cls, p).filter(function(x){ return x.parentNode === p; })[0] || null : null;
+}
+function hash4(t){
+  var h = 5381;
+  for(var i = 0; i < t.length; i++) h = ((h * 33) ^ t.charCodeAt(i)) & 0xffff;
+  return ('000' + h.toString(16).toUpperCase()).slice(-4);
+}
+function selfCode(){
+  var box = $$('.selfcode'); if(!box.length) return;
+  var parts = $$('.quiz[data-n]').map(function(q){
+    var r = selfLog[q.dataset.n] || {};
+    return q.dataset.n + ':' + (r.h ? '*' : '') + (r.a || '—');
+  });
+  var body = SELF + '|' + parts.join(' ') + '|С' + (selfLog.s || '—');
+  var code = body + '|#' + hash4(body);
+  box.forEach(function(b){ var t = $('.code', b) || b; t.textContent = code; });
+  var solved = $$('.quiz[data-n]').filter(function(q){ return q.classList.contains('done'); }).length;
+  var first = $$('.quiz[data-n]').filter(function(q){
+    var r = selfLog[q.dataset.n]; return r && r.a && r.a.length === 1 && q.classList.contains('done');
+  }).length;
+  $$('.selfstat').forEach(function(x){
+    x.textContent = 'Розвʼязано ' + solved + ' з ' + $$('.quiz[data-n]').length +
+                    ', з першої спроби — ' + first + '.';
+  });
+}
+function quizDone(q){ return q.classList.contains('done'); }
+function blocking(i){
+  if(!SELF || !slides[i]) return null;
+  return $$('.quiz', slides[i]).filter(function(q){ return !quizDone(q) && !q.hasAttribute('data-free'); })[0] || null;
+}
+function nudge(q){
+  var say = sib(q, 'quiz-say');
+  if(say) say.innerHTML = '<b>Спершу обери відповідь</b> — тоді підемо далі. Не виходить — натисни «Підказка».';
+  q.classList.remove('nudge'); void q.offsetWidth; q.classList.add('nudge');
+  fit();
+}
 $$('.quiz').forEach(function(q){
   var say = q.nextElementSibling && q.nextElementSibling.classList.contains('quiz-say')
-          ? q.nextElementSibling : null;
-  $$('button',q).forEach(function(b){
+          ? q.nextElementSibling : sib(q, 'quiz-say');
+  var btns = $$('button', q);
+  var hint = sib(q, 'quiz-hint'), sol = sib(q, 'quiz-sol'), n = q.dataset.n;
+  if(SELF) btns.forEach(function(b, i){
+    if(!$('.l', b)) b.insertBefore(el('span', 'l', LET.charAt(i)), b.firstChild);
+  });
+  var hb = null;
+  if(hint){
+    hb = el('button', 'quiz-hb', 'Підказка'); hb.type = 'button';
+    hint.parentNode.insertBefore(hb, hint);
+    on(hb, 'click', function(e){
+      e.stopPropagation();
+      hint.classList.add('on'); hb.disabled = true;
+      if(SELF && n && !quizDone(q)){ (selfLog[n] = selfLog[n] || {}).h = 1; selfSave(); }
+      fit(); refit();
+    });
+  }
+  function finish(){
+    q.classList.add('done');
+    btns.forEach(function(x){ x.disabled = true; });
+    if(sol) sol.classList.add('on');
+    if(hb) hb.disabled = true;
+  }
+  btns.forEach(function(b, i){
     on(b,'click',function(e){
       e.stopPropagation();
+      if(b.disabled) return;
       var ok = b.dataset.ok === '1';
       b.classList.remove('ok','no'); void b.offsetWidth;
       b.classList.add(ok ? 'ok' : 'no');
-      if(say) say.textContent = b.dataset.why || (ok ? 'Правильно.' : 'Ні, спробуймо ще.');
-      if(ok) $$('button',q).forEach(function(x){ x.disabled = true; });
-      fit();
+      if(say) say.innerHTML = b.dataset.why ||
+        (ok ? 'Правильно.' : (SELF ? 'Ні. Подумай ще й обери інший варіант.' : 'Ні, спробуймо ще.'));
+      if(SELF){
+        if(!ok){ b.disabled = true; if(b.dataset.why && say) say.innerHTML += ' <b>Обери інший варіант.</b>'; }
+        if(n && !quizDone(q)){ var r = selfLog[n] = selfLog[n] || {}; r.a = (r.a || '') + LET.charAt(i); selfSave(); }
+        if(ok){ finish(); selfCode(); }
+      } else if(ok) btns.forEach(function(x){ x.disabled = true; });
+      fit(); refit();
     });
   });
+  /* повернувся на сторінку — розвʼязане лишається розвʼязаним */
+  var r0 = SELF && n ? selfLog[n] : null;
+  if(r0){
+    if(r0.h && hint){ hint.classList.add('on'); if(hb) hb.disabled = true; }
+    (r0.a || '').split('').forEach(function(c){
+      var b = btns[LET.indexOf(c)]; if(!b) return;
+      var ok = b.dataset.ok === '1';
+      b.classList.add(ok ? 'ok' : 'no');
+      if(!ok) b.disabled = true; else if(say) say.innerHTML = b.dataset.why || 'Правильно.';
+    });
+    if(btns.some(function(b){ return b.classList.contains('ok'); })) finish();
+  }
 });
+$$('.selfrate').forEach(function(box){
+  var bs = $$('button[data-v]', box);
+  function mark(){ bs.forEach(function(b){ b.classList.toggle('ok', b.dataset.v === String(selfLog.s)); }); }
+  bs.forEach(function(b){ on(b,'click',function(e){ e.stopPropagation(); selfLog.s = +b.dataset.v; selfSave(); mark(); }); });
+  mark();
+});
+$$('.selfcode').forEach(function(box){
+  var c = $('.copy', box); if(!c) return;
+  on(c,'click',function(e){
+    e.stopPropagation();
+    var t = ($('.code', box) || box).textContent, done = function(){ c.textContent = 'Скопійовано ✓'; };
+    if(navigator.clipboard && W.isSecureContext) navigator.clipboard.writeText(t).then(done, function(){});
+    else {
+      var a = el('textarea'); a.value = t; a.style.cssText = 'position:fixed;opacity:0';
+      D.body.appendChild(a); a.select(); try{ D.execCommand('copy'); done(); }catch(err){} a.remove();
+    }
+  });
+});
+if(SELF) selfCode();
 
 /* ─────────────────────────────────────────────────────────────────────
    Чип «випадковий номер» — кнопка просто в смужці «як відповідаємо».

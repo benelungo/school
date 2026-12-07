@@ -166,6 +166,16 @@ function __walk(){
     __peek(sl,c);
     var left=sl[c] ? sl[c].querySelectorAll('.hide:not(.on)').length : 0;
     if(left){ __steps[c]++; press(); return; }
+    /* самостійне опрацювання (data-self, C5b): «далі» не пускає повз нерозвʼязану
+       задачу — проходимо як учень: підказка, пастка, правильна. Так ще й міряємо
+       слайд у найвищому стані — з поясненням, підказкою й розвʼязком */
+    if(document.documentElement.hasAttribute('data-self') && sl[c]){
+      [].forEach.call(sl[c].querySelectorAll('.quiz:not(.done)'),function(q){
+        var hb=q.parentNode.querySelector('.quiz-hb'); if(hb && !hb.disabled) hb.click();
+        var no=q.querySelector('button[data-ok="0"]'); if(no) no.click();
+        var ok=q.querySelector('button[data-ok="1"]'); if(ok) ok.click();
+      });
+    }
     /* слайд розкрито до кінця: даємо двигуну дорахувати масштаб і дивимось, що
        бачить учень — чи не зайшло щось під нижню панель */
     setTimeout(function(){
@@ -292,6 +302,7 @@ function __report(){
       noWho.push(i+1);
   });
   document.getElementById('__R').textContent=JSON.stringify({
+    self:document.documentElement.hasAttribute('data-self'),
     noWho:noWho,
     noNb:noNb, oralSolo:oralSolo, splitCh:splitCh, smallHint:smallHint,
     clip:__clipPx.map(function(px,i){return px?{i:i+1,px:px}:null}).filter(Boolean),
@@ -423,6 +434,10 @@ def main():
                 if miss:
                     lines.append("    компоненти не побудувались: " + "; ".join(miss))
                     problem = True
+                # Самостійне опрацювання (data-self): у класі не проводиться — правила
+                # «хто відповідає», «бірюзова рамка», «випадковий номер» для нього не діють.
+                if data.get("self"):
+                    data["noWho"] = []; data["noNb"] = []; data["pick"] = 1
                 if data["noWho"]:
                     lines.append("    вправа у зошит без способу відповіді "
                                  "(.mode.want або .mode.pick): слайди "

@@ -363,6 +363,11 @@ def collect():
                     item["title"] = read_title(deck, lesson_dir.name)
                     item["slides"] = count_slides(deck)
                     item["href"] = href_for(deck)
+                    # Урок-самостійне опрацювання (двигун C5b, data-self на <html>):
+                    # на сайті картка з плашкою «Самостійне опрацювання» (07.12.2026).
+                    with deck.open(encoding="utf-8", errors="ignore") as f:
+                        if "data-self=" in f.read(600):
+                            item["self"] = True
                     rel = deck.relative_to(ROOT).as_posix()
                     ts = gdates.get(rel) or deck.stat().st_mtime
                     if now - ts < NEW_DAYS * 86400:

@@ -785,6 +785,35 @@ table.cl td.op{color:var(--soft);padding-right:.25em;vertical-align:middle}
 .quiz button.no .l{background:var(--marker);color:var(--on-pen)}
 @keyframes q-shake{10%,90%{transform:translateX(-2px)}30%,70%{transform:translateX(3px)}50%{transform:translateX(-3px)}}
 .quiz-say{margin-top:clamp(9px,1.3vw,15px);color:var(--soft);min-height:1.5em}
+/* C5b · самостійне опрацювання (data-self на <html>) */
+:root[data-self] .quiz-say{color:var(--ink);font-size:clamp(14px,calc(1.7*var(--u)),21px);line-height:1.45}
+:root[data-self] .quiz button:disabled{cursor:default}
+:root[data-self] .quiz{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+:root[data-self] .quiz button{min-width:0}
+:root[data-self] .quiz button .v{min-width:0;overflow-wrap:anywhere}
+:root[data-self] .quiz-sol .nw,:root[data-self] .quiz-hint .nw{white-space:normal}
+:root[data-self] .quiz button.no:disabled{opacity:.55}
+:root[data-self] .quiz button.ok:disabled{opacity:1}
+.quiz.nudge{animation:q-shake .4s}
+.quiz-hb{margin-top:clamp(8px,1vw,12px);padding:6px 14px;border-radius:99px;font-weight:700;
+  border:1.5px dashed var(--sun);background:transparent;color:var(--ink);cursor:pointer}
+.quiz-hb:disabled{display:none}
+.quiz-hint{display:none;margin-top:clamp(8px,1vw,12px);padding:clamp(8px,1vw,12px) clamp(10px,1.3vw,16px);
+  border-left:4px solid var(--sun);background:var(--sun-soft);border-radius:var(--r-s)}
+.quiz-hint.on{display:block}
+.quiz-sol{display:none;margin-top:clamp(8px,1vw,12px);padding:clamp(8px,1vw,12px) clamp(10px,1.3vw,16px);
+  border-left:4px solid var(--check);background:var(--check-soft);border-radius:var(--r-s)}
+.quiz-sol.on{display:block;animation:q-in .35s ease-out}
+@keyframes q-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.selfrate{display:flex;flex-wrap:wrap;gap:10px}
+.selfrate button{min-width:3em;padding:8px 14px;border-radius:var(--rad);font-weight:800;font-size:1.15em}
+:root[data-self] .selfrate button.ok{border-color:var(--check)!important;background:var(--check)!important;color:#fff!important}
+.selfcode{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.selfcode .code{flex:1 1 300px;font-family:"JetBrains Mono",monospace;font-weight:700;word-break:break-all;
+  padding:10px 14px;border:1.5px solid var(--edge);border-radius:var(--rad);background:var(--card);
+  user-select:all;-webkit-user-select:all;font-size:clamp(12px,calc(1.4*var(--u)),17px)}
+.selfcode .copy{padding:10px 16px;border-radius:var(--rad);font-weight:800}
+:root[data-self] #lesson,:root[data-self] .timer{display:none!important}
 
 /* ───────────────────────── C7 · хто відповідає ─────────────────────────── */
 .roster{display:flex;flex-wrap:wrap;align-items:center;gap:clamp(10px,1.5vw,18px);justify-content:center}
