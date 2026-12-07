@@ -816,6 +816,35 @@ table.cl td.op{color:var(--soft);padding-right:.25em;vertical-align:middle}
 .quiz button.no .l{background:var(--marker);color:var(--on-pen)}
 @keyframes q-shake{10%,90%{transform:translateX(-2px)}30%,70%{transform:translateX(3px)}50%{transform:translateX(-3px)}}
 .quiz-say{margin-top:clamp(9px,1.3vw,15px);color:var(--soft);min-height:1.5em}/*compat{*/@supports not ((width:clamp(1px,2px,3px))){.quiz-say{margin-top:9px}}/*}compat*/
+/* C5b · самостійне опрацювання (data-self на <html>) */
+:root[data-self] .quiz-say{color:var(--ink);font-size:clamp(14px,calc(1.7*var(--u)),21px);line-height:1.45}/*compat{*/@supports not ((width:clamp(1px,2px,3px))){:root[data-self] .quiz-say{font-size:14px}}/*}compat*/
+:root[data-self] .quiz button:disabled{cursor:default}
+:root[data-self] .quiz{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}/*compat{*/@supports not ((width:min(1px,2px))){:root[data-self] .quiz{grid-template-columns:repeat(auto-fit,minmax(100%,1fr))}}/*}compat*/
+:root[data-self] .quiz button{min-width:0}
+:root[data-self] .quiz button .v{min-width:0;overflow-wrap:anywhere}
+:root[data-self] .quiz-sol .nw,:root[data-self] .quiz-hint .nw{white-space:normal}
+:root[data-self] .quiz button.no:disabled{opacity:.55}
+:root[data-self] .quiz button.ok:disabled{opacity:1}
+.quiz.nudge{animation:q-shake .4s}
+.quiz-hb{margin-top:clamp(8px,1vw,12px);padding:6px 14px;border-radius:99px;font-weight:700;
+  border:1.5px dashed var(--sun);background:transparent;color:var(--ink);cursor:pointer}/*compat{*/@supports not ((width:clamp(1px,2px,3px))){.quiz-hb{margin-top:8px}}/*}compat*/
+.quiz-hb:disabled{display:none}
+.quiz-hint{display:none;margin-top:clamp(8px,1vw,12px);padding:clamp(8px,1vw,12px) clamp(10px,1.3vw,16px);
+  border-left:4px solid var(--sun);background:var(--sun-soft);border-radius:var(--r-s)}/*compat{*/@supports not ((width:clamp(1px,2px,3px))){.quiz-hint{margin-top:8px;padding:8px 10px}}/*}compat*/
+.quiz-hint.on{display:block}
+.quiz-sol{display:none;margin-top:clamp(8px,1vw,12px);padding:clamp(8px,1vw,12px) clamp(10px,1.3vw,16px);
+  border-left:4px solid var(--check);background:var(--check-soft);border-radius:var(--r-s)}/*compat{*/@supports not ((width:clamp(1px,2px,3px))){.quiz-sol{margin-top:8px;padding:8px 10px}}/*}compat*/
+.quiz-sol.on{display:block;animation:q-in .35s ease-out}
+@keyframes q-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.selfrate{display:flex;flex-wrap:wrap;gap:10px}/*compat{*/.no-fgap .selfrate>*{margin-right:10px;margin-bottom:10px}/*}compat*/
+.selfrate button{min-width:3em;padding:8px 14px;border-radius:var(--rad);font-weight:800;font-size:1.15em}
+:root[data-self] .selfrate button.ok{border-color:var(--check)!important;background:var(--check)!important;color:#fff!important}
+.selfcode{display:flex;flex-wrap:wrap;gap:10px;align-items:center}/*compat{*/.no-fgap .selfcode>*{margin-right:10px;margin-bottom:10px}/*}compat*/
+.selfcode .code{flex:1 1 300px;font-family:"JetBrains Mono",monospace;font-weight:700;word-break:break-all;
+  padding:10px 14px;border:1.5px solid var(--edge);border-radius:var(--rad);background:var(--card);
+  user-select:all;-webkit-user-select:all;font-size:clamp(12px,calc(1.4*var(--u)),17px)}/*compat{*/@supports not ((width:clamp(1px,2px,3px))){.selfcode .code{font-size:12px}}/*}compat*/
+.selfcode .copy{padding:10px 16px;border-radius:var(--rad);font-weight:800}
+:root[data-self] #lesson,:root[data-self] .timer{display:none!important}
 
 /* ───────────────────────── C7 · хто відповідає ─────────────────────────── */
 .roster{display:flex;flex-wrap:wrap;align-items:center;gap:clamp(10px,1.5vw,18px);justify-content:center}/*compat{*/@supports not ((width:clamp(1px,2px,3px))){.roster{gap:10px}}/*}compat*//*compat{*/.no-fgap .roster>*{margin-right:10px;margin-bottom:10px}/*}compat*/
@@ -4163,7 +4192,7 @@ h1{font-weight:700} h2{font-weight:650}
      .numline[data-from][data-to][data-value][data-round]
      .coladd[data-a][data-b]
      .colsub[data-a][data-b]  — віднімання стовпчиком, крок = пробіл
-     .quiz > button[data-ok]
+     .quiz > button[data-ok]   (+ .quiz-say/.quiz-hint/.quiz-sol, самостійне — data-self, C5b)
      .roster
      .qr[data-url][data-code]
    ═══════════════════════════════════════════════════════════════════════ */
@@ -4611,6 +4640,11 @@ function setLow(v){
 }
 function go(i, revealAll){
   if(i < 0 || i >= slides.length || i === cur) { if(i===cur){ paint(); } return; }
+  /* C5b · самостійне: уперед — не далі першої нерозвʼязаної задачі */
+  if(SELF && i > cur) for(var j = cur; j < i; j++) if(blocking(j)){
+    if(j === cur){ nudge(blocking(j)); return; }
+    i = j; revealAll = false; break;
+  }
   if(root.hasAttribute('data-low')) setLow(false);
   lesAuto();
   stopTick(); resetTimer(slides[cur]);
@@ -4626,6 +4660,7 @@ function go(i, revealAll){
 function next(){
   lesAuto();
   var h = hiddenOf(cur);
+  if(!h.length){ var bq = blocking(cur); if(bq){ nudge(bq); return; } }
   if(h.length){
     h[0].classList.add('on');
     runCount(h[0]);
@@ -5554,22 +5589,136 @@ $$('.colsub').forEach(function(box){
 
 /* ─────────────────────────────────────────────────────────────────────
    C5 · вибір відповіді
+   Класний дек: клік — зелене/червоне й data-why у .quiz-say під тестом.
+   C5b · самостійне опрацювання (з 07.12.2026, 7-І алг. 42) — <html data-self="7І-А42">:
+     <div class="quiz" data-n="3"> <button data-ok="1" data-why="…">…</button> … </div>
+     <p class="quiz-say"></p>            — пояснення саме до обраної пастки
+     <div class="quiz-hint">…</div>      — підказка; двигун ставить кнопку «Підказка»
+     <div class="quiz-sol">…</div>       — повний розвʼязок, видно лише після правильної
+     data-free на .quiz — задача за бажанням: далі можна й без відповіді.
+   Неправильний варіант гасне, учень обирає ще раз; поки задача не розвʼязана,
+   «далі» не пускає. Спроби (літери по черзі, * — брав підказку) лежать у
+   localStorage і складаються в код-рядок .selfcode, який учень надсилає
+   вчителеві в Teams; розбирає код tools/код_опрацювання.py. .selfrate > button[data-v]
+   — самооцінка 1–5, теж іде в код. Імені й оцінки в коді немає.
    ───────────────────────────────────────────────────────────────────── */
+var SELF = root.getAttribute('data-self') || '';
+var LET = 'АБВГДЕЄЖ';
+var selfLog = {};
+if(SELF){ try{ selfLog = JSON.parse(ls(KEY + ':self') || '{}') || {}; }catch(err){ selfLog = {}; } }
+function selfSave(){ ls(KEY + ':self', JSON.stringify(selfLog)); selfCode(); }
+function sib(q, cls){
+  var p = q.parentNode;
+  return p ? $$('.' + cls, p).filter(function(x){ return x.parentNode === p; })[0] || null : null;
+}
+function hash4(t){
+  var h = 5381;
+  for(var i = 0; i < t.length; i++) h = ((h * 33) ^ t.charCodeAt(i)) & 0xffff;
+  return ('000' + h.toString(16).toUpperCase()).slice(-4);
+}
+function selfCode(){
+  var box = $$('.selfcode'); if(!box.length) return;
+  var parts = $$('.quiz[data-n]').map(function(q){
+    var r = selfLog[q.dataset.n] || {};
+    return q.dataset.n + ':' + (r.h ? '*' : '') + (r.a || '—');
+  });
+  var body = SELF + '|' + parts.join(' ') + '|С' + (selfLog.s || '—');
+  var code = body + '|#' + hash4(body);
+  box.forEach(function(b){ var t = $('.code', b) || b; t.textContent = code; });
+  var solved = $$('.quiz[data-n]').filter(function(q){ return q.classList.contains('done'); }).length;
+  var first = $$('.quiz[data-n]').filter(function(q){
+    var r = selfLog[q.dataset.n]; return r && r.a && r.a.length === 1 && q.classList.contains('done');
+  }).length;
+  $$('.selfstat').forEach(function(x){
+    x.textContent = 'Розвʼязано ' + solved + ' з ' + $$('.quiz[data-n]').length +
+                    ', з першої спроби — ' + first + '.';
+  });
+}
+function quizDone(q){ return q.classList.contains('done'); }
+function blocking(i){
+  if(!SELF || !slides[i]) return null;
+  return $$('.quiz', slides[i]).filter(function(q){ return !quizDone(q) && !q.hasAttribute('data-free'); })[0] || null;
+}
+function nudge(q){
+  var say = sib(q, 'quiz-say');
+  if(say) say.innerHTML = '<b>Спершу обери відповідь</b> — тоді підемо далі. Не виходить — натисни «Підказка».';
+  q.classList.remove('nudge'); void q.offsetWidth; q.classList.add('nudge');
+  fit();
+}
 $$('.quiz').forEach(function(q){
   var say = q.nextElementSibling && q.nextElementSibling.classList.contains('quiz-say')
-          ? q.nextElementSibling : null;
-  $$('button',q).forEach(function(b){
+          ? q.nextElementSibling : sib(q, 'quiz-say');
+  var btns = $$('button', q);
+  var hint = sib(q, 'quiz-hint'), sol = sib(q, 'quiz-sol'), n = q.dataset.n;
+  if(SELF) btns.forEach(function(b, i){
+    if(!$('.l', b)) b.insertBefore(el('span', 'l', LET.charAt(i)), b.firstChild);
+  });
+  var hb = null;
+  if(hint){
+    hb = el('button', 'quiz-hb', 'Підказка'); hb.type = 'button';
+    hint.parentNode.insertBefore(hb, hint);
+    on(hb, 'click', function(e){
+      e.stopPropagation();
+      hint.classList.add('on'); hb.disabled = true;
+      if(SELF && n && !quizDone(q)){ (selfLog[n] = selfLog[n] || {}).h = 1; selfSave(); }
+      fit(); refit();
+    });
+  }
+  function finish(){
+    q.classList.add('done');
+    btns.forEach(function(x){ x.disabled = true; });
+    if(sol) sol.classList.add('on');
+    if(hb) hb.disabled = true;
+  }
+  btns.forEach(function(b, i){
     on(b,'click',function(e){
       e.stopPropagation();
+      if(b.disabled) return;
       var ok = b.dataset.ok === '1';
       b.classList.remove('ok','no'); void b.offsetWidth;
       b.classList.add(ok ? 'ok' : 'no');
-      if(say) say.textContent = b.dataset.why || (ok ? 'Правильно.' : 'Ні, спробуймо ще.');
-      if(ok) $$('button',q).forEach(function(x){ x.disabled = true; });
-      fit();
+      if(say) say.innerHTML = b.dataset.why ||
+        (ok ? 'Правильно.' : (SELF ? 'Ні. Подумай ще й обери інший варіант.' : 'Ні, спробуймо ще.'));
+      if(SELF){
+        if(!ok){ b.disabled = true; if(b.dataset.why && say) say.innerHTML += ' <b>Обери інший варіант.</b>'; }
+        if(n && !quizDone(q)){ var r = selfLog[n] = selfLog[n] || {}; r.a = (r.a || '') + LET.charAt(i); selfSave(); }
+        if(ok){ finish(); selfCode(); }
+      } else if(ok) btns.forEach(function(x){ x.disabled = true; });
+      fit(); refit();
     });
   });
+  /* повернувся на сторінку — розвʼязане лишається розвʼязаним */
+  var r0 = SELF && n ? selfLog[n] : null;
+  if(r0){
+    if(r0.h && hint){ hint.classList.add('on'); if(hb) hb.disabled = true; }
+    (r0.a || '').split('').forEach(function(c){
+      var b = btns[LET.indexOf(c)]; if(!b) return;
+      var ok = b.dataset.ok === '1';
+      b.classList.add(ok ? 'ok' : 'no');
+      if(!ok) b.disabled = true; else if(say) say.innerHTML = b.dataset.why || 'Правильно.';
+    });
+    if(btns.some(function(b){ return b.classList.contains('ok'); })) finish();
+  }
 });
+$$('.selfrate').forEach(function(box){
+  var bs = $$('button[data-v]', box);
+  function mark(){ bs.forEach(function(b){ b.classList.toggle('ok', b.dataset.v === String(selfLog.s)); }); }
+  bs.forEach(function(b){ on(b,'click',function(e){ e.stopPropagation(); selfLog.s = +b.dataset.v; selfSave(); mark(); }); });
+  mark();
+});
+$$('.selfcode').forEach(function(box){
+  var c = $('.copy', box); if(!c) return;
+  on(c,'click',function(e){
+    e.stopPropagation();
+    var t = ($('.code', box) || box).textContent, done = function(){ c.textContent = 'Скопійовано ✓'; };
+    if(navigator.clipboard && W.isSecureContext) navigator.clipboard.writeText(t).then(done, function(){});
+    else {
+      var a = el('textarea'); a.value = t; a.style.cssText = 'position:fixed;opacity:0';
+      D.body.appendChild(a); a.select(); try{ D.execCommand('copy'); done(); }catch(err){} a.remove();
+    }
+  });
+});
+if(SELF) selfCode();
 
 /* ─────────────────────────────────────────────────────────────────────
    Чип «випадковий номер» — кнопка просто в смужці «як відповідаємо».
@@ -13410,12 +13559,18 @@ $$('.ppt').forEach(function(box){
        Цикл: один пробіл — одна шафка (стрілка i переходить, значення
        змінюється або додається до лічильника), наприкінці — print.
        data-acc="suma" — імʼя змінної-лічильника (типово suma / dob).
+       data-str="інформатика" — РЯДОК замість списку: у шафках символи (пропуск — ␣),
+         угорі коду рядок a = '…'. Дії: get:i, get:-1, len, all, slice:…, in:форм,
+         count:и, find:лич, startswith:вел, plus: Іванна, times:2, upper, lower,
+         replace:ина:ний, split:и (split: — за пропуском), set:0:і → TypeError
+         (символ рядка не замінити).
    ───────────────────────────────────────────────────────────────────── */
 $$('.arr').forEach(function(box){
-  var NM = box.dataset.name || 'a', NEG = box.hasAttribute('data-neg');
+  var NM = box.dataset.name || 'a', NEG = box.hasAttribute('data-neg'), STR = box.hasAttribute('data-str');
   function P(s){ s = String(s).trim(); return { v: parseFloat(s), f: s.indexOf('.') >= 0 }; }
   function Q(x){ return x.v < 0 ? '(' + F(x) + ')' : F(x); }   /* відʼємне в дії — у дужках */
   function F(x){
+    if(x.s != null) return x.s;
     if(x.f){ var r = Number(x.v.toPrecision(12)); return Number.isInteger(r) ? r + '.0' : String(r); }
     return String(Math.round(x.v));
   }
@@ -13450,14 +13605,77 @@ $$('.arr').forEach(function(box){
     return { idx: idx, stop: stop, say: 'Беремо ' + from + ' ' + to + by + '.' };
   }
 
-  var init = String(box.dataset.vals || '').split(',').filter(function(s){ return s.trim() !== ''; }).map(P);
+  var init = STR ? Array.from(box.dataset.str || '').map(function(c){ return { s: c }; })
+    : String(box.dataset.vals || '').split(',').filter(function(s){ return s.trim() !== ''; }).map(P);
   var ops = String(box.dataset.ops || 'get:0').split('|');
 
   /* Рядки коду й кроки. Крок — функція над станом S + номер рядка + підпис. */
   var lines = [], steps = [];
   var n = init.length;                        /* поточна довжина (для range) */
+
+  /* data-str: рядок як шафки символів */
+  function Sx(a){ return a.map(function(x){ return x.s; }).join(''); }
+  function qs(t){ return "'" + t + "'"; }
+  function hits(t, sub){ var r = [], q = 0; if(!sub) return r; while((q = t.indexOf(sub, q)) >= 0){ r.push(q); q += sub.length; } return r; }
+  function span(at, L){ var r = []; for(var q = 0; q < L; q++) r.push(at + q); return r; }
+  function caseNote(t, sub){ return t.indexOf(sub) < 0 && t.toLowerCase().indexOf(sub.toLowerCase()) >= 0 ? ' Велика й мала літери — різні символи.' : ''; }
+  function strOp(p){
+    var k = p[0], arg = p.slice(1).join(':'), L;
+    function add(code, run){ L = lines.push(code) - 1; var me = L; steps.push({ line: me, run: function(S){ run(S, me, Sx(S.a)); } }); return 1; }
+    if(k === 'all') return add('print(' + NM + ')', function(S, L, t){ S.out[L] = t; S.sel = span(0, t.length);
+      S.say = 'print(' + NM + ') друкує весь рядок — без лапок.'; });
+    if(k === 'slice') return add('print(' + NM + '[' + arg + '])', function(S, L){
+      var r = pyslice(S.a.length, arg), got = r.idx.map(function(q){ return S.a[q].s; }).join('');
+      S.sel = r.idx; S.selNum = 1; S.stop = r.stop; S.out[L] = got;
+      S.say = r.say + ' Символи з шафок ' + (r.idx.length ? r.idx.join(', ') : '— жодної') + ' складаються в новий рядок ' + qs(got) + '.'; });
+    if(k === 'in') return add('print(' + qs(arg) + ' in ' + NM + ')', function(S, L, t){
+      var at = t.indexOf(arg); S.out[L] = at >= 0 ? 'True' : 'False';
+      if(at >= 0){ S.sel = span(at, arg.length); S.say = qs(arg) + ' стоїть у рядку підряд, починаючи з шафки № ' + at + ' — True.'; }
+      else { S.sel = []; S.say = 'Шукаємо ' + qs(arg) + ' підряд і саме в такому порядку — ніде немає: False.' + caseNote(t, arg); } });
+    if(k === 'count') return add('print(' + NM + '.count(' + qs(arg) + '))', function(S, L, t){
+      var h = hits(t, arg); S.sel = []; h.forEach(function(q){ S.sel = S.sel.concat(span(q, arg.length)); });
+      S.out[L] = String(h.length);
+      S.say = h.length ? 'count шукає ' + qs(arg) + ' зліва направо: з шафок ' + h.join(', ') + ' — разом ' + h.length + '.'
+        : qs(arg) + ' не трапилось жодного разу — count дає 0.' + caseNote(t, arg); });
+    if(k === 'find') return add('print(' + NM + '.find(' + qs(arg) + '))', function(S, L, t){
+      var at = t.indexOf(arg); S.out[L] = String(at);
+      if(at >= 0){ S.sel = span(at, arg.length); S.say = 'find повертає номер шафки, з якої ' + qs(arg) + ' починається ВПЕРШЕ: ' + at + '.'; }
+      else { S.sel = []; S.say = qs(arg) + ' у рядку немає — find повертає -1 (без помилки).' + caseNote(t, arg); } });
+    if(k === 'startswith') return add('print(' + NM + '.startswith(' + qs(arg) + '))', function(S, L, t){
+      var ok = t.indexOf(arg) === 0; S.out[L] = ok ? 'True' : 'False'; S.sel = ok ? span(0, arg.length) : [0];
+      S.say = ok ? 'Перші ' + arg.length + ' символи — саме ' + qs(arg) + ': True.'
+        : 'Рядок починається з ' + qs(t.slice(0, arg.length)) + ', а не з ' + qs(arg) + ': False.' + caseNote(t.slice(0, arg.length), arg); });
+    if(k === 'plus') return add('print(' + NM + ' + ' + qs(arg) + ')', function(S, L, t){
+      S.out[L] = t + arg; S.sel = span(0, t.length);
+      S.say = '+ склеює рядки: спершу всі символи ' + NM + ', одразу за ними ' + qs(arg) + '. Пропуск — теж символ. Сам ' + NM + ' не змінився.'; });
+    if(k === 'times') return add('print(' + NM + ' * ' + arg + ')', function(S, L, t){
+      S.out[L] = new Array(+arg + 1).join(t); S.sel = span(0, t.length);
+      S.say = '* повторює рядок ' + arg + ' рази поспіль, без пропусків: ' + (t.length * +arg) + ' символів.'; });
+    if(k === 'upper' || k === 'lower') return add('print(' + NM + '.' + k + '())', function(S, L, t){
+      var r = k === 'upper' ? t.toUpperCase() : t.toLowerCase(); S.out[L] = r;
+      S.sel = []; for(var q = 0; q < t.length; q++) if(r[q] !== t[q]) S.sel.push(q);
+      S.say = k + ' дає НОВИЙ рядок, де всі літери ' + (k === 'upper' ? 'великі' : 'малі') + '; ' + NM + ' лишився ' + qs(t) + '.'; });
+    if(k === 'replace') return add('print(' + NM + '.replace(' + qs(p[1]) + ', ' + qs(p.slice(2).join(':')) + '))', function(S, L, t){
+      var h = hits(t, p[1]), to = p.slice(2).join(':'); S.sel = []; h.forEach(function(q){ S.sel = S.sel.concat(span(q, p[1].length)); });
+      S.out[L] = t.split(p[1]).join(to);
+      S.say = h.length ? 'replace міняє КОЖНЕ ' + qs(p[1]) + ' (шафки ' + S.sel.join(', ') + ') на ' + qs(to) + ' і дає новий рядок; ' + NM + ' не змінився.'
+        : qs(p[1]) + ' у рядку немає — замінювати нічого, рядок той самий.'; });
+    if(k === 'split') return add('print(' + NM + '.split(' + (arg ? qs(arg) : '') + '))', function(S, L, t){
+      var parts = arg ? t.split(arg) : t.split(/\s+/).filter(function(w){ return w !== ''; });
+      S.sel = []; if(arg) hits(t, arg).forEach(function(q){ S.sel = S.sel.concat(span(q, arg.length)); });
+      else for(var q = 0; q < t.length; q++) if(t[q] === ' ') S.sel.push(q);
+      S.out[L] = '[' + parts.map(qs).join(', ') + ']';
+      S.say = 'split ріже рядок у підсвічених шафках (' + (arg ? qs(arg) : 'пропуски') + '); розділювач зникає, шматки стають елементами списку — їх ' + parts.length + '.'; });
+    if(k === 'set') return add(NM + '[' + p[1] + '] = ' + qs(p.slice(2).join(':')), function(S, L){
+      S.hi = +p[1]; S.out[L] = 'TypeError'; S.err[L] = 1;
+      S.say = 'Символ рядка замінити не можна — рядок незмінний. Python зупиняється з TypeError. Потрібен НОВИЙ рядок: зріз і +, або replace.'; });
+    return 0;
+  }
+  if(STR) lines.push(NM + ' = ' + qs(Sx(init)));
+
   ops.forEach(function(o){
     var p = o.split(':'), k = p[0];
+    if(STR && strOp(p)) return;
     if(k === 'get' || k === 'bad'){
       var i = +p[1], L = lines.push('print(' + NM + '[' + i + '])') - 1;
       steps.push({ line: L, run: function(S){
@@ -13707,7 +13925,7 @@ $$('.arr').forEach(function(box){
 
   function cell(k, x, S){
     var c = el('div','ar-c'), v = el('b','ar-v'), ix = el('span','ar-i'), nm = el('small','ar-n'), pt = el('span','ar-p');
-    v.textContent = x ? F(x) : '?'; ix.textContent = k; nm.textContent = NM + '[' + k + ']'; pt.textContent = 'i = ' + k;
+    v.textContent = x ? (x.s === ' ' ? '␣' : F(x)) : '?'; ix.textContent = k; nm.textContent = NM + '[' + k + ']'; pt.textContent = 'i = ' + k;
     c.appendChild(pt); c.appendChild(v); c.appendChild(ix); c.appendChild(nm);
     if(S.hi === k) c.classList.add('hi');
     if(S.chg === k) c.classList.add('chg');
@@ -13728,7 +13946,7 @@ $$('.arr').forEach(function(box){
     $$('i.hide', marks).forEach(function(x){ if(x.classList.contains('on')) st++; });
     if(st === box.__at) return;
     box.__at = st;
-    var S = { a: init.map(function(x){ return { v: x.v, f: x.f }; }), out: {}, err: {}, note: {}, hi: -1, chg: -1, add: -1, ptr: -1, ghost: -1, cnt: 0, acc: null, log: null, say: '',
+    var S = { a: init.map(function(x){ return x.s != null ? { s: x.s } : { v: x.v, f: x.f }; }), out: {}, err: {}, note: {}, hi: -1, chg: -1, add: -1, ptr: -1, ghost: -1, cnt: 0, acc: null, log: null, say: '',
               sel: null, selNum: 0, stop: -1, mv: -1, best: -1 };
     var cur = -1, done = {};
     for(var k = 0; k < st; k++){
@@ -13760,7 +13978,9 @@ $$('.arr').forEach(function(box){
       S.log.forEach(function(r, q){ var tr = el('tr'); if(q === S.log.length - 1 && S.ptr >= 0) tr.className = 'now';
         r.forEach(function(t){ var td = el('td'); td.textContent = t; tr.appendChild(td); }); logEl.appendChild(tr); });
     } else logEl.style.display = 'none';
-    say.textContent = st === 0
+    say.textContent = st === 0 && STR
+      ? 'Рядок ' + NM + ' = ' + qs(Sx(init)) + ' — ' + init.length + ' символів, кожен у своїй шафці з номером. Що виведе код? Спершу прогноз, потім пробіл.'
+      : st === 0
       ? (init.length ? 'Список ' + NM + ' — ' + init.length + ' шафок у ряд. Під кожною — її номер (індекс).'
                      : 'Список ' + NM + ' = [] порожній: шафок ще немає.') + ' Що виведе код? Спершу прогноз, потім пробіл.'
       : S.say;

@@ -184,7 +184,7 @@ ANIM = {
               "range цикл for уведення виведення print suma dob сума добуток елементів списку значення "
               "елемента змінити значення python пайтон фрагмент проєкту виконайте в зошиті зріз зрізи slice "
               "відʼємний індекс з кінця останній передостанній max min sum найбільший найменший insert "
-              "remove pop count index clear метод методи in паліндром",
+              "remove pop count index clear метод методи in паліндром рядок рядки рядкова величина str символ символи find replace split upper lower startswith підрядок",
         розмітка='<div class="arr" data-name="a" data-vals="4,-3.8,0,3.5,-4,5.1,-2" '
                  'data-ops="get:3|set:4:+3|append:6|len|bad:8"></div>  ·  '
                  'data-ops="for:**2" (також for:+10) — змінити кожен елемент  ·  '
@@ -193,7 +193,10 @@ ANIM = {
                  'data-ops="for:max" (for:min) — пошук найбільшого  ·  data-neg data-ops="get:-1|get:-2"  ·  '
                  'data-wide data-ops="slice:2:6|slice:1:8:2|slice:9:5:-1|slice:::-1"  ·  '
                  'data-ops="plus:10,12|times:2|in:6|sum|min|max"  ·  '
-                 'data-ops="count:4|index:4|insert:1:3|remove:4|pop:2|pop|index:5|clear|sort|sort:rev"'),
+                 'data-ops="count:4|index:4|insert:1:3|remove:4|pop:2|pop|index:5|clear|sort|sort:rev"  ·  '
+                 'data-str="інформатика" — РЯДОК: символи в шафках, ops get:i, get:-1, len, all, slice:…, in:форм, '
+                 'count:и, find:лич, startswith:вел, plus: Іванна, times:2, upper, lower, replace:ина:ний, split:и, '
+                 'set:0:і → TypeError'),
     ".typ": dict(
         що="змінні як коробки з наклейкою типу: зліва код, пробіл виконує рядок, праворуч від нього вивід Python; "
            "праворуч «памʼять» — кожна змінна коробкою з імʼям, значенням і наклейкою int / float / str / bool, "

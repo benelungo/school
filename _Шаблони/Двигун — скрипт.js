@@ -9382,12 +9382,18 @@ $$('.ppt').forEach(function(box){
        Цикл: один пробіл — одна шафка (стрілка i переходить, значення
        змінюється або додається до лічильника), наприкінці — print.
        data-acc="suma" — імʼя змінної-лічильника (типово suma / dob).
+       data-str="інформатика" — РЯДОК замість списку: у шафках символи (пропуск — ␣),
+         угорі коду рядок a = '…'. Дії: get:i, get:-1, len, all, slice:…, in:форм,
+         count:и, find:лич, startswith:вел, plus: Іванна, times:2, upper, lower,
+         replace:ина:ний, split:и (split: — за пропуском), set:0:і → TypeError
+         (символ рядка не замінити).
    ───────────────────────────────────────────────────────────────────── */
 $$('.arr').forEach(function(box){
-  var NM = box.dataset.name || 'a', NEG = box.hasAttribute('data-neg');
+  var NM = box.dataset.name || 'a', NEG = box.hasAttribute('data-neg'), STR = box.hasAttribute('data-str');
   function P(s){ s = String(s).trim(); return { v: parseFloat(s), f: s.indexOf('.') >= 0 }; }
   function Q(x){ return x.v < 0 ? '(' + F(x) + ')' : F(x); }   /* відʼємне в дії — у дужках */
   function F(x){
+    if(x.s != null) return x.s;
     if(x.f){ var r = Number(x.v.toPrecision(12)); return Number.isInteger(r) ? r + '.0' : String(r); }
     return String(Math.round(x.v));
   }
@@ -9422,14 +9428,77 @@ $$('.arr').forEach(function(box){
     return { idx: idx, stop: stop, say: 'Беремо ' + from + ' ' + to + by + '.' };
   }
 
-  var init = String(box.dataset.vals || '').split(',').filter(function(s){ return s.trim() !== ''; }).map(P);
+  var init = STR ? Array.from(box.dataset.str || '').map(function(c){ return { s: c }; })
+    : String(box.dataset.vals || '').split(',').filter(function(s){ return s.trim() !== ''; }).map(P);
   var ops = String(box.dataset.ops || 'get:0').split('|');
 
   /* Рядки коду й кроки. Крок — функція над станом S + номер рядка + підпис. */
   var lines = [], steps = [];
   var n = init.length;                        /* поточна довжина (для range) */
+
+  /* data-str: рядок як шафки символів */
+  function Sx(a){ return a.map(function(x){ return x.s; }).join(''); }
+  function qs(t){ return "'" + t + "'"; }
+  function hits(t, sub){ var r = [], q = 0; if(!sub) return r; while((q = t.indexOf(sub, q)) >= 0){ r.push(q); q += sub.length; } return r; }
+  function span(at, L){ var r = []; for(var q = 0; q < L; q++) r.push(at + q); return r; }
+  function caseNote(t, sub){ return t.indexOf(sub) < 0 && t.toLowerCase().indexOf(sub.toLowerCase()) >= 0 ? ' Велика й мала літери — різні символи.' : ''; }
+  function strOp(p){
+    var k = p[0], arg = p.slice(1).join(':'), L;
+    function add(code, run){ L = lines.push(code) - 1; var me = L; steps.push({ line: me, run: function(S){ run(S, me, Sx(S.a)); } }); return 1; }
+    if(k === 'all') return add('print(' + NM + ')', function(S, L, t){ S.out[L] = t; S.sel = span(0, t.length);
+      S.say = 'print(' + NM + ') друкує весь рядок — без лапок.'; });
+    if(k === 'slice') return add('print(' + NM + '[' + arg + '])', function(S, L){
+      var r = pyslice(S.a.length, arg), got = r.idx.map(function(q){ return S.a[q].s; }).join('');
+      S.sel = r.idx; S.selNum = 1; S.stop = r.stop; S.out[L] = got;
+      S.say = r.say + ' Символи з шафок ' + (r.idx.length ? r.idx.join(', ') : '— жодної') + ' складаються в новий рядок ' + qs(got) + '.'; });
+    if(k === 'in') return add('print(' + qs(arg) + ' in ' + NM + ')', function(S, L, t){
+      var at = t.indexOf(arg); S.out[L] = at >= 0 ? 'True' : 'False';
+      if(at >= 0){ S.sel = span(at, arg.length); S.say = qs(arg) + ' стоїть у рядку підряд, починаючи з шафки № ' + at + ' — True.'; }
+      else { S.sel = []; S.say = 'Шукаємо ' + qs(arg) + ' підряд і саме в такому порядку — ніде немає: False.' + caseNote(t, arg); } });
+    if(k === 'count') return add('print(' + NM + '.count(' + qs(arg) + '))', function(S, L, t){
+      var h = hits(t, arg); S.sel = []; h.forEach(function(q){ S.sel = S.sel.concat(span(q, arg.length)); });
+      S.out[L] = String(h.length);
+      S.say = h.length ? 'count шукає ' + qs(arg) + ' зліва направо: з шафок ' + h.join(', ') + ' — разом ' + h.length + '.'
+        : qs(arg) + ' не трапилось жодного разу — count дає 0.' + caseNote(t, arg); });
+    if(k === 'find') return add('print(' + NM + '.find(' + qs(arg) + '))', function(S, L, t){
+      var at = t.indexOf(arg); S.out[L] = String(at);
+      if(at >= 0){ S.sel = span(at, arg.length); S.say = 'find повертає номер шафки, з якої ' + qs(arg) + ' починається ВПЕРШЕ: ' + at + '.'; }
+      else { S.sel = []; S.say = qs(arg) + ' у рядку немає — find повертає -1 (без помилки).' + caseNote(t, arg); } });
+    if(k === 'startswith') return add('print(' + NM + '.startswith(' + qs(arg) + '))', function(S, L, t){
+      var ok = t.indexOf(arg) === 0; S.out[L] = ok ? 'True' : 'False'; S.sel = ok ? span(0, arg.length) : [0];
+      S.say = ok ? 'Перші ' + arg.length + ' символи — саме ' + qs(arg) + ': True.'
+        : 'Рядок починається з ' + qs(t.slice(0, arg.length)) + ', а не з ' + qs(arg) + ': False.' + caseNote(t.slice(0, arg.length), arg); });
+    if(k === 'plus') return add('print(' + NM + ' + ' + qs(arg) + ')', function(S, L, t){
+      S.out[L] = t + arg; S.sel = span(0, t.length);
+      S.say = '+ склеює рядки: спершу всі символи ' + NM + ', одразу за ними ' + qs(arg) + '. Пропуск — теж символ. Сам ' + NM + ' не змінився.'; });
+    if(k === 'times') return add('print(' + NM + ' * ' + arg + ')', function(S, L, t){
+      S.out[L] = new Array(+arg + 1).join(t); S.sel = span(0, t.length);
+      S.say = '* повторює рядок ' + arg + ' рази поспіль, без пропусків: ' + (t.length * +arg) + ' символів.'; });
+    if(k === 'upper' || k === 'lower') return add('print(' + NM + '.' + k + '())', function(S, L, t){
+      var r = k === 'upper' ? t.toUpperCase() : t.toLowerCase(); S.out[L] = r;
+      S.sel = []; for(var q = 0; q < t.length; q++) if(r[q] !== t[q]) S.sel.push(q);
+      S.say = k + ' дає НОВИЙ рядок, де всі літери ' + (k === 'upper' ? 'великі' : 'малі') + '; ' + NM + ' лишився ' + qs(t) + '.'; });
+    if(k === 'replace') return add('print(' + NM + '.replace(' + qs(p[1]) + ', ' + qs(p.slice(2).join(':')) + '))', function(S, L, t){
+      var h = hits(t, p[1]), to = p.slice(2).join(':'); S.sel = []; h.forEach(function(q){ S.sel = S.sel.concat(span(q, p[1].length)); });
+      S.out[L] = t.split(p[1]).join(to);
+      S.say = h.length ? 'replace міняє КОЖНЕ ' + qs(p[1]) + ' (шафки ' + S.sel.join(', ') + ') на ' + qs(to) + ' і дає новий рядок; ' + NM + ' не змінився.'
+        : qs(p[1]) + ' у рядку немає — замінювати нічого, рядок той самий.'; });
+    if(k === 'split') return add('print(' + NM + '.split(' + (arg ? qs(arg) : '') + '))', function(S, L, t){
+      var parts = arg ? t.split(arg) : t.split(/\s+/).filter(function(w){ return w !== ''; });
+      S.sel = []; if(arg) hits(t, arg).forEach(function(q){ S.sel = S.sel.concat(span(q, arg.length)); });
+      else for(var q = 0; q < t.length; q++) if(t[q] === ' ') S.sel.push(q);
+      S.out[L] = '[' + parts.map(qs).join(', ') + ']';
+      S.say = 'split ріже рядок у підсвічених шафках (' + (arg ? qs(arg) : 'пропуски') + '); розділювач зникає, шматки стають елементами списку — їх ' + parts.length + '.'; });
+    if(k === 'set') return add(NM + '[' + p[1] + '] = ' + qs(p.slice(2).join(':')), function(S, L){
+      S.hi = +p[1]; S.out[L] = 'TypeError'; S.err[L] = 1;
+      S.say = 'Символ рядка замінити не можна — рядок незмінний. Python зупиняється з TypeError. Потрібен НОВИЙ рядок: зріз і +, або replace.'; });
+    return 0;
+  }
+  if(STR) lines.push(NM + ' = ' + qs(Sx(init)));
+
   ops.forEach(function(o){
     var p = o.split(':'), k = p[0];
+    if(STR && strOp(p)) return;
     if(k === 'get' || k === 'bad'){
       var i = +p[1], L = lines.push('print(' + NM + '[' + i + '])') - 1;
       steps.push({ line: L, run: function(S){
@@ -9679,7 +9748,7 @@ $$('.arr').forEach(function(box){
 
   function cell(k, x, S){
     var c = el('div','ar-c'), v = el('b','ar-v'), ix = el('span','ar-i'), nm = el('small','ar-n'), pt = el('span','ar-p');
-    v.textContent = x ? F(x) : '?'; ix.textContent = k; nm.textContent = NM + '[' + k + ']'; pt.textContent = 'i = ' + k;
+    v.textContent = x ? (x.s === ' ' ? '␣' : F(x)) : '?'; ix.textContent = k; nm.textContent = NM + '[' + k + ']'; pt.textContent = 'i = ' + k;
     c.appendChild(pt); c.appendChild(v); c.appendChild(ix); c.appendChild(nm);
     if(S.hi === k) c.classList.add('hi');
     if(S.chg === k) c.classList.add('chg');
@@ -9700,7 +9769,7 @@ $$('.arr').forEach(function(box){
     $$('i.hide', marks).forEach(function(x){ if(x.classList.contains('on')) st++; });
     if(st === box.__at) return;
     box.__at = st;
-    var S = { a: init.map(function(x){ return { v: x.v, f: x.f }; }), out: {}, err: {}, note: {}, hi: -1, chg: -1, add: -1, ptr: -1, ghost: -1, cnt: 0, acc: null, log: null, say: '',
+    var S = { a: init.map(function(x){ return x.s != null ? { s: x.s } : { v: x.v, f: x.f }; }), out: {}, err: {}, note: {}, hi: -1, chg: -1, add: -1, ptr: -1, ghost: -1, cnt: 0, acc: null, log: null, say: '',
               sel: null, selNum: 0, stop: -1, mv: -1, best: -1 };
     var cur = -1, done = {};
     for(var k = 0; k < st; k++){
@@ -9732,7 +9801,9 @@ $$('.arr').forEach(function(box){
       S.log.forEach(function(r, q){ var tr = el('tr'); if(q === S.log.length - 1 && S.ptr >= 0) tr.className = 'now';
         r.forEach(function(t){ var td = el('td'); td.textContent = t; tr.appendChild(td); }); logEl.appendChild(tr); });
     } else logEl.style.display = 'none';
-    say.textContent = st === 0
+    say.textContent = st === 0 && STR
+      ? 'Рядок ' + NM + ' = ' + qs(Sx(init)) + ' — ' + init.length + ' символів, кожен у своїй шафці з номером. Що виведе код? Спершу прогноз, потім пробіл.'
+      : st === 0
       ? (init.length ? 'Список ' + NM + ' — ' + init.length + ' шафок у ряд. Під кожною — її номер (індекс).'
                      : 'Список ' + NM + ' = [] порожній: шафок ще немає.') + ' Що виведе код? Спершу прогноз, потім пробіл.'
       : S.say;
