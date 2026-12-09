@@ -6122,7 +6122,7 @@ $$('.trkind').forEach(function(box){
      data-labels="A,B,C" — свої букви. Праворуч ознаки, як у трапеції.
    ───────────────────────────────────────────────────────────────────── */
 $$('.trkind[data-mode]').forEach(function(box){
-  if(/^iso/.test(box.dataset.mode)) return;
+  if(/^(iso|mba|bis)/.test(box.dataset.mode)) return;
   var sd = box.dataset.mode === 'side';
   var L = (box.dataset.labels || 'A,B,C').split(',');
   var A = sd ? [110,230] : [80,210], B = sd ? [310,230] : [330,210];
@@ -6279,6 +6279,152 @@ $$('.trkind[data-mode^="iso"]').forEach(function(box){
     say.textContent = ST[st].say;
     if(st >= 1 && was === 0) atween(box, 1, -1, 1300, flip);
     else if(!(st === 2 && was === 1)) flip(st >= 1 ? -1 : 1);
+    fit();
+  };
+  box.__paint();
+});
+
+/* ─────────────────────────────────────────────────────────────────────
+   C42c · .trkind data-mode="mba" — медіана, бісектриса й висота з однієї
+     вершини. Пробіл: медіана AM (риски BM = MC) → бісектриса AL (рівні
+     дужки при A) → висота AH (квадратик) → вершина їде, трикутник стає
+     тупокутним: основа висоти — на продовженні BC (штрих) → вершина стає
+     над серединою (AB = AC): три відрізки злились в один.
+     <div class="trkind" data-mode="mba"></div>
+     data-labels="A,B,C,M,L,H" — свої букви.
+   C42d · .trkind data-mode="bis" — теорема про бісектрису рівнобедреного:
+     AB = AC, AN — бісектриса → половина △BAN перевертається навколо AN і
+     лягає на △CAN (I ознака) → BN = NC, медіана → ∠BNA = ∠CNA, суміжні,
+     по 90°, висота.  data-labels="A,B,C,N".
+   ───────────────────────────────────────────────────────────────────── */
+function trUnit(p, q){ var dx = q[0]-p[0], dy = q[1]-p[1], n = Math.sqrt(dx*dx + dy*dy) || 1; return [dx/n, dy/n, n]; }
+function trSq(v, p, q, d){
+  var a = trUnit(v, p), b = trUnit(v, q);
+  return 'M ' + (v[0]+a[0]*d).toFixed(1) + ' ' + (v[1]+a[1]*d).toFixed(1) +
+    ' L ' + (v[0]+a[0]*d+b[0]*d).toFixed(1) + ' ' + (v[1]+a[1]*d+b[1]*d).toFixed(1) +
+    ' L ' + (v[0]+b[0]*d).toFixed(1) + ' ' + (v[1]+b[1]*d).toFixed(1);
+}
+$$('.trkind[data-mode="mba"]').forEach(function(box){
+  var L = (box.dataset.labels || 'A,B,C,M,L,H').split(',');
+  var a = L[0], b = L[1], c = L[2], m = L[3], l = L[4], h = L[5];
+  var B = [80,230], C = [340,230];
+  var ST = [
+    {A:[120,60], p:'', say:'Трикутник ' + a + b + c + '. З вершини ' + a + ' проведемо до сторони ' + b + c + ' три різні відрізки.'},
+    {A:[120,60], p:a + m + ' — медіана: ' + b + m + ' = ' + m + c, say:'Медіана сполучає вершину із серединою протилежної сторони: ' + m + ' — середина ' + b + c + ', ' + b + m + ' = ' + m + c + '.'},
+    {A:[120,60], p:a + l + ' — бісектриса: ∠' + b + a + l + ' = ∠' + l + a + c, say:'Бісектриса ділить кут ' + a + ' навпіл і доходить до протилежної сторони: ∠' + b + a + l + ' = ∠' + l + a + c + '.'},
+    {A:[120,60], p:a + h + ' — висота: ' + a + h + ' ⊥ ' + b + c, say:'Висота — перпендикуляр з вершини до прямої ' + b + c + ': кут при ' + h + ' прямий. Три відрізки — три різні точки ' + h + ', ' + l + ', ' + m + '.'},
+    {A:[30,90], p:'кут ' + b + ' тупий — ' + h + ' за межами ' + b + c, say:'Кут ' + b + ' став тупим: перпендикуляр з ' + a + ' падає на продовження сторони ' + b + c + ' (штрих). Висота — до прямої, а не лише до відрізка.'},
+    {A:[210,50], p:a + b + ' = ' + a + c + ' — усі три збіглися', say:'Вершина стала над серединою: ' + a + b + ' = ' + a + c + ', трикутник рівнобедрений. Медіана, бісектриса й висота до основи злились в один відрізок.'}
+  ];
+  box.textContent = '';
+  var s = trSvg(box, '0 24 380 256', 'Медіана, бісектриса і висота трикутника');
+  var ext = s.__n('line', {'class':'pl ex'});
+  var poly = s.__n('polygon', {'class':'sh'});
+  var sm = s.__n('line', {'class':'sg md'}), sb = s.__n('line', {'class':'sg bi'}), sh = s.__n('line', {'class':'sg ht'});
+  var tk = [s.__n('line', {'class':'tk'}), s.__n('line', {'class':'tk'})];
+  var ar = [s.__n('path', {'class':'ta bi'}), s.__n('path', {'class':'ta bi'})];
+  var sq = s.__n('path', {'class':'ta ht'});
+  var lb = [a, b, c, m, l, h].map(function(t){ var e = s.__n('text', {'class':'lb'}); e.textContent = t; return e; });
+  var list = el('ul', 'tr-prop');
+  list.innerHTML = ST.slice(1).map(function(t){ return '<li><b>·</b><span>' + t.p + '</span></li>'; }).join('');
+  box.appendChild(list);
+  var pr = $$('li', list), say = asay(box);
+  var marks = el('div', 'hmk');
+  marks.innerHTML = new Array(ST.length).join('<i class="hide"></i>');
+  box.appendChild(marks);
+  var st = 0;
+  function show(e, on){ e.style.opacity = on ? 1 : 0; }
+  function paint(A){
+    var M = [(B[0]+C[0])/2, B[1]];
+    var ab = trUnit(A, B)[2], ac = trUnit(A, C)[2];
+    var Lp = [(B[0]*ac + C[0]*ab)/(ab + ac), B[1]];
+    var H = [A[0], B[1]];
+    poly.setAttribute('points', trPts([A, B, C]));
+    qcLine(sm, A, M); qcLine(sb, A, Lp); qcLine(sh, A, H);
+    qcLine(ext, [Math.min(H[0], B[0]) - 14, B[1]], B);
+    trTick(tk[0], B, M); trTick(tk[1], M, C);
+    ar[0].setAttribute('d', qcAng(A, B, Lp, 30, 50).d);
+    ar[1].setAttribute('d', qcAng(A, Lp, C, 36, 50).d);
+    sq.setAttribute('d', trSq(H, A, C, 13));
+    trAt(lb[0], A, 0, -10); trAt(lb[1], B, H[0] < B[0] ? 10 : -14, 24); trAt(lb[2], C, 14, 24);
+    var one = Math.abs(M[0] - A[0]) < 1;
+    lb[3].textContent = one ? m + ' = ' + l + ' = ' + h : m;
+    trAt(lb[3], M, 0, 26); trAt(lb[4], Lp, 0, 26); trAt(lb[5], H, 0, 26);
+    show(sm, st >= 1); tk.forEach(function(t){ show(t, st >= 1); }); show(lb[3], st >= 1);
+    show(sb, st >= 2); ar.forEach(function(t){ show(t, st >= 2); }); show(lb[4], st >= 2 && !one);
+    show(sh, st >= 3); show(sq, st >= 3); show(lb[5], st >= 3 && !one);
+    show(ext, st >= 3 && H[0] < B[0] - 1);
+  }
+  var cur = ST[0].A.slice();
+  box.__at = -1;
+  box.__paint = function(){
+    var k = trStep(marks, ST.length);
+    if(k === box.__at) return;
+    var first = box.__at < 0;
+    box.__at = st = k;
+    pr.forEach(function(li, i){
+      var on = i < st; li.classList.toggle('on', on); $('b', li).textContent = on ? '✓' : '·';
+      $('span', li).style.visibility = on ? 'visible' : 'hidden';
+    });
+    say.textContent = ST[st].say;
+    var to = ST[st].A, from = cur.slice();
+    if(first || (to[0] === from[0] && to[1] === from[1])){ cur = to.slice(); paint(cur); }
+    else atween(box, 0, 1, 900, function(t){
+      cur = [from[0] + (to[0]-from[0])*t, from[1] + (to[1]-from[1])*t]; paint(cur);
+    });
+    fit();
+  };
+  box.__paint();
+});
+$$('.trkind[data-mode="bis"]').forEach(function(box){
+  var L = (box.dataset.labels || 'A,B,C,N').split(',');
+  var a = L[0], b = L[1], c = L[2], n = L[3];
+  var A = [210,56], B = [90,236], C = [330,236], N = [210,236], X = 210;
+  var ST = [
+    {p:a + b + ' = ' + a + c + ', ∠' + b + a + n + ' = ∠' + c + a + n, say:'Дано: трикутник рівнобедрений, ' + a + b + ' = ' + a + c + ', основа ' + b + c + '. ' + a + n + ' — бісектриса: ∠' + b + a + n + ' = ∠' + c + a + n + '.'},
+    {p:'△' + b + a + n + ' = △' + c + a + n + ' — за I ознакою', say:'Перегинаємо по ' + a + n + ': ' + a + b + ' лягає на ' + a + c + ' (рівні сторони, рівні кути), ' + a + n + ' — спільна. Трикутники рівні за I ознакою.'},
+    {p:b + n + ' = ' + n + c + ' ⇒ ' + a + n + ' — медіана', say:'Точка ' + b + ' лягла на ' + c + ': відповідні сторони ' + b + n + ' = ' + n + c + '. ' + n + ' — середина основи, ' + a + n + ' — медіана.'},
+    {p:'∠' + b + n + a + ' = ∠' + c + n + a + ' = 90° ⇒ ' + a + n + ' — висота', say:'∠' + b + n + a + ' = ∠' + c + n + a + ' — відповідні кути, і вони суміжні: разом 180°, тобто по 90°. ' + a + n + ' ⊥ ' + b + c + ' — висота.'}
+  ];
+  box.textContent = '';
+  var s = trSvg(box, '50 22 320 250', 'Бісектриса рівнобедреного трикутника — медіана і висота');
+  s.__n('polygon', {'class':'sh', points: trPts([A, B, C])});
+  var copy = s.__n('polygon', {'class':'cp'});
+  var seg = s.__n('line', {'class':'sg bi'}); qcLine(seg, A, N);
+  var tk = [s.__n('line', {'class':'tk'}), s.__n('line', {'class':'tk'})];
+  trTick(tk[0], A, B); trTick(tk[1], A, C);
+  var tn = [0,1].map(function(){ return s.__n('line', {'class':'tk md'}); });
+  trTick(tn[0], B, N); trTick(tn[1], N, C);
+  var ar = [s.__n('path', {'class':'ta bi', d: qcAng(A, B, N, 30, 50).d}), s.__n('path', {'class':'ta bi', d: qcAng(A, N, C, 30, 50).d})];
+  var sq = s.__n('path', {'class':'ta ht', d: trSq(N, A, C, 14)});
+  [[a, 210, 44], [b, 74, 256], [c, 346, 256], [n, 210, 262]].forEach(function(t){
+    var e = s.__n('text', {'class':'lb', x: t[1], y: t[2]}); e.textContent = t[0];
+  });
+  var list = el('ul', 'tr-prop');
+  list.innerHTML = ST.map(function(t){ return '<li><b>·</b><span>' + t.p + '</span></li>'; }).join('');
+  box.appendChild(list);
+  var pr = $$('li', list), say = asay(box);
+  var marks = el('div', 'hmk');
+  marks.innerHTML = new Array(ST.length).join('<i class="hide"></i>');
+  box.appendChild(marks);
+  function flip(k){ copy.setAttribute('points', trPts([B, A, N].map(function(p){ return [X + (p[0] - X)*k, p[1]]; }))); }
+  box.__at = -1;
+  box.__paint = function(){
+    var st = trStep(marks, ST.length);
+    if(st === box.__at) return;
+    var was = box.__at; box.__at = st;
+    pr.forEach(function(li, i){
+      li.classList.toggle('on', i <= st); $('b', li).textContent = i <= st ? '✓' : '·';
+      $('span', li).style.visibility = i <= st ? 'visible' : 'hidden';
+    });
+    tk.forEach(function(t){ t.style.opacity = 1; });
+    ar.forEach(function(t){ t.style.opacity = 1; });
+    tn.forEach(function(t){ t.style.opacity = st >= 2 ? 1 : 0; });
+    sq.style.opacity = st >= 3 ? 1 : 0;
+    copy.style.opacity = st >= 1 ? 1 : 0;
+    say.textContent = ST[st].say;
+    if(st >= 1 && was === 0) atween(box, 1, -1, 1300, flip);
+    else flip(st >= 1 ? -1 : 1);
     fit();
   };
   box.__paint();

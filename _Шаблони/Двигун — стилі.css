@@ -2219,7 +2219,15 @@ dialog textarea{width:100%;min-height:150px;border:var(--bw) solid var(--edge);b
 .trkind text.tv{font:700 16px "JetBrains Mono",monospace;text-anchor:middle;fill:var(--ink)}
 .trkind text.tv.big{fill:var(--marker)}
 .trkind[data-mode] .tk{transition:opacity .3s}
-.trkind[data-mode^="iso"] .asay{flex:1 0 100%;text-align:center;font-size:clamp(14px,calc(1.8*var(--u)),22px);color:var(--ink)}
+.trkind[data-mode^="iso"] .asay,.trkind[data-mode="mba"] .asay,.trkind[data-mode="bis"] .asay{flex:1 0 100%;text-align:center;font-size:clamp(14px,calc(1.8*var(--u)),22px);color:var(--ink)}
+/* .trkind data-mode="mba" | "bis" — медіана, бісектриса, висота */
+.trkind .sg{stroke-width:3;stroke-linecap:round;transition:opacity .3s}
+.trkind .sg.md,.trkind .tk.md{stroke:var(--sun)}
+.trkind .sg.bi,.trkind .ta.bi{stroke:var(--nb)}
+.trkind .sg.ht,.trkind .ta.ht{stroke:var(--marker)}
+.trkind .ta.bi,.trkind .ta.ht{stroke-width:2.5;transition:opacity .3s}
+.trkind[data-mode="mba"] .lb{transition:opacity .3s}
+.trkind .pl.ex{stroke:var(--ink);stroke-width:2.4;stroke-dasharray:7 6;transition:opacity .3s}
 .trkind .cp{fill:var(--sun-soft);fill-opacity:.7;stroke:var(--sun);stroke-width:4;stroke-linejoin:round;transition:opacity .3s}
 .trkind[data-mode] .tr-svg{flex:1 1 360px;max-width:min(100%,calc(52*var(--u)))}/*compat{*/@supports not ((width:min(1px,2px))){.trkind[data-mode] .tr-svg{max-width:100%}}/*}compat*/
 
