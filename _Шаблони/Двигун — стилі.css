@@ -2480,6 +2480,50 @@ dialog textarea{width:100%;min-height:150px;border:var(--bw) solid var(--edge);b
 .ruler .ru-h2{fill:var(--check);opacity:.4}
 .ruler .ru-bad{font:700 18px "JetBrains Mono",monospace;fill:var(--marker);text-anchor:middle;transition:opacity .3s}
 .ruler .ru-pen{fill:var(--sun);stroke:var(--ink);stroke-width:1.2;stroke-linejoin:round;transition:opacity .3s}
+/* C64 · .hyp — графік y = k/x: таблиця → точки → гілки гіперболи */
+.hyp{display:grid;grid-template-columns:auto minmax(10em,24em);grid-template-areas:"t t" "g s";justify-content:center;align-items:center;column-gap:clamp(10px,2vw,28px);row-gap:.35em}/*compat{*/@supports not (display:grid){.hyp{display:block;text-align:center}}/*}compat*/
+.hyp .hy-t{grid-area:t;justify-self:center}
+.hyp .tr-svg{grid-area:g}
+
+.hyp .hmk{display:none}
+.hyp .hy-t{width:auto;border-collapse:collapse;font:600 clamp(14px,calc(1.7*var(--u)),22px) "JetBrains Mono",monospace;color:var(--ink)}
+.hyp .hy-t th,.hyp .hy-t td{border:1.5px solid var(--line);padding:.12em .45em;text-align:center;min-width:2.3em;height:1.5em;transition:background .3s,opacity .3s}
+.hyp .hy-t th{color:var(--soft);font-style:italic}
+.hyp .hy-t td.on{background:color-mix(in srgb,var(--pen) 16%,transparent)}
+.hyp .hy-t td.z{opacity:0;color:var(--marker)}
+.hyp .hy-t td.z.vis{opacity:1}
+.hyp .tr-svg{width:min(100%,calc(44*var(--u)))}
+.hyp .tr-svg svg{display:block;width:100%;height:auto;max-height:var(--fh,46vh)}
+.hyp .asay{grid-area:s;text-align:left;min-height:2.8em;font-size:clamp(15px,calc(1.8*var(--u)),22px);line-height:1.4}
+.hyp .hy-g{stroke:var(--line);stroke-width:1}
+.hyp .hy-ax{stroke:var(--ink);stroke-width:2;transition:stroke .3s,stroke-width .3s}
+.hyp .hy-ax.bad{stroke:var(--marker);stroke-width:4.5}
+.hyp .hy-ar{fill:var(--ink)}
+.hyp .hy-l{font:italic 700 17px "Charter",Georgia,serif;fill:var(--ink)}
+.hyp .hy-n{font:600 11px "JetBrains Mono",monospace;fill:var(--soft);text-anchor:middle}
+.hyp .hy-qn{font:700 20px "Charter",Georgia,serif;fill:var(--soft);text-anchor:middle;opacity:.7}
+.hyp .hy-q{fill:var(--sun);opacity:0;transition:opacity .4s}
+.hyp .hy-q.on{opacity:.2}
+.hyp .hy-p{fill:var(--pen);stroke:var(--paper);stroke-width:1.5;transition:opacity .25s}
+.hyp .hy-c{fill:none;stroke:var(--pen);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.hyp .hy-f{font:700 16px "JetBrains Mono",monospace;fill:var(--pen);transition:opacity .3s}
+/* C65 · .akind — кут і види кутів (5 кл., без градусів) */
+.akind{display:grid;grid-template-columns:auto minmax(10em,24em);grid-template-areas:"g n" "g s";justify-content:center;align-items:center;column-gap:clamp(10px,2vw,28px)}/*compat{*/@supports not (display:grid){.akind{display:block;text-align:center}}/*}compat*/
+.akind .hmk{display:none}
+.akind .tr-svg{grid-area:g;width:min(100%,calc(46*var(--u)))}
+.akind .tr-svg svg{display:block;width:100%;height:auto;max-height:var(--fh,40vh)}
+.akind .asay{grid-area:s;align-self:start;min-height:2.8em;font-size:clamp(15px,calc(1.8*var(--u)),22px);line-height:1.4}
+.akind .ak-n{grid-area:n;align-self:end;min-height:1.3em;font:700 clamp(18px,calc(2.3*var(--u)),30px) "Charter",Georgia,serif;color:var(--pen)}
+.akind .ak-r{stroke:var(--ink);stroke-width:3.5;stroke-linecap:round}
+.akind .ak-r.b.on{stroke:var(--pen)}
+.akind .ak-sec{fill:var(--sun);fill-opacity:.35;stroke:var(--sun);stroke-width:2;transition:opacity .25s}
+.akind .ak-sq{fill:none;stroke:var(--marker);stroke-width:3;transition:opacity .25s}
+.akind .ak-gh{stroke:var(--soft);stroke-width:2.2;stroke-dasharray:7 6;transition:opacity .3s}
+.akind .ak-fold{stroke:var(--marker);stroke-width:2;stroke-dasharray:3 5;transition:opacity .3s}
+.akind .ak-o{fill:var(--ink)}
+.akind .ak-o.on{fill:var(--marker)}
+.akind .ak-l{font:italic 700 22px "Charter",Georgia,serif;fill:var(--ink);text-anchor:middle}
+.akind .ak-l.on{fill:var(--marker)}
 /* C53 · .midline — середня лінія трикутника */
 .midline .hmk{display:none}
 .midline{display:flex;flex-direction:column;align-items:center}
