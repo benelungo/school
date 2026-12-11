@@ -8047,19 +8047,27 @@ html:root:not(#mm) #bot-hot .work .kind{background:#f5a524;color:#1a1300;box-sha
   function нотаП(т, погано){ panel.innerHTML = '<p class="note' + (погано ? ' bad' : '') + '">' + esc(т) + '</p>'; }
 
   /* ── вхід ── */
-  var код = '', увійшов = false, вхідЙде = false;
+  /* Спроба входу — лише коли код змінився. Відмову за кодом не повторюємо зовсім,
+     збій звʼязку — не частіше ніж раз на 5 хв: 11.12.2026 повтор кожні 2 с за хвилину
+     вичерпав ліміт невдалих спроб, а в школі весь клас виходить з однієї IP-адреси. */
+  var код = '', увійшов = false, вхідЙде = false, невдалий = '', повторПісля = 0;
   function стежити(){
     var к = чистий(load('код'));
     if (к.length !== 8){ if (код){ код = ''; увійшов = false; hot.hidden = mine.hidden = true; } return; }
     if (к === код && (увійшов || вхідЙде)) return;
+    if (к === невдалий || (к === код && Date.now() < повторПісля)) return;
     код = к; увійти();
   }
   function увійти(){
     if (load('бот:вхід') === код){ увійшов = true; стан(); return; }
     вхідЙде = true;
-    запит('POST', '/api/login', JSON.stringify({ code: код, device: пристрій }), 'text/plain', function(d){
+    запит('POST', '/api/login', JSON.stringify({ code: код, device: пристрій }), 'text/plain', function(d, st){
       вхідЙде = false;
-      if (!d.ok) return;                 // невідомий код або сервер мовчить — меню просто не показуємо
+      if (!d.ok){                        // меню просто не показуємо
+        if (st === 403 || st === 400) невдалий = код;
+        else повторПісля = Date.now() + 300000;
+        return;
+      }
       store('бот:вхід', код); увійшов = true;
       стан();
     });
@@ -8077,7 +8085,7 @@ html:root:not(#mm) #bot-hot .work .kind{background:#f5a524;color:#1a1300;box-sha
     if (!увійшов) return;
     перепитано = Date.now();
     запит('GET', '/api/state?' + t(), null, null, function(d, st){
-      if (st === 401){ store('бот:вхід', ''); увійшов = false; увійти(); return; }
+      if (st === 401){ store('бот:вхід', ''); увійшов = false; return; }   // наступна перевірка коду (2 с) увійде ще раз — один раз
       if (!d.ok) return;
       роль = d.role;
       if (роль === 'вчитель'){ hot.hidden = mine.hidden = true; return; }   // учителеві — кабінет
