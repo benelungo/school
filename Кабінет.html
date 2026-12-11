@@ -1746,7 +1746,7 @@ footer{margin-top:40px;border-top:2px solid var(--edge);padding-top:16px;
     класиЧіпи($('б-класи'), function(к){ СТАН.клас = к; store('вчитель:клас', к); БВ.робота = null; малюватиБот(); });
     бот('/api/t/photos', { cls: СТАН.клас }, function(d){
       if (!d.ok) return текст($('б-нота'), d.error);
-      if (!d.works.length) return текст($('б-нота'), СТАН.клас + ': роботи ще не розсилались.');
+      if (!d.works.length) return текст($('б-нота'), СТАН.клас + ': робіт розіслано не було й фото ще немає.');
       var пари = [];
       for (var i = 0; i < d.works.length; i++) пари.push([String(d.works[i].i), d.works[i].title.replace(' | ', ' · ')]);
       намалюватиЧіпи($('б-роботи'), пари, БВ.робота, function(w){ БВ.робота = w; малюватиБот(); }, true);

@@ -8177,8 +8177,8 @@ html:root:not(#mm) #bot-hot .work .kind{background:#f5a524;color:#1a1300;box-sha
     запит('GET', '/api/photos?' + t(), null, null, function(d){
       if (вид !== 'photos') return;
       if (!d.ok) return нотаП(d.error, true);
-      if (!d.works.length) return нотаП('Тобі ще не надсилали жодної роботи — фото немає до чого додати.');
-      panel.innerHTML = d.works.some(function(w){ return !w.photos.length; })
+      if (!d.works.length) return нотаП('Робіт, до яких можна додати фото, ще немає.');
+      panel.innerHTML = d.works.some(function(w){ return w.sent && !w.photos.length; })
         ? '<p class="note bad">⚠ До деяких робіт ще немає фото зошита — додай їх.</p>' : '';
       d.works.forEach(function(w){
         var к = карткаФото(w);
@@ -8192,7 +8192,7 @@ html:root:not(#mm) #bot-hot .work .kind{background:#f5a524;color:#1a1300;box-sha
     var c = D.createElement('div'); c.className = 'bm-card';
     function намалювати(){
       var n = w.photos.length;
-      c.innerHTML = '<h3>' + (n ? '' : '⚠ ') + esc(назваРоботи(w.title)) + '</h3><p class="note">' + (n ? 'Фото: ' + n : 'Фото ще немає.') + '</p>' +
+      c.innerHTML = '<h3>' + (n || !w.sent ? '' : '⚠ ') + esc(назваРоботи(w.title)) + '</h3><p class="note">' + (n ? 'Фото: ' + n : 'Фото ще немає.') + '</p>' +
         '<div class="bm-photos"></div><div class="bm-acts"><label class="btn">➕ Додати фото' +
         '<input type="file" accept="image/*" multiple hidden></label></div><p class="note bm-st"></p>';
       var сітка = c.querySelector('.bm-photos'), st = c.querySelector('.bm-st');
