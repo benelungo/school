@@ -7950,6 +7950,304 @@ html:root:not(#mm) .note.ok{color:var(--check)}
   })();
 })();
 </script>
+<!-- ── як у Telegram-боті: «Моє» (оцінки, незданні, фото) і резервне посилання на початку уроку.
+     Дані — веб-API бота bot/schoolbot.py на bot.school.mimory.space (рішення вчителя 11.12.2026).
+     Основний скрипт сторінки не чіпаємо: беремо той самий код із localStorage('код'). ── -->
+<style id="bot-web-css">
+#bot-hot{margin-top:18px}
+#bot-hot .bm-warn{margin:6px 0 0}
+html:root:not(#mm) #bot-hot .work{border:2px solid #f5a524;-webkit-animation:botHot 1.6s ease-in-out infinite;animation:botHot 1.6s ease-in-out infinite}
+html:root:not(#mm) #bot-hot .work .kind{background:#f5a524;color:#1a1300;box-shadow:none}
+#bot-hot .work + .work{margin-top:10px}
+@-webkit-keyframes botHot{0%,100%{box-shadow:0 0 0 0 rgba(245,165,36,.55)}50%{box-shadow:0 0 0 9px rgba(245,165,36,0)}}
+@keyframes botHot{0%,100%{box-shadow:0 0 0 0 rgba(245,165,36,.55)}50%{box-shadow:0 0 0 9px rgba(245,165,36,0)}}
+@media (prefers-reduced-motion:reduce){html:root:not(#mm) #bot-hot .work{-webkit-animation:none;animation:none}}
+#mine{margin-top:22px}
+#mine .chip{margin:0 7px 7px 0}
+#mine-panel{margin-top:6px}
+.bm-card{border:1px solid var(--edge);border-radius:14px;background:var(--card);padding:14px 16px;margin-bottom:10px}
+.bm-card h3{margin:0 0 6px;font-size:1rem}
+.bm-card h4{margin:10px 0 2px;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.bm-row{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-pack:justify;-webkit-justify-content:space-between;justify-content:space-between;-webkit-box-align:center;-webkit-align-items:center;align-items:center;padding:6px 0;border-top:1px solid var(--edge)}
+.bm-row > *{margin-left:10px}.bm-row > *:first-child{margin-left:0}
+.bm-mark{font-weight:800;min-width:2.4em;text-align:center;border-radius:8px;padding:2px 8px;color:#fff;background:#8a8a99}
+.bm-mark.n10{background:#1f9d55}.bm-mark.n7{background:#3b82f6}.bm-mark.n4{background:#d97706}.bm-mark.n1{background:#dc2626}
+.bm-acts .btn{margin:8px 8px 0 0}
+.bm-photos{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:8px -4px 0}
+.bm-ph{width:150px;margin:4px;text-align:center}
+.bm-ph img{width:150px;height:150px;-o-object-fit:cover;object-fit:cover;border-radius:10px;display:block;background:var(--edge)}
+.bm-ph .btn{margin-top:6px;font-size:12px;padding:6px 10px;white-space:nowrap}
+.bm-link{display:block;margin-top:10px}
+</style>
+<script id="bot-web">
+/* ES5 навмисно: межа iOS 12 / Android 5 / Chrome 109. */
+(function(){
+  'use strict';
+  var D = document;
+  function load(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  var API = load('бот:api') || 'https://bot.school.mimory.space';   // 'бот:api' — лише для перевірки з локального бота
+  function store(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+  function esc(t){ return String(t == null ? '' : t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function чистий(к){ return String(к||'').toUpperCase().replace(/[^0-9A-Z]/g,'').slice(0,8); }
+  function рівень(о){ о = +о; return о >= 10 ? 'n10' : о >= 7 ? 'n7' : о >= 4 ? 'n4' : о >= 1 ? 'n1' : ''; }
+  var ЯРЛИК = { 'контрольна':'Контрольна', 'самостійна':'Самостійна' };
+
+  /* Посилання з кабінету «увійти одразу» несе код в адресі. Головний скрипт
+     його вже прочитав і зберіг — прибираємо з рядка адреси, щоб учень не
+     переслав код разом із посиланням. */
+  if (/[?&]/.test(location.search) && /%D0%BA%D0%BE%D0%B4=|код=/i.test(location.search) && history.replaceState){
+    try { history.replaceState(null, '', location.pathname + location.hash); } catch(e){}
+  }
+
+  /* ідентифікатор цього браузера = акаунт «сайт» у боті (як окремий Telegram-акаунт) */
+  var пристрій = load('бот:пристрій');
+  if (!/^[A-Za-z0-9_-]{24,64}$/.test(пристрій || '')){
+    var abc = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789', s = '', i, rnd = null;
+    try { rnd = new Uint8Array(32); (window.crypto || window.msCrypto).getRandomValues(rnd); } catch(e){ rnd = null; }
+    for (i = 0; i < 32; i++) s += abc.charAt((rnd ? rnd[i] : Math.floor(Math.random() * 256)) % abc.length);
+    пристрій = s; store('бот:пристрій', s);
+  }
+
+  function запит(метод, шлях, тіло, тип, коли){
+    var x = new XMLHttpRequest();
+    x.open(метод, API + шлях, true);
+    if (тип) x.setRequestHeader('Content-Type', тип);
+    x.timeout = метод === 'POST' && тіло && тіло.size ? 180000 : 90000;
+    x.onload = function(){
+      var d = null;
+      try { d = JSON.parse(x.responseText); } catch(e){}
+      коли(d || { ok:false, error:'Сервер відповів незрозуміло. Спробуй ще раз.' }, x.status);
+    };
+    x.onerror = x.ontimeout = function(){ коли({ ok:false, error:'Немає звʼязку з сервером. Перевір інтернет і спробуй ще раз.' }, 0); };
+    x.send(тіло || null);
+  }
+  function t(){ return 't=' + encodeURIComponent(пристрій); }
+
+  /* ── розмітка: картки «зараз» над роботами, «Моє» під ними ── */
+  var app = D.getElementById('app'), works = D.getElementById('works'), extra = D.getElementById('extra');
+  if (!app || !works) return;
+  var hot = D.createElement('section'); hot.id = 'bot-hot'; hot.hidden = true;
+  works.parentNode.insertBefore(hot, works);
+  var mine = D.createElement('section'); mine.id = 'mine'; mine.hidden = true;
+  mine.innerHTML = '<h2 class="sect">Моє</h2><div class="chips" role="group" aria-label="Моє">' +
+    '<button type="button" class="chip" data-v="grades" aria-pressed="false">📊 Мої оцінки</button>' +
+    '<button type="button" class="chip" data-v="todo" aria-pressed="false">📝 Незданні роботи</button>' +
+    '<button type="button" class="chip" data-v="photos" aria-pressed="false">📷 Мої фото</button></div>' +
+    '<div id="mine-panel"></div>';
+  (extra || works).parentNode.insertBefore(mine, (extra || works).nextSibling);
+  var panel = D.getElementById('mine-panel');
+  var вид = '';
+  [].forEach.call(mine.querySelectorAll('.chip'), function(b){
+    b.addEventListener('click', function(){
+      вид = вид === b.getAttribute('data-v') ? '' : b.getAttribute('data-v');
+      [].forEach.call(mine.querySelectorAll('.chip'), function(c){ c.setAttribute('aria-pressed', c.getAttribute('data-v') === вид ? 'true' : 'false'); });
+      малювати();
+    });
+  });
+  function нотаП(т, погано){ panel.innerHTML = '<p class="note' + (погано ? ' bad' : '') + '">' + esc(т) + '</p>'; }
+
+  /* ── вхід ── */
+  var код = '', увійшов = false, вхідЙде = false;
+  function стежити(){
+    var к = чистий(load('код'));
+    if (к.length !== 8){ if (код){ код = ''; увійшов = false; hot.hidden = mine.hidden = true; } return; }
+    if (к === код && (увійшов || вхідЙде)) return;
+    код = к; увійти();
+  }
+  function увійти(){
+    if (load('бот:вхід') === код){ увійшов = true; стан(); return; }
+    вхідЙде = true;
+    запит('POST', '/api/login', JSON.stringify({ code: код, device: пристрій }), 'text/plain', function(d){
+      вхідЙде = false;
+      if (!d.ok) return;                 // невідомий код або сервер мовчить — меню просто не показуємо
+      store('бот:вхід', код); увійшов = true;
+      стан();
+    });
+  }
+  var LOGOUT = D.getElementById('logout');
+  if (LOGOUT) LOGOUT.addEventListener('click', function(){
+    store('бот:вхід', '');
+    try { if (navigator.sendBeacon) { navigator.sendBeacon(API + '/api/logout?' + t(), ''); return; } } catch(e){}
+    запит('POST', '/api/logout?' + t(), '', 'text/plain', function(){});
+  });
+
+  /* ── стан: роль і роботи, що вже почались ── */
+  var роль = '', перепитано = 0;
+  function стан(){
+    if (!увійшов) return;
+    перепитано = Date.now();
+    запит('GET', '/api/state?' + t(), null, null, function(d, st){
+      if (st === 401){ store('бот:вхід', ''); увійшов = false; увійти(); return; }
+      if (!d.ok) return;
+      роль = d.role;
+      if (роль === 'вчитель'){ hot.hidden = mine.hidden = true; return; }   // учителеві — кабінет
+      mine.hidden = false;
+      гарячі(d.pending || []);
+    });
+  }
+  function гарячі(список){
+    if (!список.length){ hot.hidden = true; hot.innerHTML = ''; return; }
+    var h = '<h2 class="sect">Зараз робота</h2>';
+    список.forEach(function(p){
+      h += '<a class="work" href="' + esc(p.link) + '"><span class="kind">' + esc(ЯРЛИК[p.kind] || 'Робота') + '</span>' +
+        '<span class="grow"><b>' + esc(p.title) + '</b><br><span class="mins">' + esc(p.subject) +
+        ' · твоє особисте посилання, робота почнеться одразу</span></span><span class="mins">Почати →</span></a>';
+    });
+    h += '<p class="note bm-warn">🔒 Посилання з твоїм кодом — нікому не пересилай. Здати можна лише раз. ' +
+         '📷 Після роботи додай фото зошита в «Мої фото».</p>';
+    hot.innerHTML = h; hot.hidden = false;
+    /* Вкладка сайту сама веде в роботу — один раз на кожне відкриття вікна (вчитель, 11.12.2026). */
+    for (var i = 0; i < список.length; i++){
+      var ключ = 'бот:стрибок:' + список[i].key + '|' + список[i].opened;
+      if (!load(ключ)){ store(ключ, '1'); location.href = список[i].link; return; }
+    }
+  }
+  setInterval(function(){ стежити(); }, 2000);
+  setInterval(function(){ if (!D.hidden && Date.now() - перепитано > 55000) стан(); }, 5000);
+  D.addEventListener('visibilitychange', function(){ if (!D.hidden && Date.now() - перепитано > 20000) стан(); });
+
+  /* ── панелі ── */
+  function малювати(){
+    if (!вид){ panel.innerHTML = ''; return; }
+    if (вид === 'grades') оцінки();
+    if (вид === 'todo') незданні();
+    if (вид === 'photos') фото();
+  }
+
+  function оцінки(){
+    нотаП('Збираю оцінки…');
+    запит('GET', '/api/grades?' + t(), null, null, function(d){
+      if (вид !== 'grades') return;
+      if (!d.ok) return нотаП(d.error, true);
+      var h = '';
+      d.subjects.forEach(function(s){
+        h += '<div class="bm-card"><h3>' + esc(s.subject) + '</h3>';
+        if (!s.kinds.length) h += '<p class="note">Оцінок поки немає.</p>';
+        s.kinds.forEach(function(k){
+          h += '<h4>' + esc(k.label) + '</h4>';
+          k.marks.forEach(function(m){
+            h += '<div class="bm-row"><span>' + esc(m.name) + '</span><span class="bm-mark ' + рівень(m.mark) + '">' + esc(m.mark) + '</span></div>';
+          });
+        });
+        h += '</div>';
+      });
+      panel.innerHTML = h || '<p class="note">Оцінок поки немає.</p>';
+    });
+  }
+
+  function незданні(){
+    нотаП('Перевіряю, що ти вже здав…');
+    запит('GET', '/api/todo?' + t(), null, null, function(d){
+      if (вид !== 'todo') return;
+      if (!d.ok) return нотаП(d.error, true);
+      if (!d.works.length) return нотаП('✅ Незданих контрольних і самостійних немає.');
+      panel.innerHTML = '<p class="note">Ще не здано (вікно вже почалось). Натисни роботу, щоб отримати особисте посилання.</p>';
+      d.works.forEach(function(w){
+        var c = D.createElement('div'); c.className = 'bm-card';
+        var від = w.from || '';
+        c.innerHTML = '<h3>' + esc(w.title) + ' · ' + esc(w.subject) + '</h3><p class="note">з ' + esc(від.slice(8,10) + '.' + від.slice(5,7)) + '</p>' +
+          '<div class="bm-acts"><button type="button" class="btn">Отримати посилання</button></div><div class="bm-out"></div>';
+        var b = c.querySelector('.btn'), out = c.querySelector('.bm-out');
+        b.addEventListener('click', function(){
+          b.disabled = true; b.textContent = 'Хвилинку…';
+          запит('POST', '/api/late?' + t() + '&w=' + encodeURIComponent(w.wid), '', 'text/plain', function(r){
+            if (!r.ok){ b.disabled = false; b.textContent = 'Отримати посилання'; out.innerHTML = '<p class="note bad">' + esc(r.error) + '</p>'; return; }
+            b.parentNode.removeChild(b);
+            out.innerHTML = '<p class="note">Робота почнеться одразу, без входу й таймера. Здати можна лише раз. 🔒 Не пересилай посилання нікому — у ньому твій код.</p>' +
+              '<p class="note bad">⚠ Після роботи обовʼязково додай фото зошита з розвʼязаннями — у «Мої фото».</p>' +
+              '<a class="btn bm-link" href="' + esc(r.link) + '">Почати: ' + esc(r.title) + '</a>';
+          });
+        });
+        panel.appendChild(c);
+      });
+    });
+  }
+
+  function назваРоботи(т){ return String(т).split(' | ').reverse().join(' · '); }
+  function фото(повідомлення, дляРоботи){
+    if (!повідомлення) нотаП('Завантажую фото…');
+    запит('GET', '/api/photos?' + t(), null, null, function(d){
+      if (вид !== 'photos') return;
+      if (!d.ok) return нотаП(d.error, true);
+      if (!d.works.length) return нотаП('Тобі ще не надсилали жодної роботи — фото немає до чого додати.');
+      panel.innerHTML = d.works.some(function(w){ return !w.photos.length; })
+        ? '<p class="note bad">⚠ До деяких робіт ще немає фото зошита — додай їх.</p>' : '';
+      d.works.forEach(function(w){
+        var к = карткаФото(w);
+        if (повідомлення && w.wid === дляРоботи) к.querySelector('.bm-st').textContent = повідомлення;
+        panel.appendChild(к);
+      });
+    });
+  }
+
+  function карткаФото(w){
+    var c = D.createElement('div'); c.className = 'bm-card';
+    function намалювати(){
+      var n = w.photos.length;
+      c.innerHTML = '<h3>' + (n ? '' : '⚠ ') + esc(назваРоботи(w.title)) + '</h3><p class="note">' + (n ? 'Фото: ' + n : 'Фото ще немає.') + '</p>' +
+        '<div class="bm-photos"></div><div class="bm-acts"><label class="btn">➕ Додати фото' +
+        '<input type="file" accept="image/*" multiple hidden></label></div><p class="note bm-st"></p>';
+      var сітка = c.querySelector('.bm-photos'), st = c.querySelector('.bm-st');
+      w.photos.forEach(function(p, i){
+        var f = D.createElement('div'); f.className = 'bm-ph';
+        f.innerHTML = '<a href="' + API + '/api/photo?' + t() + '&id=' + p.id + '" target="_blank" rel="noopener">' +
+          '<img alt="Фото ' + (i + 1) + '" src="' + API + '/api/photo?' + t() + '&id=' + p.id + '"></a>' +
+          '<button type="button" class="btn ghost sm">🗑 Видалити</button>';
+        var del = f.querySelector('button'), точно = false;
+        del.addEventListener('click', function(){
+          if (!точно){ точно = true; del.textContent = 'Точно видалити?'; return; }
+          del.disabled = true;
+          запит('POST', '/api/photo_delete?' + t() + '&id=' + p.id, '', 'text/plain', function(r){
+            if (!r.ok){ del.disabled = false; st.textContent = r.error; return; }
+            фото('🗑 Видалено.', w.wid);
+          });
+        });
+        сітка.appendChild(f);
+      });
+      var inp = c.querySelector('input');
+      inp.addEventListener('change', function(){
+        var файли = [].slice.call(inp.files || []), k = 0;
+        if (!файли.length) return;
+        inp.disabled = true;
+        (function наступне(){
+          if (k >= файли.length){ фото('📷 Прийнято фото: ' + файли.length + '.', w.wid); return; }
+          st.textContent = 'Надсилаю ' + (k + 1) + ' з ' + файли.length + '…';
+          стиснути(файли[k], function(blob){
+            запит('POST', '/api/photo?' + t() + '&w=' + encodeURIComponent(w.wid), blob, blob.type || 'application/octet-stream', function(r){
+              if (!r.ok){ фото('Фото ' + (k + 1) + ': ' + r.error + (k ? ' (попередні ' + k + ' прийнято)' : ''), w.wid); return; }
+              k++; наступне();
+            });
+          });
+        })();
+      });
+    }
+    намалювати();
+    return c;
+  }
+
+  /* Велике фото зменшуємо до 2000 px (JPEG 85 %). Лише там, де браузер сам
+     повертає фото за EXIF, коли малює його (image-orientation): у старих
+     iOS/Android зменшене фото лягло б боком — туди йде оригінал. */
+  function стиснути(файл, коли){
+    var повертає = false;
+    try { повертає = !!(window.CSS && CSS.supports && CSS.supports('image-orientation', 'from-image')); } catch(e){}
+    if (!повертає || файл.size < 2500000 || !/^image\/(jpeg|png|webp)$/.test(файл.type) || !window.URL || !URL.createObjectURL) return коли(файл);
+    var img = new Image(), url = URL.createObjectURL(файл);
+    img.onload = function(){
+      var w = img.naturalWidth, h = img.naturalHeight, k = Math.min(1, 2000 / Math.max(w, h));
+      var c = D.createElement('canvas'); c.width = Math.round(w * k); c.height = Math.round(h * k);
+      try { c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); } catch(e){ URL.revokeObjectURL(url); return коли(файл); }
+      URL.revokeObjectURL(url);
+      if (!c.toBlob) return коли(файл);
+      c.toBlob(function(b){ коли(b && b.size < файл.size ? b : файл); }, 'image/jpeg', 0.85);
+    };
+    img.onerror = function(){ URL.revokeObjectURL(url); коли(файл); };
+    img.src = url;
+  }
+
+  стежити();
+})();
+</script>
 <script id="mm-drops">/* MIMORY · поле крапель сайту. Набори й орбіти — LiquidBackground.tsx лендингу mimory.space
    (широкий і телефонний); прокрутка дає обмежене відставання (стеля LAG px), а не поштовх. */
 (function(){

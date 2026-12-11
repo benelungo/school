@@ -197,6 +197,17 @@ tr.нема-в-списку td.ліва{background:var(--marker-soft);color:var(
 .учень b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .код{font-family:"JetBrains Mono",monospace;font-weight:700;letter-spacing:.08em}
 
+/* ─────────── бот і сайт (веб-API бота, 11.12.2026) ─────────── */
+.акаунти{font-size:12px;color:var(--soft);text-align:right}
+.акаунти.кілька{color:var(--marker,#c0392b);font-weight:700}
+.учень.поза b{opacity:.55}
+.розсилка{background:var(--card);border:1px solid var(--edge);border-radius:12px;padding:10px 13px;margin-bottom:8px;font-size:14px}
+.розсилка .де{font-size:12px;color:var(--soft)}
+.альбом{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:8px -4px 0}
+.альбом a{display:block;margin:4px;width:170px;font-size:12px;color:var(--soft);text-decoration:none;text-align:center}
+.альбом img{width:170px;height:170px;-o-object-fit:cover;object-fit:cover;border-radius:10px;display:block;background:var(--sunk)}
+.альбом a.видалене img{opacity:.45}
+
 /* ─────────── панель деталей і експорт ─────────── */
 .панель{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);
   border-top:2px solid var(--pen);box-shadow:var(--sh3);padding:14px 16px;
@@ -279,6 +290,20 @@ footer{margin-top:40px;border-top:2px solid var(--edge);padding-top:16px;
   </div>
   <p class="note" id="у-нота"></p>
   <div id="у-список"></div>
+</section>
+
+<section id="v-бот" hidden>
+  <div class="controls">
+    <div class="chips" id="б-види" role="group" aria-label="Що показати"></div>
+  </div>
+  <div class="controls">
+    <div class="chips" id="б-класи" role="group" aria-label="Клас"></div>
+  </div>
+  <div class="controls">
+    <div class="chips" id="б-роботи" role="group" aria-label="Робота"></div>
+  </div>
+  <p class="note" id="б-нота"></p>
+  <div id="б-вміст"></div>
 </section>
 
 <section id="v-експорт" hidden>
@@ -1055,7 +1080,7 @@ footer{margin-top:40px;border-top:2px solid var(--edge);padding-top:16px;
 
   /* ─────────────────── розділи ─────────────────── */
   var ВИДИ = [['класи','Класи'],['журнал','Журнал'],['роботи','Роботи'],
-              ['учні','Учні й коди'],['експорт','Експорт у «Мрію»']];
+              ['учні','Учні й коди'],['бот','Бот і сайт'],['експорт','Експорт у «Мрію»']];
 
   function намалюватиЧіпи(куди, значення, вибране, коли, малий){
     очистити(куди);
@@ -1084,6 +1109,7 @@ footer{margin-top:40px;border-top:2px solid var(--edge);padding-top:16px;
     if (вид === 'журнал') малюватиЖурнал();
     if (вид === 'роботи') малюватиРоботи();
     if (вид === 'учні') малюватиУчнів();
+    if (вид === 'бот') малюватиБот();
     if (вид === 'експорт') малюватиЕкспорт();
   }
 
@@ -1624,12 +1650,150 @@ footer{margin-top:40px;border-top:2px solid var(--edge);padding-top:16px;
           b.type = 'button';
           b.onclick = function(){ копіювати(у.код, b); };
           рядок.appendChild(b);
+          /* Посилання, з яким учень одразу входить на сайт (код зберігається в його
+             браузері, з адреси сайт його прибирає). Вчитель, 11.12.2026. */
+          var вх = ел('button', 'btn ghost sm', 'Вхід на сайт');
+          вх.type = 'button';
+          вх.title = 'Скопіювати посилання, за яким учень одразу увійде на сайт';
+          вх.onclick = function(){ копіювати(САЙТ + '?' + encodeURIComponent('код') + '=' + у.код, вх); };
+          рядок.appendChild(вх);
           сітка.appendChild(рядок);
         })(від.учні[i]);
       }
       куди.appendChild(сітка);
       текст($('у-нота'), СТАН.клас + ' · учнів: ' + від.учні.length +
             ' · резерв відкрито для робіт: ' + (від.дозволено || []).length);
+    });
+  }
+
+  /* ─────────────────── 5а. бот і сайт: хто увійшов, розсилки, фото ───────────
+     Дані — веб-API Telegram-бота (bot/schoolbot.py, bot.school.mimory.space),
+     той самий, що й /who, /schedule, /photos у боті. Ключ — код учителя. */
+  var БОТ = load('бот:api') || 'https://bot.school.mimory.space';
+  var БВ = { вид:'хто', робота:null };
+  function бот(шлях, параметри, коли, метод){
+    var q = ['k=' + encodeURIComponent(СТАН.код)];
+    for (var k in параметри) if (параметри.hasOwnProperty(k)) q.push(encodeURIComponent(k) + '=' + encodeURIComponent(параметри[k]));
+    var x = new XMLHttpRequest();
+    x.open(метод || 'GET', БОТ + шлях + '?' + q.join('&'), true);
+    x.timeout = 90000;
+    x.onload = function(){ var d = null; try { d = JSON.parse(x.responseText); } catch(e){} коли(d || { ok:false, error:'Сервер бота відповів незрозуміло.' }); };
+    x.onerror = x.ontimeout = function(){ коли({ ok:false, error:'Сервер бота не відповідає (bot.school.mimory.space).' }); };
+    x.send(метод === 'POST' ? '' : null);
+  }
+  function фотоБота(id){ return БОТ + '/api/photo?k=' + encodeURIComponent(СТАН.код) + '&id=' + id; }
+  function дата(iso){ iso = String(iso || ''); return iso.slice(8,10) + '.' + iso.slice(5,7) + ' ' + iso.slice(11,16); }
+
+  function малюватиБот(){
+    намалюватиЧіпи($('б-види'), [['хто','Хто увійшов'],['розсилки','Найближчі розсилки'],['фото','Фото робіт']],
+                   БВ.вид, function(в){ БВ.вид = в; БВ.робота = null; малюватиБот(); });
+    var куди = $('б-вміст');
+    очистити(куди); очистити($('б-роботи')); очистити($('б-класи'));
+    текст($('б-нота'), 'Збираємо…');
+    if (БВ.вид === 'хто') return ботХто(куди);
+    if (БВ.вид === 'розсилки') return ботРозсилки(куди);
+    ботФото(куди);
+  }
+
+  function ботХто(куди){
+    бот('/api/t/who', {}, function(d){
+      очистити(куди);
+      if (!d.ok) return текст($('б-нота'), d.error);
+      текст($('б-нота'), 'Акаунт — кожен Telegram і кожен браузер, де учень увійшов кодом (📱 телефон, 💻 ПК). ' +
+            'Кілька акаунтів на один код позначено червоним. Учителів: ' + d.teachers.length + '.');
+      for (var i = 0; i < d.classes.length; i++){
+        var к = d.classes[i];
+        var є = 0;
+        for (var j = 0; j < к.students.length; j++) if (к.students[j].accounts.length) є++;
+        куди.appendChild(текст(ел('h2', 'sect'), к.cls + ' — увійшли ' + є + ' з ' + к.students.length));
+        if (к.error){ куди.appendChild(ел('p', 'note bad', к.error)); continue; }
+        var сітка = ел('div', 'учні');
+        for (j = 0; j < к.students.length; j++){
+          var у = к.students[j], рядок = ел('div', 'учень' + (у.accounts.length ? '' : ' поза'));
+          рядок.appendChild(текст(ел('b'), у.учень || у.name));
+          var список = [];
+          for (var m = 0; m < у.accounts.length; m++){
+            var а = у.accounts[m];
+            список.push((а.platform === 'tg' ? '✈ ' : '') + (а.handle || а.platform) + ' · ' + дата(а.joined).slice(0, 5));
+          }
+          var підпис = ел('span', 'акаунти' + (у.accounts.length > 1 ? ' кілька' : ''), список.length ? список.join('\n') : '—');
+          підпис.style.whiteSpace = 'pre-line';
+          рядок.appendChild(підпис);
+          сітка.appendChild(рядок);
+        }
+        куди.appendChild(сітка);
+      }
+    });
+  }
+
+  function ботРозсилки(куди){
+    бот('/api/t/schedule', {}, function(d){
+      очистити(куди);
+      if (!d.ok) return текст($('б-нота'), d.error);
+      текст($('б-нота'), d.rows.length ? 'Резервні посилання розсилаються на початку уроку в день «від» вікна — у Telegram і на сайт.'
+                                         : 'Найближчих КР/СР з вікном немає.');
+      for (var i = 0; i < d.rows.length; i++){
+        var r = d.rows[i], б = ел('div', 'розсилка');
+        б.appendChild(текст(ел('b'), (r.sent ? '✅ ' : '⏳ ') + дата(r.at) + ' · ' + r.title));
+        б.appendChild(ел('div', 'де', r.why));
+        if (r.flags.length) б.appendChild(ел('div', 'note bad', '⚠ ' + r.flags.join('; ')));
+        куди.appendChild(б);
+      }
+    });
+  }
+
+  function ботФото(куди){
+    класиЧіпи($('б-класи'), function(к){ СТАН.клас = к; store('вчитель:клас', к); БВ.робота = null; малюватиБот(); });
+    бот('/api/t/photos', { cls: СТАН.клас }, function(d){
+      if (!d.ok) return текст($('б-нота'), d.error);
+      if (!d.works.length) return текст($('б-нота'), СТАН.клас + ': роботи ще не розсилались.');
+      var пари = [];
+      for (var i = 0; i < d.works.length; i++) пари.push([String(d.works[i].i), d.works[i].title.replace(' | ', ' · ')]);
+      намалюватиЧіпи($('б-роботи'), пари, БВ.робота, function(w){ БВ.робота = w; малюватиБот(); }, true);
+      if (БВ.робота == null) return текст($('б-нота'), 'Виберіть роботу.');
+      бот('/api/t/photos', { cls: СТАН.клас, w: БВ.робота }, function(r){
+        очистити(куди);
+        if (!r.ok) return текст($('б-нота'), r.error);
+        var з = 0;
+        for (var j = 0; j < r.students.length; j++) if (r.students[j].n) з++;
+        текст($('б-нота'), 'Фото надіслали ' + з + ' з ' + r.students.length + ' учнів, що увійшли в бота чи на сайт. Натисніть учня, щоб побачити фото.');
+        var сітка = ел('div', 'учні'), альбом = ел('div');
+        for (j = 0; j < r.students.length; j++){
+          (function(у){
+            var рядок = ел('div', 'учень' + (у.n || у.deleted ? '' : ' поза'));
+            рядок.appendChild(текст(ел('b'), у.name));
+            рядок.appendChild(ел('span', 'акаунти', (у.n ? '✓ ' + у.n : '—') + (у.deleted ? ' (+' + у.deleted + ' 🗑)' : '')));
+            if (у.n || у.deleted){
+              рядок.style.cursor = 'pointer';
+              рядок.onclick = function(){ ботАльбом(альбом, у); };
+            }
+            сітка.appendChild(рядок);
+          })(r.students[j]);
+        }
+        куди.appendChild(сітка);
+        куди.appendChild(альбом);
+      });
+    });
+  }
+
+  function ботАльбом(куди, у){
+    очистити(куди);
+    куди.appendChild(ел('p', 'note', 'Завантажуємо фото…'));
+    бот('/api/t/photos', { cls: СТАН.клас, w: БВ.робота, code: у.code }, function(r){
+      очистити(куди);
+      if (!r.ok) return куди.appendChild(ел('p', 'note bad', r.error));
+      куди.appendChild(текст(ел('h2', 'sect'), у.name + ' · ' + r.photos.length + ' фото'));
+      var а = ел('div', 'альбом');
+      for (var i = 0; i < r.photos.length; i++){
+        var ф = r.photos[i], п = ел('a', ф.deleted ? 'видалене' : '');
+        п.href = фотоБота(ф.id); п.target = '_blank'; п.rel = 'noopener';
+        var img = ел('img'); img.src = фотоБота(ф.id); img.alt = 'Фото ' + (i + 1);
+        п.appendChild(img);
+        п.appendChild(D.createTextNode(дата(ф.at) + (ф.web ? ' · сайт' : ' · Telegram') + (ф.deleted ? ' · 🗑 видалене учнем' : '')));
+        а.appendChild(п);
+      }
+      куди.appendChild(а);
+      куди.scrollIntoView({ behavior:'smooth', block:'start' });
     });
   }
 
