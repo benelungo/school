@@ -93,10 +93,15 @@ function availH(){
    тоді, коли компонент сам про це згадає: 15.10.2026 відповідь № 430 у 5-З
    ховалась під панеллю саме так. У межах одного входу на слайд масштаб
    лише зменшується (s.__k) — крок назад не роздуває слайд знову. */
+/* Телефон (≤ 620 px, 11.12.2026): слайд НЕ стискаємо — на вузькому екрані він
+   довгий, і масштаб падав до 0.42 (текст не прочитати). Замість цього сторінка
+   прокручується пальцем; див. «телефон» у стилях. */
+function phone(){ return !!(W.matchMedia && W.matchMedia('(max-width:620px)').matches); }
 function fit(){
   var s = slides[cur];
   if(!s) return;
   s.style.transform = '';
+  if(phone()){ s.style.transformOrigin = ''; s.__k = 1; return; }
   var h = s.scrollHeight, a = availH();
   var k = (a > 0 && h > a + 1) ? Math.max(0.45, a / h) : 1;
   if(s.__k && s.__k < k) k = s.__k;
@@ -441,6 +446,7 @@ function applyState(i, revealAll){
   var s = slides[cur];
   s.classList.add('on');
   s.__k = 0;                            /* новий вхід — масштаб рахуємо наново */
+  if(phone()) W.scrollTo(0, 0);         /* телефон: сторінка прокручується — новий слайд з початку */
   $$('.hide', s).forEach(function(x){ x.classList.toggle('on', !!revealAll); });
   if(revealAll) runCount(s);
   resetTimer(s);

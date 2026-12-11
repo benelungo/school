@@ -197,6 +197,15 @@ tr.нема-в-списку td.ліва{background:var(--marker-soft);color:var(
 .учень b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .код{font-family:"JetBrains Mono",monospace;font-weight:700;letter-spacing:.08em}
 
+/* ─────────── телефон (11.12.2026): учитель відкриває кабінет і зі смартфона ─────────── */
+@media (max-width:560px){
+  th,td{padding:6px 7px}
+  th.ліва,td.ліва{max-width:118px;white-space:normal;font-size:12px;line-height:1.2}
+  .учень{flex-wrap:wrap;padding:7px 8px 7px 10px}
+  .учень b{-webkit-box-flex:1;-webkit-flex:1 1 100%;flex:1 1 100%;white-space:normal}
+  .учень .btn{white-space:nowrap}
+  .акаунти{text-align:left}
+}
 /* ─────────── бот і сайт (веб-API бота, 11.12.2026) ─────────── */
 .акаунти{font-size:12px;color:var(--soft);text-align:right}
 .акаунти.кілька{color:var(--marker,#c0392b);font-weight:700}

@@ -20,6 +20,7 @@
     python3 tools/check_decks.py                       усі деки
     python3 tools/check_decks.py --only "Урок 11"
     python3 tools/check_decks.py --size 1280x720
+    python3 tools/check_decks.py --size 390x844      лише телефон
 """
 
 import argparse
@@ -33,7 +34,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 SUFFIX = " — презентація для класу.html"
-SIZES = [(1440, 900), (1280, 720)]
+# 390×844 — телефон (iPhone 12–15): учні відкривають деки й зі смартфона (вчитель, 11.12.2026)
+SIZES = [(1440, 900), (1280, 720), (390, 844)]
 
 HEAD_HOOK = """<style>
 /* Вхідна анімація слайда (sl-lift, fill-mode both) у віртуальному часі headless
@@ -179,7 +181,7 @@ function __walk(){
     /* слайд розкрито до кінця: даємо двигуну дорахувати масштаб і дивимось, що
        бачить учень — чи не зайшло щось під нижню панель */
     setTimeout(function(){
-      __measure(sl); __clip(sl,c);
+      __measure(sl); __clip(sl,c); __wide(sl,c);
       if(c===last || n>3000){ __report(); return; }
       press();
     },1300);                       /* двигун дораховує масштаб із запасом до 1,1 с */
@@ -205,6 +207,28 @@ function __peek(sl,c){
     if(/\\d/.test(cl.textContent) || h.querySelector('svg,img,canvas')) bad++;
   });
   if(bad) __peekBad.push({i:c+1,n:bad});
+}
+/* Зміст за правим краєм вікна (телефон, 11.12.2026): учень його не бачить і не
+   може прокрутити. Беремо лише видимий зміст, як у __clip; поріг 4 px. */
+var __widePx=[];
+function __wide(sl,c){
+  if(!sl[c]) return;
+  var W=document.documentElement.clientWidth, worst=0, who='';
+  [].forEach.call(sl[c].querySelectorAll('*'),function(e){
+    if(!e.offsetParent && getComputedStyle(e).position!=='fixed') return;
+    var tag=e.tagName.toLowerCase();
+    var own=[].some.call(e.childNodes,function(n){return n.nodeType===3 && n.textContent.trim();});
+    if(!own && tag!=='svg' && tag!=='img' && tag!=='canvas') return;
+    var cs=getComputedStyle(e);
+    if(+cs.opacity<0.5 || cs.visibility==='hidden') return;
+    for(var p=e.parentElement; p && p!==sl[c]; p=p.parentElement){
+      var o=getComputedStyle(p).overflowX; if(o!=='visible') return;   /* своя прокрутка чи обрізка блоком — не за краєм екрана */
+    }
+    var r=e.getBoundingClientRect(); if(!r.width) return;
+    var over=Math.max(r.right-W, -r.left);
+    if(over>worst){ worst=over; who=tag+(e.className&&e.className.baseVal===undefined?'.'+String(e.className).split(' ').join('.'):''); }
+  });
+  if(worst>4 && (!__widePx[c] || __widePx[c].px<worst)) __widePx[c]={px:Math.round(worst),who:who};
 }
 var __clipPx=[];
 function __clip(sl,c){
@@ -306,6 +330,7 @@ function __report(){
     noWho:noWho,
     noNb:noNb, oralSolo:oralSolo, splitCh:splitCh, smallHint:smallHint,
     clip:__clipPx.map(function(px,i){return px?{i:i+1,px:px}:null}).filter(Boolean),
+    wide:__widePx.map(function(x,i){return x?{i:i+1,px:x.px,who:x.who}:null}).filter(Boolean),
     peek:__peekBad,
     err:window.__errs,
     avail:Math.round(avail),
@@ -334,9 +359,25 @@ def instrument(src: Path, tmp: Path) -> Path:
     return out
 
 
+def phone_frame(path: Path, w: int, h: int) -> Path:
+    """headless Chrome не робить вікно вужче за 500 px — телефон міряємо в рамці
+    потрібного розміру й переносимо звіт деку (#__R) нагору."""
+    out = path.with_name(f"__рамка {w}x{h} " + path.name)
+    out.write_text(f"""<!doctype html><html><body style="margin:0">
+<iframe id="f" src="{path.name}" style="width:{w}px;height:{h}px;border:0"></iframe>
+<div id="__R" style="display:none"></div>
+<script>setInterval(function(){{try{{var r=document.getElementById('f').contentDocument.getElementById('__R');
+if(r&&r.textContent) document.getElementById('__R').textContent=r.textContent;}}catch(e){{}}}},300);</script>
+</body></html>""", encoding="utf-8")
+    return out
+
+
 def run(path: Path, w: int, h: int):
+    win = f"{w},{h}"
+    if w < 500:
+        path, win = phone_frame(path, w, h), f"600,{h + 40}"
     cmd = [CHROME, "--headless", "--disable-gpu", "--no-sandbox",
-           f"--window-size={w},{h}", "--virtual-time-budget=300000",
+           f"--window-size={win}", "--virtual-time-budget=300000",
            "--allow-file-access-from-files", "--dump-dom", path.as_uri()]
     try:
         r = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
@@ -397,7 +438,11 @@ def main():
                 if data["err"]:
                     lines.append(f"    {w}×{h}: JS-ПОМИЛКИ: {data['err'][:3]}")
                     problem = True
-                tight = [s for s in data["slides"] if s["k"] < args.min_scale]
+                # телефон (≤ 620): двигун слайд не стискає, а прокручує — масштаб і «під панеллю» не про нього
+                phone = w <= 620
+                if phone:
+                    data["clip"] = []
+                tight = [] if phone else [s for s in data["slides"] if s["k"] < args.min_scale]
                 worst = min((s["k"] for s in data["slides"]), default=1)
                 lines.append(f"    {w}×{h}: слайдів {data['slideCount']}, "
                              f"найменший масштаб {worst:.2f}"
@@ -430,6 +475,10 @@ def main():
                 if data.get("clip"):
                     lines.append(f"    {w}×{h}: ПІД ПАНЕЛЛЮ після останнього кроку (учень не бачить): "
                                  + ", ".join(f"№{c['i']} на {c['px']} px" for c in data["clip"]))
+                    problem = True
+                if data.get("wide"):
+                    lines.append(f"    {w}×{h}: ЗА ПРАВИМ КРАЄМ (не видно й не прокрутити): "
+                                 + ", ".join(f"№{c['i']} на {c['px']} px ({c['who']})" for c in data["wide"][:6]))
                     problem = True
                 if miss:
                     lines.append("    компоненти не побудувались: " + "; ".join(miss))

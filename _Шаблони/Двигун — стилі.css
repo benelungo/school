@@ -963,6 +963,27 @@ button[aria-pressed="true"]{background:var(--pen);border-color:var(--pen);color:
   .timer{flex-wrap:wrap}
 }
 
+/* ───────────── телефон (≤ 620 px, 11.12.2026): учні відкривають деки зі смартфона ─────────────
+   Слайд не стискається (fit() у скрипті): лист росте, і прокручується вся сторінка
+   (звична прокрутка пальцем, адресний рядок ховається). Що не переноситься —
+   переноситься або прокручується вбік у своїх межах. Колонки .c2/.c3/.c21 —
+   в одну навіть із розміткою в style="" (у деках її багато).
+   Перевірка — tools/check_decks.py --size 390x844 («ЗА ПРАВИМ КРАЄМ»). */
+@media(max-width:620px){
+  #stage{display:block}               /* у flex-колонці з overflow:hidden лист не росте під слайд */
+  #sheet{display:block;padding-bottom:110px}
+  .row.c2,.row.c3,.row.c21{grid-template-columns:1fr!important}
+  .row>*,.box,.fig{min-width:0}        /* елемент сітки інакше не вужчий за свій вміст (код, таблиця) */
+  .wd-tabs,.wd-rib,.ppt .pp-tabs,.ppt .pp-rib{overflow-x:auto;-webkit-overflow-scrolling:touch}  /* стрічка Word/PowerPoint — гортається, як у вузькому вікні */
+  .slide{max-width:100%}
+  .mode{white-space:normal;letter-spacing:.04em;max-width:100%}
+  pre,.cd,.plan{max-width:100%;white-space:pre-wrap!important;overflow-wrap:anywhere}   /* код і заготовлений текст переносяться */
+  .flow,.ctx,.polysim{flex-wrap:wrap}  /* ряди схем */
+  .slide table:not(.cl){display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .slide .nw{white-space:normal}
+  .slide img,.slide svg,.slide canvas{max-width:100%}
+}
+
 /* ───────────────────────── A2 · огляд усіх слайдів ─────────────────────── */
 #overview{position:fixed;inset:0;z-index:30;display:none;flex-direction:column;
   background:var(--paper);

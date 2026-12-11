@@ -994,6 +994,27 @@ button[aria-pressed="true"]{background:var(--pen);border-color:var(--pen);color:
   .timer{flex-wrap:wrap}
 }
 
+/* ───────────── телефон (≤ 620 px, 11.12.2026): учні відкривають деки зі смартфона ─────────────
+   Слайд не стискається (fit() у скрипті): лист росте, і прокручується вся сторінка
+   (звична прокрутка пальцем, адресний рядок ховається). Що не переноситься —
+   переноситься або прокручується вбік у своїх межах. Колонки .c2/.c3/.c21 —
+   в одну навіть із розміткою в style="" (у деках її багато).
+   Перевірка — tools/check_decks.py --size 390x844 («ЗА ПРАВИМ КРАЄМ»). */
+@media(max-width:620px){
+  #stage{display:block}               /* у flex-колонці з overflow:hidden лист не росте під слайд */
+  #sheet{display:block;padding-bottom:110px}
+  .row.c2,.row.c3,.row.c21{grid-template-columns:1fr!important}
+  .row>*,.box,.fig{min-width:0}        /* елемент сітки інакше не вужчий за свій вміст (код, таблиця) */
+  .wd-tabs,.wd-rib,.ppt .pp-tabs,.ppt .pp-rib{overflow-x:auto;-webkit-overflow-scrolling:touch}  /* стрічка Word/PowerPoint — гортається, як у вузькому вікні */
+  .slide{max-width:100%}
+  .mode{white-space:normal;letter-spacing:.04em;max-width:100%}
+  pre,.cd,.plan{max-width:100%;white-space:pre-wrap!important;overflow-wrap:anywhere}   /* код і заготовлений текст переносяться */
+  .flow,.ctx,.polysim{flex-wrap:wrap}  /* ряди схем */
+  .slide table:not(.cl){display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .slide .nw{white-space:normal}
+  .slide img,.slide svg,.slide canvas{max-width:100%}
+}
+
 /* ───────────────────────── A2 · огляд усіх слайдів ─────────────────────── */
 #overview{position:fixed;inset:0;z-index:30;display:none;flex-direction:column;
   background:var(--paper);
@@ -2511,6 +2532,50 @@ dialog textarea{width:100%;min-height:150px;border:var(--bw) solid var(--edge);b
 .ruler .ru-h2{fill:var(--check);opacity:.4}
 .ruler .ru-bad{font:700 18px "JetBrains Mono",monospace;fill:var(--marker);text-anchor:middle;transition:opacity .3s}
 .ruler .ru-pen{fill:var(--sun);stroke:var(--ink);stroke-width:1.2;stroke-linejoin:round;transition:opacity .3s}
+/* C64 · .hyp — графік y = k/x: таблиця → точки → гілки гіперболи */
+.hyp{display:grid;grid-template-columns:auto minmax(10em,24em);grid-template-areas:"t t" "g s";justify-content:center;align-items:center;column-gap:clamp(10px,2vw,28px);row-gap:.35em}/*compat{*/@supports not ((gap:1px)){.hyp{grid-row-gap:.35em}}/*}compat*//*compat{*/@supports not ((width:clamp(1px,2px,3px)) and (gap:1px)){.hyp{grid-column-gap:10px}}/*}compat*//*compat{*/@supports not ((width:clamp(1px,2px,3px))){.hyp{column-gap:10px}}/*}compat*/
+.hyp .hy-t{grid-area:t;justify-self:center}
+.hyp .tr-svg{grid-area:g}
+
+.hyp .hmk{display:none}
+.hyp .hy-t{width:auto;border-collapse:collapse;font:600 clamp(14px,calc(1.7*var(--u)),22px) "JetBrains Mono",monospace;color:var(--ink)}/*compat{*/@supports not ((width:clamp(1px,2px,3px))){.hyp .hy-t{font:600 14px "JetBrains Mono",monospace}}/*}compat*/
+.hyp .hy-t th,.hyp .hy-t td{border:1.5px solid var(--line);padding:.12em .45em;text-align:center;min-width:2.3em;height:1.5em;transition:background .3s,opacity .3s}
+.hyp .hy-t th{color:var(--soft);font-style:italic}
+.hyp .hy-t td.on{background:color-mix(in srgb,var(--pen) 16%,transparent)}/*compat{*/@supports not ((color:color-mix(in srgb,red,blue))){.hyp .hy-t td.on{background:transparent}}/*}compat*/
+.hyp .hy-t td.z{opacity:0;color:var(--marker)}
+.hyp .hy-t td.z.vis{opacity:1}
+.hyp .tr-svg{width:min(100%,calc(44*var(--u)))}/*compat{*/@supports not ((width:min(1px,2px))){.hyp .tr-svg{width:100%}}/*}compat*/
+.hyp .tr-svg svg{display:block;width:100%;height:auto;max-height:var(--fh,46vh)}
+.hyp .asay{grid-area:s;text-align:left;min-height:2.8em;font-size:clamp(15px,calc(1.8*var(--u)),22px);line-height:1.4}/*compat{*/@supports not ((width:clamp(1px,2px,3px))){.hyp .asay{font-size:15px}}/*}compat*/
+.hyp .hy-g{stroke:var(--line);stroke-width:1}
+.hyp .hy-ax{stroke:var(--ink);stroke-width:2;transition:stroke .3s,stroke-width .3s}
+.hyp .hy-ax.bad{stroke:var(--marker);stroke-width:4.5}
+.hyp .hy-ar{fill:var(--ink)}
+.hyp .hy-l{font:italic 700 17px "Charter",Georgia,serif;fill:var(--ink)}
+.hyp .hy-n{font:600 11px "JetBrains Mono",monospace;fill:var(--soft);text-anchor:middle}
+.hyp .hy-qn{font:700 20px "Charter",Georgia,serif;fill:var(--soft);text-anchor:middle;opacity:.7}
+.hyp .hy-q{fill:var(--sun);opacity:0;transition:opacity .4s}
+.hyp .hy-q.on{opacity:.2}
+.hyp .hy-p{fill:var(--pen);stroke:var(--paper);stroke-width:1.5;transition:opacity .25s}
+.hyp .hy-c{fill:none;stroke:var(--pen);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.hyp .hy-f{font:700 16px "JetBrains Mono",monospace;fill:var(--pen);transition:opacity .3s}
+/* C65 · .akind — кут і види кутів (5 кл., без градусів) */
+.akind{display:grid;grid-template-columns:auto minmax(10em,24em);grid-template-areas:"g n" "g s";justify-content:center;align-items:center;column-gap:clamp(10px,2vw,28px)}/*compat{*/@supports not ((width:clamp(1px,2px,3px)) and (gap:1px)){.akind{grid-column-gap:10px}}/*}compat*//*compat{*/@supports not ((width:clamp(1px,2px,3px))){.akind{column-gap:10px}}/*}compat*/
+.akind .hmk{display:none}
+.akind .tr-svg{grid-area:g;width:min(100%,calc(46*var(--u)))}/*compat{*/@supports not ((width:min(1px,2px))){.akind .tr-svg{width:100%}}/*}compat*/
+.akind .tr-svg svg{display:block;width:100%;height:auto;max-height:var(--fh,40vh)}
+.akind .asay{grid-area:s;align-self:start;min-height:2.8em;font-size:clamp(15px,calc(1.8*var(--u)),22px);line-height:1.4}/*compat{*/@supports not ((width:clamp(1px,2px,3px))){.akind .asay{font-size:15px}}/*}compat*/
+.akind .ak-n{grid-area:n;align-self:end;min-height:1.3em;font:700 clamp(18px,calc(2.3*var(--u)),30px) "Charter",Georgia,serif;color:var(--pen)}/*compat{*/@supports not ((width:clamp(1px,2px,3px))){.akind .ak-n{font:700 18px "Charter",Georgia,serif}}/*}compat*/
+.akind .ak-r{stroke:var(--ink);stroke-width:3.5;stroke-linecap:round}
+.akind .ak-r.b.on{stroke:var(--pen)}
+.akind .ak-sec{fill:var(--sun);fill-opacity:.35;stroke:var(--sun);stroke-width:2;transition:opacity .25s}
+.akind .ak-sq{fill:none;stroke:var(--marker);stroke-width:3;transition:opacity .25s}
+.akind .ak-gh{stroke:var(--soft);stroke-width:2.2;stroke-dasharray:7 6;transition:opacity .3s}
+.akind .ak-fold{stroke:var(--marker);stroke-width:2;stroke-dasharray:3 5;transition:opacity .3s}
+.akind .ak-o{fill:var(--ink)}
+.akind .ak-o.on{fill:var(--marker)}
+.akind .ak-l{font:italic 700 22px "Charter",Georgia,serif;fill:var(--ink);text-anchor:middle}
+.akind .ak-l.on{fill:var(--marker)}
 /* C53 · .midline — середня лінія трикутника */
 .midline .hmk{display:none}
 .midline{display:flex;flex-direction:column;align-items:center}
@@ -3471,10 +3536,15 @@ function availH(){
    тоді, коли компонент сам про це згадає: 15.10.2026 відповідь № 430 у 5-З
    ховалась під панеллю саме так. У межах одного входу на слайд масштаб
    лише зменшується (s.__k) — крок назад не роздуває слайд знову. */
+/* Телефон (≤ 620 px, 11.12.2026): слайд НЕ стискаємо — на вузькому екрані він
+   довгий, і масштаб падав до 0.42 (текст не прочитати). Замість цього сторінка
+   прокручується пальцем; див. «телефон» у стилях. */
+function phone(){ return !!(W.matchMedia && W.matchMedia('(max-width:620px)').matches); }
 function fit(){
   var s = slides[cur];
   if(!s) return;
   s.style.transform = '';
+  if(phone()){ s.style.transformOrigin = ''; s.__k = 1; return; }
   var h = s.scrollHeight, a = availH();
   var k = (a > 0 && h > a + 1) ? Math.max(0.45, a / h) : 1;
   if(s.__k && s.__k < k) k = s.__k;
@@ -3819,6 +3889,7 @@ function applyState(i, revealAll){
   var s = slides[cur];
   s.classList.add('on');
   s.__k = 0;                            /* новий вхід — масштаб рахуємо наново */
+  if(phone()) W.scrollTo(0, 0);         /* телефон: сторінка прокручується — новий слайд з початку */
   $$('.hide', s).forEach(function(x){ x.classList.toggle('on', !!revealAll); });
   if(revealAll) runCount(s);
   resetTimer(s);
@@ -3935,7 +4006,7 @@ function syncSteps(s){
     });
     sts.forEach(function(st,i){ st.classList.toggle('now', i === lastOn); });
   });
-  $$('.conv,.colsub,.colmul,.cnv,.coldiv,.packs,.powop,.parax,.setsq,.transv,.shl,.fan,.vang,.dom,.req,.ordops,.frm,.sqdiag,.subst,.sgn,.hist,.ocr,.rainbow,.regroup,.pow,.sqcube,.tr180,.trisos,.trkind,.qinsc,.qcirc,.thales,.thgen,.simtri,.polysim,.divseg,.ruler,.midline,.sepia,.poster,.srch,.ppt,.flip,.zz,.vst,.river,.arr,.bal,.receipt,.eqop,.wrd,.typ,.ifx', s).forEach(function(b){ if(b.__paint) b.__paint(); });
+  $$('.conv,.colsub,.colmul,.cnv,.coldiv,.packs,.powop,.parax,.setsq,.transv,.shl,.fan,.vang,.dom,.req,.ordops,.frm,.sqdiag,.subst,.sgn,.hist,.ocr,.rainbow,.regroup,.pow,.sqcube,.tr180,.trisos,.trkind,.qinsc,.qcirc,.thales,.thgen,.simtri,.polysim,.divseg,.ruler,.midline,.sepia,.poster,.srch,.ppt,.flip,.zz,.vst,.river,.arr,.bal,.receipt,.eqop,.wrd,.typ,.ifx,.hyp,.akind', s).forEach(function(b){ if(b.__paint) b.__paint(); });
 }
 
 /* ─────────────────────────────────────────────────────────────────────
@@ -13755,10 +13826,14 @@ $$('.eqop').forEach(function(box){
                                               лінійка (перший рядок, лівий і правий відступ, виступ), вікно «Абзац», інтервали
      <div class="wrd" data-mode="gimn" data-part="paste"></div>  ПР № 4 (Гімн України): paste — вставити
        з буфера й розкласти рядки по абзацах; song — куплет (Calibri 30, Ж, жовтий на синьому).
+     <div class="wrd" data-mode="gimn" data-part="join|p1|rest"></div>  ПР № 5 (абзаци Гімну, 5-З інф. 30, 11.12.2026):
+       join — вісім абзаців → три (Delete перед ¶); p1 — куплет у вікні «Абзац» (за шириною, міжрядковий 0,8);
+       rest — приспів за правим краєм, підпис по центру з інтервалом перед 15 пт, звірка зі зразком.
    ───────────────────────────────────────────────────────────────────── */
 $$('.wrd').forEach(function(box){
   var md = /^(new|page|save|open|sel|clip|edit|fmt|ex15|gimn|par)$/.test(box.dataset.mode || '') ? box.dataset.mode : 'new';
   var RICH = /^(sel|clip|edit|fmt|ex15|gimn|par)$/.test(md);
+  var PR5 = md === 'gimn' && /^(join|p1|rest)$/.test(box.dataset.part || '');   /* ПР № 5: абзаци Гімну */
   /* data-text="" — без абзаців: у режимі new лише створити документ */
   var TXT = String(box.hasAttribute('data-text') ? box.dataset.text : 'Тарас Шевченко|учень 5-З класу|Ліцей № 1').split('|').filter(function(t){ return t.trim(); });
   var NAME = box.dataset.name || 'Вправа 14', FOLD = box.dataset.folder || '5-З Шевченко';
@@ -13843,7 +13918,29 @@ $$('.wrd').forEach(function(box){
     } else if(md === 'gimn'){
       var GM = ['Ще не вмерла України і слава, і воля,', 'Ще нам, браття молодії, усміхнеться доля.', 'Згинуть наші воріженьки, як роса на сонці.', 'Запануєм і ми, браття, у своїй сторонці.', 'Приспів:', 'Душу й тіло ми положим за нашу свободу,', 'І покажем, що ми, браття, козацького роду.'];
       var Z0 = 'font-size:' + (box.dataset.part !== 'song' ? '1.02em' : '.9em'), gr = GM.map(function(t){ return all(t, '', Z0); });
-      if(box.dataset.part !== 'song'){
+      if(PR5){
+        /* ПР № 5 (с. 98–99): Гімн після ПР № 4 — сім абзаців → три (Delete в кінці рядка), далі вікно «Абзац» на кожен */
+        var KU = 'font-size:.86em;font-weight:800;color:#ffd500;background:#0057b8', PR = 'font-size:.86em;font-weight:800;color:#0057b8;background:#ffd500',
+            AU = 'font-size:.86em;font-family:\'Times New Roman\',Times,serif;font-style:italic;text-decoration:underline';
+        var AUT = all('П. Чубинський', '', AU);
+        var ku = function(a, b){ return all(GM.slice(a, b).join(' '), '', KU); }, pr = function(a, b){ return all(GM.slice(a, b).join(' '), '', PR); };
+        var seven = GM.map(function(t, i){ return all(t, '', i < 4 ? KU : PR); }).concat([AUT]);
+        var V0 = {al: 'Ліворуч', l: '0 см', r: '0 см', fl: '(немає)', fv: '', b: '0 пт', a: '0 пт', ls: 'Одинарний', lv: ''};
+        var V = function(p){ return Object.assign({}, V0, p); };
+        base.pil = 1; base.pst = ['', '', ''];
+        P.push({html: seven, say: 'Відкрили «Практична робота 4». Кнопка ¶ показує: знак абзацу — в кінці кожного рядка. Абзаців вісім, а треба три: куплет, приспів, підпис.'});
+        P.push({html: [ku(0, 1) + CUR, ku(1, 2), ku(2, 3), ku(3, 4)].concat(seven.slice(4)), ms: 'клацнути в кінці рядка', say: 'Курсор — у кінець першого рядка, просто перед знаком ¶.'});
+        P.push({html: [ku(0, 2) + CUR, ku(2, 3), ku(3, 4)].concat(seven.slice(4)), ms: '', kb: 'Delete', say: 'Delete видаляє знак ¶ праворуч від курсора: другий рядок приєднався до першого. Між словами — пробіл.'});
+        P.push({html: [ku(0, 4), pr(4, 7), AUT], kb: 'Delete', pst: ['', '', ''], say: 'Так само в кінці 2-го і 3-го рядків: куплет — один абзац. У приспіві — двічі: «Приспів:» і два рядки злились у другий абзац. Підпис — третій.'});
+        P.push({html: [CUR + ku(0, 4), pr(4, 7), AUT], kb: '', ms: 'правою кнопкою → «Абзац…»', dlg: {k: 'par', hot: 'al', v: V({al: 'За шириною'})}, say: 'Куплет: курсор у ньому (виділяти не треба) → правою кнопкою → «Абзац…». Вирівнювання — «За шириною».'});
+        P.push({ms: '', dlg: {k: 'par', hot: 'ind', v: V({al: 'За шириною'})}, say: 'Відступи: ліворуч 0 см, праворуч 0 см, перший рядок — «(немає)».'});
+        P.push({dlg: {k: 'par', hot: 'int', v: V({al: 'За шириною', ls: 'Множник', lv: '0,8'})}, say: 'Інтервал перед — 0 пт, після — 0 пт. Міжрядковий — «Множник», значення 0,8. «ОК».'});
+        P.push({dlg: null, pst: ['text-align:justify;line-height:1.08', '', ''], say: 'Куплет рівний з обох боків, рядки стали тісніші: множник 0,8 — менше за одинарний.'});
+        P.push({html: [ku(0, 4), CUR + pr(4, 7), AUT], ms: 'правою кнопкою → «Абзац…»', dlg: {k: 'par', hot: 'al', v: V({al: 'За правим краєм'})}, say: 'Приспів: курсор у ньому → «Абзац…». Вирівнювання — «За правим краєм», відступи 0, інтервали 0, міжрядковий — одинарний.'});
+        P.push({ms: '', dlg: null, pst: ['text-align:justify;line-height:1.08', 'text-align:right', ''], say: 'Приспів притиснуто до правого краю.'});
+        P.push({html: [ku(0, 4), pr(4, 7), CUR + AUT], ms: 'правою кнопкою → «Абзац…»', dlg: {k: 'par', hot: 'int', v: V({al: 'По центру', b: '15 пт'})}, say: 'Підпис: «Абзац…». Вирівнювання — «По центру», інтервал перед — 15 пт, міжрядковий — одинарний.'});
+        P.push({ms: '', dlg: null, html: [ku(0, 4), pr(4, 7), AUT], pst: ['text-align:justify;line-height:1.08', 'text-align:right', 'text-align:center;margin-top:.9em'], say: 'Підпис посередині й відсунутий від приспіву на 15 пт — без порожнього Enter. Порівнюємо зі зразком на с. 99: збігається.'});
+      } else if(box.dataset.part !== 'song'){
         var v1 = GM[0] + ' ' + GM[1], v2 = GM[2] + ' ' + GM[3], v3 = GM[5] + ' ' + GM[6];
         var lump = function(t){ return all(t, '', Z0); };
         P.push({html: [CUR], clip: 'текст Гімну', say: 'Текст Гімну знайшли в браузері, виділили й натиснули Ctrl + C — він у буфері обміну. У Word створили порожній документ.'});
@@ -13929,6 +14026,8 @@ $$('.wrd').forEach(function(box){
   P.forEach(function(p){ cur = Object.assign({}, cur, p); S.push(cur); });
   /* par: data-part — частина послідовності (align 0–5 · ind 6–11 · int 12–14), стан накопичено з попередніх */
   if(md === 'par' && /^(align|ind|int)$/.test(box.dataset.part || '')) S = box.dataset.part === 'align' ? S.slice(0, 6) : box.dataset.part === 'ind' ? S.slice(6, 12) : S.slice(11);
+  /* ПР № 5: join 0–3 · p1 3–7 · rest 7–11 (стан накопичено з попередніх) */
+  if(PR5) S = box.dataset.part === 'join' ? S.slice(0, 4) : box.dataset.part === 'p1' ? S.slice(3, 8) : S.slice(7);
 
   function B(s, k, html, cls){
     return '<span class="wd-b' + (cls ? ' ' + cls : '') + (s.hot === k ? ' now' : '') + '">' + html + menu(s, k) + '</span>';
@@ -13938,7 +14037,7 @@ $$('.wrd').forEach(function(box){
     return '<span class="wd-menu">' + s.menu.it.map(function(t, i){ return '<i' + (i === s.menu.pick ? ' class="pk"' : '') + '>' + E(t) + '</i>'; }).join('') + '</span>';
   }
   function rib(s){
-    if(md === 'par'){
+    if(md === 'par' || PR5){
       var al = function(k, a){ return B(s, k, '<span class="wd-x wd-alg ' + a + '"><i></i><i></i><i></i><i></i></span>'); };
       return '<div class="wd-g">' + B(s, 'font', E(s.font) + ' ▾', 'wd-in wd-fo') + B(s, 'fs', E(s.fs) + ' ▾', 'wd-in') + '<small>Шрифт</small></div>'
         + '<div class="wd-g">' + al('al', 'l') + al('ac', 'c') + al('ar', 'r') + al('aj', 'j') + B(s, 'pil', '<b class="wd-x">¶</b>') + '<small>Абзац ↘</small></div>';
@@ -13956,7 +14055,7 @@ $$('.wrd').forEach(function(box){
     if(s.html){
       var rl = '';
       if(s.rul) rl = '<div class="wd-rul"><i class="f' + (s.hot === 'rf' ? ' now' : '') + '" style="left:' + s.rul.f + 'em"></i><i class="l' + (s.hot === 'rl' ? ' now' : '') + '" style="left:' + s.rul.l + 'em"></i><i class="r' + (s.hot === 'rr' ? ' now' : '') + '" style="right:' + s.rul.r + 'em"></i></div>';
-      return '<div class="wd-pg fit rich' + (md === 'gimn' ? ' gm' : '') + (md === 'par' ? ' par' : '') + '"><div class="wd-tx">' + rl + '<div class="wd-ar">' + s.html.map(function(h, i){
+      return '<div class="wd-pg fit rich' + (md === 'gimn' ? ' gm' : '') + (md === 'par' || PR5 ? ' par' : '') + '"><div class="wd-tx">' + rl + '<div class="wd-ar">' + s.html.map(function(h, i){
         return '<p' + (s.pst && s.pst[i] ? ' style="' + s.pst[i] + '"' : '') + '>' + h + (s.pil ? '<span class="wd-pil">¶</span>' : '') + '</p>'; }).join('') + '</div></div></div>';
     }
     for(var i = 0; i < s.lines; i++) t += '<p>' + E(TXT[i]) + '</p>';
@@ -13981,9 +14080,10 @@ $$('.wrd').forEach(function(box){
     if(d.k === 'par'){
       var f = function(l, v, hot){ return '<span class="wd-f"><span>' + l + '</span><span class="wd-fi' + (hot ? ' now' : '') + '">' + v + '</span></span>'; };
       var I = d.hot === 'ind', N = d.hot === 'int';
+      var v = d.v || {al: 'За шириною', l: '0,5 см', r: '0,7 см', fl: 'Відступ', fv: '1 см', b: '12 пт', a: '6 пт', ls: 'Множник', lv: '1,25'};
       return '<div class="wd-dlg"><div class="wd-dh"><span>Абзац</span><span>✕</span></div><div class="wd-dt"><b>Відступи та інтервали</b> · Положення на сторінці</div>'
-        + f('Вирівнювання:', 'За шириною') + '<div class="wd-2">' + f('Ліворуч:', '0,5 см', I) + f('Праворуч:', '0,7 см', I) + f('Перший рядок:', 'Відступ', I) + f('на:', '1 см', I)
-        + f('Перед:', '12 пт', N) + f('Після:', '6 пт', N) + f('Міжрядковий:', 'Множник', N) + f('значення:', '1,25', N) + '</div>'
+        + f('Вирівнювання:', v.al, d.hot === 'al') + '<div class="wd-2">' + f('Ліворуч:', v.l, I) + f('Праворуч:', v.r, I) + f('Перший рядок:', v.fl, I) + f('на:', v.fv || '&nbsp;', I)
+        + f('Перед:', v.b, N) + f('Після:', v.a, N) + f('Міжрядковий:', v.ls, N) + f('значення:', v.lv || '&nbsp;', N) + '</div>'
         + '<div class="wd-btns"><span class="wd-btn pri' + (N ? ' now' : '') + '">ОК</span><span class="wd-btn">Скасувати</span></div></div>';
     }
     if(d.k === 'mg'){
@@ -14484,6 +14584,213 @@ $$('.ifx').forEach(function(box){
     say.textContent = st === 0
       ? 'Що надрукує програма' + (RUNS[0].length ? ', якщо ввести ' + RUNS[0].join(', ') : '') + '? Спершу прогноз, потім пробіл.'
       : txt;
+    fit();
+  };
+  box.__paint();
+});
+
+/* ─────────────────────────────────────────────────────────────────────
+   C64 · .hyp — графік оберненої пропорційності y = k/x (8-К алг. 44, 11.12.2026)
+     <div class="hyp" data-k="6" data-xs="-6;-4;-3;-2;-1;1;2;3;4;6" data-flip="-6"></div>
+     Пробіл: таблиця — додатні x, y = k : x, точки падають на площину → відʼємні x →
+     x = 0 не можна (осі червоніють: гіпербола їх не перетинає) → плавна гілка через
+     точки, тягнеться до осей і не торкається → друга гілка → чверті за знаком k;
+     data-flip — k міняє знак живим числом, гілки переїжджають у II і IV (або навпаки).
+     data-xs — через «;» (у десяткових кома), data-r — межа осей (типово сама рахує).
+   ───────────────────────────────────────────────────────────────────── */
+function hyNum(t){ return parseFloat(String(t).trim().replace('−', '-').replace(',', '.')); }
+function hyTxt(v){ return (v < 0 ? '−' : '') + anum(Math.abs(v)); }
+$$('.hyp').forEach(function(box){
+  var K = hyNum(box.dataset.k || '6'); if(!K || !isFinite(K)) K = 6;
+  var raw = box.dataset.xs || '-6;-4;-3;-2;-1;1;2;3;4;6';
+  var XS = raw.split(raw.indexOf(';') >= 0 ? ';' : ',').map(hyNum)
+    .filter(function(x){ return x && isFinite(x); }).sort(function(a, b){ return a - b; });
+  var FL = box.dataset.flip ? hyNum(box.dataset.flip) : 0; if(!isFinite(FL)) FL = 0;
+  var big = 0;
+  XS.forEach(function(x){ big = Math.max(big, Math.abs(x), Math.abs(K/x), FL ? Math.abs(FL/x) : 0); });
+  var R = Math.max(3, Math.min(14, +box.dataset.r || Math.ceil(big) + 1));
+  var W = 400, C = W/2, S = (C - 22)/R, step = R > 7 ? 2 : 1;
+  function X(x){ return C + x*S; } function Y(y){ return C - y*S; }
+  box.textContent = '';
+  /* таблиця */
+  var tb = el('table', 'hy-t'), r1 = el('tr'), r2 = el('tr');
+  var thx = el('th'); thx.textContent = 'x'; r1.appendChild(thx);
+  var thy = el('th'); thy.textContent = 'y'; r2.appendChild(thy);
+  var cols = [];
+  var cut = XS.filter(function(x){ return x < 0; }).length;
+  XS.forEach(function(x, i){
+    if(i === cut){
+      var zx = el('td', 'z'), zy = el('td', 'z'); zx.textContent = '0'; zy.textContent = '✗';
+      r1.appendChild(zx); r2.appendChild(zy); cols.zero = [zx, zy];
+    }
+    var a = el('td'), b = el('td'); a.textContent = hyTxt(x); r1.appendChild(a); r2.appendChild(b);
+    cols.push({x:x, a:a, b:b});
+  });
+  if(!cols.zero){ var zx2 = el('td', 'z'), zy2 = el('td', 'z'); zx2.textContent = '0'; zy2.textContent = '✗'; r1.appendChild(zx2); r2.appendChild(zy2); cols.zero = [zx2, zy2]; }
+  tb.appendChild(r1); tb.appendChild(r2); box.appendChild(tb);
+  /* площина */
+  var s = trSvg(box, '0 0 ' + W + ' ' + W, 'Графік функції y = k/x на координатній площині');
+  var Q = [[1, -1], [-1, -1], [-1, 1], [1, 1]].map(function(q, i){   /* I, II, III, IV */
+    return s.__n('rect', {'class':'hy-q', x:q[0] > 0 ? C : C - R*S, y:q[1] < 0 ? C - R*S : C, width:R*S, height:R*S});
+  });
+  for(var g = -R; g <= R; g++){
+    if(!g) continue;
+    s.__n('line', {'class':'hy-g', x1:X(g), y1:Y(-R), x2:X(g), y2:Y(R)});
+    s.__n('line', {'class':'hy-g', x1:X(-R), y1:Y(g), x2:X(R), y2:Y(g)});
+  }
+  ['I', 'II', 'III', 'IV'].forEach(function(t, i){
+    var q = [[1, 1], [-1, 1], [-1, -1], [1, -1]][i];
+    var e = s.__n('text', {'class':'hy-qn', x:X(q[0]*R*.82), y:Y(q[1]*R*.82) + 6}); e.textContent = t;
+  });
+  var axX = s.__n('line', {'class':'hy-ax', x1:X(-R) - 6, y1:C, x2:X(R) + 10, y2:C});
+  var axY = s.__n('line', {'class':'hy-ax', x1:C, y1:Y(-R) + 6, x2:C, y2:Y(R) - 10});
+  s.__n('path', {'class':'hy-ar', d:'M' + (X(R) + 16) + ' ' + C + ' l-10 -5 v10 z'});
+  s.__n('path', {'class':'hy-ar', d:'M' + C + ' ' + (Y(R) - 16) + ' l-5 10 h10 z'});
+  var tx = s.__n('text', {'class':'hy-l', x:X(R) + 4, y:C + 20}); tx.textContent = 'x';
+  var ty = s.__n('text', {'class':'hy-l', x:C + 10, y:Y(R) - 4}); ty.textContent = 'y';
+  for(var t = step; t < R; t += step){
+    [t, -t].forEach(function(v){
+      var a = s.__n('text', {'class':'hy-n', x:X(v), y:C + 15}); a.textContent = hyTxt(v);
+      var b = s.__n('text', {'class':'hy-n', x:C - 12, y:Y(v) + 4}); b.textContent = hyTxt(v);
+    });
+  }
+  var o = s.__n('text', {'class':'hy-n', x:C - 9, y:C + 15}); o.textContent = '0';
+  var cv = [s.__n('path', {'class':'hy-c'}), s.__n('path', {'class':'hy-c'})];   /* x > 0, x < 0 */
+  var fn = s.__n('text', {'class':'hy-f'});
+  cols.forEach(function(c){ c.p = s.__n('circle', {'class':'hy-p', r:5.5}); });
+  /* гілка: від осі y назовні, частка fr довжини */
+  function branch(sign, k, fr){
+    var t0 = Math.max(Math.abs(k)/R, .04), t1 = R, n = 70, d = '', m = Math.max(2, Math.round(n*fr));
+    for(var i = 0; i < m; i++){
+      var tt = t0*Math.pow(t1/t0, i/(n - 1)), x = sign*tt, y = k/x;
+      if(Math.abs(y) > R) y = y > 0 ? R : -R;
+      d += (i ? ' L' : 'M') + X(x).toFixed(1) + ' ' + Y(y).toFixed(1);
+    }
+    return fr > .001 ? d : '';
+  }
+  var kTxt = function(k){ return 'y = ' + (k < 0 ? '−' : '') + anum(Math.abs(k)) + '/x'; };
+  var qq = function(k){ return k > 0 ? 'I і III' : 'II і IV'; };
+  var F = [
+    'Будуємо графік ' + kTxt(K) + '. Складаємо таблицю: y = ' + hyTxt(K) + ' : x.',
+    'Додатні x: рахуємо y. Кожна пара (x; y) — точка на площині.',
+    'Відʼємні x: ' + hyTxt(K) + ' ділимо на відʼємне — y ' + (K > 0 ? 'теж відʼємний' : 'додатний') + '. Ще точки.',
+    'x = 0 брати не можна: на нуль не ділять. Тому графік не перетинає вісь y. І y = 0 ніколи не буде — вісь x теж не перетинає.',
+    'Зʼєднуємо точки плавною лінією — це гілка. Що більший x, то ближче вона до осі x, але не торкається її. Так само біля осі y.',
+    'Друга гілка — через точки з відʼємними x. Графік ' + kTxt(K) + ' — гіпербола: дві гілки.',
+    'k ' + (K > 0 ? '> 0' : '< 0') + ' — гілки в ' + qq(K) + ' чвертях.'
+  ];
+  if(FL) F.push('А якщо k = ' + hyTxt(FL) + '? Знак y зміниться: гілки переїжджають у ' + qq(FL) + ' чверті.');
+  function show(e, v){ e.style.opacity = v ? 1 : 0; }
+  function draw(st, gg){
+    var k = st === 7 ? K + (FL - K)*gg : K, kf = st === 7 && gg > .5 ? FL : K;
+    var pos = cols.filter(function(c){ return c.x > 0; }), neg = cols.filter(function(c){ return c.x < 0; });
+    function lit(list, from, cur){
+      list.forEach(function(c, i){
+        var v = st > from || (st === from && gg >= (i + .5)/list.length);
+        c.b.textContent = v ? hyTxt(Math.round(kf/c.x*1000)/1000) : '';
+        c.b.classList.toggle('on', st === from && v); c.a.classList.toggle('on', st === from && v);
+        c.p.setAttribute('cx', X(c.x).toFixed(1)); c.p.setAttribute('cy', Y(k/c.x).toFixed(1));
+        show(c.p, v);
+      });
+    }
+    lit(pos, 1); lit(neg, 2);
+    cols.zero.forEach(function(z){ z.classList.toggle('vis', st >= 3); });
+    axX.classList.toggle('bad', st === 3); axY.classList.toggle('bad', st === 3);
+    cv[0].setAttribute('d', st >= 4 ? branch(1, k, st === 4 ? gg : 1) : '');
+    cv[1].setAttribute('d', st >= 5 ? branch(-1, k, st === 5 ? gg : 1) : '');
+    var kq = st === 7 ? (gg > .5 ? FL : K) : K;
+    Q.forEach(function(r, i){ r.classList.toggle('on', st >= 6 && ((kq > 0) === (i === 0 || i === 2))); });
+    fn.textContent = kTxt(kq);
+    var fx = Math.min(R*.55, Math.max(1.2, Math.abs(kq)/R*3)), fy = kq/fx;
+    trAt(fn, [X(fx), Y(Math.max(-R, Math.min(R, fy)))], 12, kq > 0 ? -10 : 22);
+    show(fn, st >= 5);
+  }
+  var marks = el('div', 'hmk');
+  marks.innerHTML = new Array(F.length).join('<i class="hide"></i>');
+  box.appendChild(marks);
+  var say = asay(box);
+  var TW = {1:900, 2:900, 4:900, 5:900, 7:1400};
+  box.__at = -1;
+  box.__paint = function(){
+    var st = trStep(marks, F.length);
+    if(st === box.__at) return;
+    var prev = box.__at; box.__at = st;
+    say.textContent = F[st];
+    if(TW[st] && prev === st - 1) atween(box, 0, 1, TW[st], function(v){ if(box.__at === st) draw(st, v); });
+    else {
+      if(box.__tw) cancelAnimationFrame(box.__tw);
+      draw(st, 1);
+    }
+    fit();
+  };
+  box.__paint();
+});
+
+/* ─────────────────────────────────────────────────────────────────────
+   C65 · .akind — кут і види кутів без градусів (5-З мат. 74, 11.12.2026)
+     <div class="akind"></div>   data-labels="A,O,B"  ·  data-turn="50,130" — гострий і тупий
+     Пробіл: два промені з однієї точки — кут, вершина й сторони → назва ∠AOB / ∠O
+     (вершина посередині) → сторона OB повертається до прямої — розгорнутий →
+     аркуш перегнули навпіл — прямий (квадратик) → менший за прямий — гострий
+     (прямий лишається штрихом для порівняння) → більший за прямий, менший за
+     розгорнутий — тупий. Принцип .trkind data-mode="ang", але на самому куті.
+   ───────────────────────────────────────────────────────────────────── */
+$$('.akind').forEach(function(box){
+  var L = (box.dataset.labels || 'A,O,B').split(',');
+  var TU = (box.dataset.turn || '50,130').split(',').map(Number);
+  var AC = Math.max(15, Math.min(80, TU[0] || 50)), OB = Math.max(100, Math.min(165, TU[1] || 130));
+  var O = [200, 200], R = 165;
+  function P(a, r){ return [O[0] + r*Math.cos(a*Math.PI/180), O[1] - r*Math.sin(a*Math.PI/180)]; }
+  box.textContent = '';
+  var s = trSvg(box, '0 14 400 216', 'Кут: вершина і дві сторони');
+  var sec = s.__n('path', {'class':'ak-sec'});
+  var ghost = s.__n('line', {'class':'ak-gh', x1:O[0], y1:O[1], x2:O[0], y2:O[1] - R});
+  var rA = s.__n('line', {'class':'ak-r', x1:O[0], y1:O[1]}), rB = s.__n('line', {'class':'ak-r b', x1:O[0], y1:O[1]});
+  var fold = s.__n('line', {'class':'ak-fold', x1:O[0], y1:O[1], x2:O[0], y2:O[1] - R});
+  var sq = s.__n('path', {'class':'ak-sq'});
+  var dot = s.__n('circle', {'class':'ak-o', cx:O[0], cy:O[1], r:5});
+  var tA = s.__n('text', {'class':'ak-l'}), tO = s.__n('text', {'class':'ak-l'}), tB = s.__n('text', {'class':'ak-l'});
+  tA.textContent = L[0]; tO.textContent = L[1]; tB.textContent = L[2];
+  var nm = el('div', 'ak-n'); box.appendChild(nm);
+  var ang = L[0] + L[1] + L[2];
+  var F = [
+    {a: 60, say: 'Кут — фігура з двох променів, що виходять з однієї точки. Точка ' + L[1] + ' — вершина кута, промені ' + L[1] + L[0] + ' і ' + L[1] + L[2] + ' — його сторони.'},
+    {a: 60, say: 'Назва: ∠' + ang + ' або ∠' + L[1] + '. Буква вершини завжди посередині.', nm: '∠' + ang + ' = ∠' + L[1]},
+    {a: 180, say: 'Повертаємо сторону ' + L[1] + L[2] + ', доки сторони не утворять пряму. Це розгорнутий кут.', nm: 'розгорнутий'},
+    {a: 90, say: 'Розгорнутий кут перегнули навпіл — вийшов прямий кут. У вершині його позначають квадратиком. Перевіряють косинцем.', nm: 'прямий', fold: 1},
+    {a: AC, say: 'Кут, менший за прямий, — гострий. Штрих — прямий кут для порівняння: сторона ' + L[1] + L[2] + ' всередині прямого.', nm: 'гострий — менший за прямий', gh: 1},
+    {a: OB, say: 'Кут, більший за прямий, але менший за розгорнутий, — тупий.', nm: 'тупий — більший за прямий, менший за розгорнутий', gh: 1}
+  ];
+  function draw(a, st){
+    var pa = P(0, R), pb = P(a, R);
+    rA.setAttribute('x2', pa[0].toFixed(1)); rA.setAttribute('y2', pa[1].toFixed(1));
+    rB.setAttribute('x2', pb[0].toFixed(1)); rB.setAttribute('y2', pb[1].toFixed(1));
+    var r = 42, q0 = P(0, r), q1 = P(a, r);
+    sec.setAttribute('d', 'M' + O[0] + ' ' + O[1] + ' L' + q0[0].toFixed(1) + ' ' + q0[1].toFixed(1) + ' A' + r + ' ' + r + ' 0 0 0 ' + q1[0].toFixed(1) + ' ' + q1[1].toFixed(1) + ' Z');
+    var right = Math.abs(a - 90) < .5;
+    sec.style.opacity = right ? 0 : 1;
+    sq.setAttribute('d', 'M' + (O[0] + 20) + ' ' + O[1] + ' L' + (O[0] + 20) + ' ' + (O[1] - 20) + ' L' + O[0] + ' ' + (O[1] - 20));
+    sq.style.opacity = right ? 1 : 0;
+    trAt(tA, P(0, R + 4), 4, 22); trAt(tB, P(a, R + 18), 0, 6); trAt(tO, O, 0, 26);
+    var f = F[st];
+    ghost.style.opacity = f.gh ? 1 : 0;
+    fold.style.opacity = f.fold ? .55 : 0;
+    rB.classList.toggle('on', st >= 2);
+    tO.classList.toggle('on', st <= 1); dot.classList.toggle('on', st <= 1);
+  }
+  var marks = el('div', 'hmk');
+  marks.innerHTML = new Array(F.length).join('<i class="hide"></i>');
+  box.appendChild(marks);
+  var say = asay(box);
+  box.__at = -1;
+  box.__paint = function(){
+    var st = trStep(marks, F.length);
+    if(st === box.__at) return;
+    var prev = box.__at, from = prev >= 0 ? F[prev].a : F[st].a; box.__at = st;
+    say.textContent = F[st].say;
+    nm.textContent = F[st].nm || '';
+    if(prev === st - 1 && from !== F[st].a) atween(box, from, F[st].a, 900, function(v){ if(box.__at === st) draw(v, st); });
+    else { if(box.__tw) cancelAnimationFrame(box.__tw); draw(F[st].a, st); }
     fit();
   };
   box.__paint();

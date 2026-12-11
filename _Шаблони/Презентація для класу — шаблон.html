@@ -994,6 +994,27 @@ button[aria-pressed="true"]{background:var(--pen);border-color:var(--pen);color:
   .timer{flex-wrap:wrap}
 }
 
+/* ───────────── телефон (≤ 620 px, 11.12.2026): учні відкривають деки зі смартфона ─────────────
+   Слайд не стискається (fit() у скрипті): лист росте, і прокручується вся сторінка
+   (звична прокрутка пальцем, адресний рядок ховається). Що не переноситься —
+   переноситься або прокручується вбік у своїх межах. Колонки .c2/.c3/.c21 —
+   в одну навіть із розміткою в style="" (у деках її багато).
+   Перевірка — tools/check_decks.py --size 390x844 («ЗА ПРАВИМ КРАЄМ»). */
+@media(max-width:620px){
+  #stage{display:block}               /* у flex-колонці з overflow:hidden лист не росте під слайд */
+  #sheet{display:block;padding-bottom:110px}
+  .row.c2,.row.c3,.row.c21{grid-template-columns:1fr!important}
+  .row>*,.box,.fig{min-width:0}        /* елемент сітки інакше не вужчий за свій вміст (код, таблиця) */
+  .wd-tabs,.wd-rib,.ppt .pp-tabs,.ppt .pp-rib{overflow-x:auto;-webkit-overflow-scrolling:touch}  /* стрічка Word/PowerPoint — гортається, як у вузькому вікні */
+  .slide{max-width:100%}
+  .mode{white-space:normal;letter-spacing:.04em;max-width:100%}
+  pre,.cd,.plan{max-width:100%;white-space:pre-wrap!important;overflow-wrap:anywhere}   /* код і заготовлений текст переносяться */
+  .flow,.ctx,.polysim{flex-wrap:wrap}  /* ряди схем */
+  .slide table:not(.cl){display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .slide .nw{white-space:normal}
+  .slide img,.slide svg,.slide canvas{max-width:100%}
+}
+
 /* ───────────────────────── A2 · огляд усіх слайдів ─────────────────────── */
 #overview{position:fixed;inset:0;z-index:30;display:none;flex-direction:column;
   background:var(--paper);
@@ -4358,10 +4379,15 @@ function availH(){
    тоді, коли компонент сам про це згадає: 15.10.2026 відповідь № 430 у 5-З
    ховалась під панеллю саме так. У межах одного входу на слайд масштаб
    лише зменшується (s.__k) — крок назад не роздуває слайд знову. */
+/* Телефон (≤ 620 px, 11.12.2026): слайд НЕ стискаємо — на вузькому екрані він
+   довгий, і масштаб падав до 0.42 (текст не прочитати). Замість цього сторінка
+   прокручується пальцем; див. «телефон» у стилях. */
+function phone(){ return !!(W.matchMedia && W.matchMedia('(max-width:620px)').matches); }
 function fit(){
   var s = slides[cur];
   if(!s) return;
   s.style.transform = '';
+  if(phone()){ s.style.transformOrigin = ''; s.__k = 1; return; }
   var h = s.scrollHeight, a = availH();
   var k = (a > 0 && h > a + 1) ? Math.max(0.45, a / h) : 1;
   if(s.__k && s.__k < k) k = s.__k;
@@ -4706,6 +4732,7 @@ function applyState(i, revealAll){
   var s = slides[cur];
   s.classList.add('on');
   s.__k = 0;                            /* новий вхід — масштаб рахуємо наново */
+  if(phone()) W.scrollTo(0, 0);         /* телефон: сторінка прокручується — новий слайд з початку */
   $$('.hide', s).forEach(function(x){ x.classList.toggle('on', !!revealAll); });
   if(revealAll) runCount(s);
   resetTimer(s);
