@@ -11154,6 +11154,13 @@ $$('.ifx').forEach(function(box){
      точки, тягнеться до осей і не торкається → друга гілка → чверті за знаком k;
      data-flip — k міняє знак живим числом, гілки переїжджають у II і IV (або навпаки).
      data-xs — через «;» (у десяткових кома), data-r — межа осей (типово сама рахує).
+   Читання графіка (8-К алг. 45, 14.12.2026): data-ask="x:-2;2,5|y:10;-4|neg|pos|k:1;2;3" —
+     після побудови (або одразу, з data-mode="read" — графік уже готовий) кожен пробіл:
+     x — від x на осі пунктир до гілки й далі до осі y (значення функції);
+     y — від y на осі до гілки й до осі x (значення аргументу);
+     neg / pos — частина графіка під / над віссю x і відповідні x на осі;
+     k — прямокутник від початку координат до точки графіка: x · y = k для кожної точки.
+     data-notab — без таблиці (задача «за графіком»).
    ───────────────────────────────────────────────────────────────────── */
 function hyNum(t){ return parseFloat(String(t).trim().replace('−', '-').replace(',', '.')); }
 function hyTxt(v){ return (v < 0 ? '−' : '') + anum(Math.abs(v)); }
@@ -11163,6 +11170,12 @@ $$('.hyp').forEach(function(box){
   var XS = raw.split(raw.indexOf(';') >= 0 ? ';' : ',').map(hyNum)
     .filter(function(x){ return x && isFinite(x); }).sort(function(a, b){ return a - b; });
   var FL = box.dataset.flip ? hyNum(box.dataset.flip) : 0; if(!isFinite(FL)) FL = 0;
+  var RD = box.dataset.mode === 'read';
+  var ASK = (box.dataset.ask || '').split('|').map(function(a){ return a.trim(); }).filter(Boolean).map(function(a){
+    var p = a.split(':');
+    return {t:p[0].trim(), v:(p[1] || '').split(';').map(hyNum).filter(function(v){ return v && isFinite(v); })};
+  });
+  if(RD || ASK.length) FL = 0;
   var big = 0;
   XS.forEach(function(x){ big = Math.max(big, Math.abs(x), Math.abs(K/x), FL ? Math.abs(FL/x) : 0); });
   var R = Math.max(3, Math.min(14, +box.dataset.r || Math.ceil(big) + 1));
@@ -11185,6 +11198,7 @@ $$('.hyp').forEach(function(box){
   });
   if(!cols.zero){ var zx2 = el('td', 'z'), zy2 = el('td', 'z'); zx2.textContent = '0'; zy2.textContent = '✗'; r1.appendChild(zx2); r2.appendChild(zy2); cols.zero = [zx2, zy2]; }
   tb.appendChild(r1); tb.appendChild(r2); box.appendChild(tb);
+  if(box.hasAttribute('data-notab')) tb.style.display = 'none';
   /* площина */
   var s = trSvg(box, '0 0 ' + W + ' ' + W, 'Графік функції y = k/x на координатній площині');
   var Q = [[1, -1], [-1, -1], [-1, 1], [1, 1]].map(function(q, i){   /* I, II, III, IV */
@@ -11215,6 +11229,13 @@ $$('.hyp').forEach(function(box){
   var cv = [s.__n('path', {'class':'hy-c'}), s.__n('path', {'class':'hy-c'})];   /* x > 0, x < 0 */
   var fn = s.__n('text', {'class':'hy-f'});
   cols.forEach(function(c){ c.p = s.__n('circle', {'class':'hy-p', r:5.5}); });
+  var ov = s.__n('g', {'class':'hy-ov'});
+  function on(t, at, txt){
+    var e = D.createElementNS('http://www.w3.org/2000/svg', t);
+    for(var k in at) e.setAttribute(k, at[k]);
+    if(txt != null) e.textContent = txt;
+    ov.appendChild(e); return e;
+  }
   /* гілка: від осі y назовні, частка fr довжини */
   function branch(sign, k, fr){
     var t0 = Math.max(Math.abs(k)/R, .04), t1 = R, n = 70, d = '', m = Math.max(2, Math.round(n*fr));
@@ -11237,6 +11258,23 @@ $$('.hyp').forEach(function(box){
     'k ' + (K > 0 ? '> 0' : '< 0') + ' — гілки в ' + qq(K) + ' чвертях.'
   ];
   if(FL) F.push('А якщо k = ' + hyTxt(FL) + '? Знак y зміниться: гілки переїжджають у ' + qq(FL) + ' чверті.');
+  if(RD) F = ['Графік ' + kTxt(K) + ' — гіпербола. Читаємо його: від однієї осі — до гілки — до другої осі.'];
+  var NB = F.length;
+  var pz = function(v){ return v < 0 ? '(' + hyTxt(v) + ')' : hyTxt(v); };
+  var r3 = function(v){ return Math.round(v*1000)/1000; };
+  var xNeg = function(sg){ return sg*(K > 0 ? 1 : -1) < 0; };   /* y знаку sg — при x < 0? */
+  ASK.forEach(function(a){
+    if(a.t === 'x') F.push('Значення функції: від x на осі x — до графіка, звідти — до осі y. ' +
+      a.v.map(function(v){ return 'x = ' + hyTxt(v) + ' → y = ' + hyTxt(r3(K/v)); }).join('; ') + '.');
+    else if(a.t === 'y') F.push('Значення аргументу: від y на осі y — до графіка, звідти — до осі x. ' +
+      a.v.map(function(v){ return 'y = ' + hyTxt(v) + ' → x = ' + hyTxt(r3(K/v)); }).join('; ') + '.');
+    else if(a.t === 'neg') F.push('y < 0 — частина графіка під віссю x. Її точки мають x ' + (xNeg(-1) ? '< 0' : '> 0') +
+      '. Отже, функція відʼємна при x ' + (xNeg(-1) ? '< 0' : '> 0') + '.');
+    else if(a.t === 'pos') F.push('y > 0 — частина графіка над віссю x. Функція додатна при x ' + (xNeg(1) ? '< 0' : '> 0') + '.');
+    else if(a.t === 'k') F.push('Кожна точка графіка: x · y = ' + hyTxt(K) + '. ' +
+      a.v.map(function(v){ return hyTxt(v) + ' · ' + pz(r3(K/v)) + ' = ' + hyTxt(K); }).join('; ') +
+      '. Тому k = x · y.');
+  });
   function show(e, v){ e.style.opacity = v ? 1 : 0; }
   function draw(st, gg){
     var k = st === 7 ? K + (FL - K)*gg : K, kf = st === 7 && gg > .5 ? FL : K;
@@ -11262,21 +11300,71 @@ $$('.hyp').forEach(function(box){
     trAt(fn, [X(fx), Y(Math.max(-R, Math.min(R, fy)))], 12, kq > 0 ? -10 : 22);
     show(fn, st >= 5);
   }
+  function seg(p, q, f, cls){
+    if(f <= 0) return;
+    on('line', {'class':cls || 'hy-d', x1:p[0].toFixed(1), y1:p[1].toFixed(1),
+      x2:(p[0] + (q[0] - p[0])*Math.min(1, f)).toFixed(1), y2:(p[1] + (q[1] - p[1])*Math.min(1, f)).toFixed(1)});
+  }
+  function lab(p, t, anc, dx, dy){ on('text', {'class':'hy-a', x:(p[0] + dx).toFixed(1), y:(p[1] + dy).toFixed(1), 'text-anchor':anc}, t); }
+  function ask(a, gg){
+    while(ov.firstChild) ov.removeChild(ov.firstChild);
+    if(!a) return;
+    if(a.t === 'neg' || a.t === 'pos'){
+      var sg = a.t === 'neg' ? -1 : 1, xs = xNeg(sg) ? -1 : 1, cl = a.t === 'neg' ? 'n' : 'p';
+      var hl = on('path', {'class':'hy-hl ' + cl, d:branch(xs, K, 1)}); hl.style.opacity = gg;
+      seg([C, C], [X(xs*R), C], gg, 'hy-xs ' + cl);
+      if(gg >= 1) lab([X(xs*R*.55), C], 'x ' + (xs < 0 ? '< 0' : '> 0'), 'middle', 0, sg > 0 ? 24 : -12);
+      return;
+    }
+    var n = a.v.length;
+    a.v.forEach(function(v, i){
+      var li = Math.max(0, Math.min(1, gg*n - i)); if(li <= 0) return;
+      var w = K/v;
+      if(a.t === 'k'){
+        var px = X(v), py = Y(w), f = li;
+        var qx = C + (px - C)*f, qy = C + (py - C)*f;
+        on('rect', {'class':'hy-k', x:Math.min(C, qx).toFixed(1), y:Math.min(C, qy).toFixed(1),
+          width:Math.abs(qx - C).toFixed(1), height:Math.abs(qy - C).toFixed(1)});
+        if(li >= 1){
+          on('circle', {'class':'hy-dot', cx:px.toFixed(1), cy:py.toFixed(1), r:6});
+          lab([px, py], hyTxt(v) + ' · ' + pz(r3(w)) + ' = ' + hyTxt(K), v > 0 ? 'start' : 'end', v > 0 ? 9 : -9, w > 0 ? -8 : 18);
+        }
+        return;
+      }
+      var p0, p1, p2;
+      if(a.t === 'x'){ p0 = [X(v), C]; p1 = [X(v), Y(w)]; p2 = [C, Y(w)]; }
+      else { p0 = [C, Y(v)]; p1 = [X(w), Y(v)]; p2 = [X(w), C]; }
+      on('circle', {'class':'hy-dot s', cx:p0[0].toFixed(1), cy:p0[1].toFixed(1), r:5});
+      seg(p0, p1, li*2); if(li >= .5){ on('circle', {'class':'hy-dot', cx:p1[0].toFixed(1), cy:p1[1].toFixed(1), r:6}); seg(p1, p2, (li - .5)*2); }
+      if(a.t === 'x'){
+        lab(p0, hyTxt(v), 'middle', 0, w > 0 ? 18 : -9);
+        if(li >= 1){ on('circle', {'class':'hy-dot', cx:p2[0], cy:p2[1].toFixed(1), r:5}); lab(p2, hyTxt(r3(w)), v > 0 ? 'end' : 'start', v > 0 ? -8 : 8, 5); }
+      } else {
+        lab(p0, hyTxt(v), w > 0 ? 'end' : 'start', w > 0 ? -8 : 8, 5);
+        if(li >= 1){ on('circle', {'class':'hy-dot', cx:p2[0].toFixed(1), cy:p2[1], r:5}); lab(p2, hyTxt(r3(w)), 'middle', 0, v > 0 ? 18 : -9); }
+      }
+    });
+  }
+  function frame(st, gg){
+    if(st < NB && !RD){ ask(null); draw(st, gg); return; }
+    draw(5, 1); ask(st >= NB ? ASK[st - NB] : null, gg);
+  }
   var marks = el('div', 'hmk');
   marks.innerHTML = new Array(F.length).join('<i class="hide"></i>');
   box.appendChild(marks);
   var say = asay(box);
-  var TW = {1:900, 2:900, 4:900, 5:900, 7:1400};
+  var TW = RD ? {} : {1:900, 2:900, 4:900, 5:900, 7:1400};
+  ASK.forEach(function(a, i){ TW[NB + i] = a.t === 'neg' || a.t === 'pos' ? 900 : 500 + 700*Math.max(1, a.v.length); });
   box.__at = -1;
   box.__paint = function(){
     var st = trStep(marks, F.length);
     if(st === box.__at) return;
     var prev = box.__at; box.__at = st;
     say.textContent = F[st];
-    if(TW[st] && prev === st - 1) atween(box, 0, 1, TW[st], function(v){ if(box.__at === st) draw(st, v); });
+    if(TW[st] && prev === st - 1) atween(box, 0, 1, TW[st], function(v){ if(box.__at === st) frame(st, v); });
     else {
       if(box.__tw) cancelAnimationFrame(box.__tw);
-      draw(st, 1);
+      frame(st, 1);
     }
     fit();
   };
