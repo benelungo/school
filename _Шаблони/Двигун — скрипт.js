@@ -11374,13 +11374,101 @@ $$('.hyp').forEach(function(box){
 /* ─────────────────────────────────────────────────────────────────────
    C65 · .akind — кут і види кутів без градусів (5-З мат. 74, 11.12.2026)
      <div class="akind"></div>   data-labels="A,O,B"  ·  data-turn="50,130" — гострий і тупий
+     data-mode="build" — будуємо від променя OA косинцем: прямий (квадратик) → гострий
+     всередині прямого → тупий поза ним → розгорнутий (5-З мат. 75)
+     data-mode="split" — розгорнутий ∠COD промінь OK ділить: гострий ↔ тупий, або два
+     прямі; зупинка на «а який ∠COK?»  data-labels="C,O,D,K"
      Пробіл: два промені з однієї точки — кут, вершина й сторони → назва ∠AOB / ∠O
      (вершина посередині) → сторона OB повертається до прямої — розгорнутий →
      аркуш перегнули навпіл — прямий (квадратик) → менший за прямий — гострий
      (прямий лишається штрихом для порівняння) → більший за прямий, менший за
      розгорнутий — тупий. Принцип .trkind data-mode="ang", але на самому куті.
    ───────────────────────────────────────────────────────────────────── */
+/* .akind data-mode="build" — будуємо кути від променя косинцем;
+   data-mode="split" — розгорнутий кут промінь ділить на гострий і тупий (або два прямі). */
+function akMode(box){
+  var split = box.dataset.mode === 'split';
+  var L = (box.dataset.labels || (split ? 'C,O,D,K' : 'A,O,B')).split(',');
+  var TU = (box.dataset.turn || '50,130').split(',').map(Number);
+  var AC = Math.max(15, Math.min(80, TU[0] || 50)), OB = Math.max(100, Math.min(165, TU[1] || 130));
+  var O = [200, 200], R = 165;
+  function P(a, r){ return [O[0] + r*Math.cos(a*Math.PI/180), O[1] - r*Math.sin(a*Math.PI/180)]; }
+  function arc(a0, a1, r){ var q0 = P(a0, r), q1 = P(a1, r); return 'M' + O[0] + ' ' + O[1] + ' L' + q0[0].toFixed(1) + ' ' + q0[1].toFixed(1) + ' A' + r + ' ' + r + ' 0 0 0 ' + q1[0].toFixed(1) + ' ' + q1[1].toFixed(1) + ' Z'; }
+  box.textContent = '';
+  var s = trSvg(box, split ? '0 14 400 216' : '0 14 400 216', split ? 'Розгорнутий кут, поділений променем' : 'Будуємо кути косинцем');
+  var sec = s.__n('path', {'class':'ak-sec'}), sec2 = s.__n('path', {'class':'ak-sec b'});
+  var ghost = s.__n('line', {'class':'ak-gh', x1:O[0], y1:O[1], x2:O[0], y2:O[1] - R});
+  var tri = split ? null : s.__n('path', {'class':'ak-tri', d:'M' + O[0] + ' ' + O[1] + ' L' + (O[0] + 150) + ' ' + O[1] + ' L' + O[0] + ' ' + (O[1] - 110) + ' Z M' + (O[0] + 22) + ' ' + (O[1] - 22) + ' L' + (O[0] + 62) + ' ' + (O[1] - 22) + ' L' + (O[0] + 22) + ' ' + (O[1] - 52) + ' Z'});
+  var rA = s.__n('line', {'class':'ak-r', x1:O[0], y1:O[1]});
+  var rC = split ? s.__n('line', {'class':'ak-r', x1:O[0], y1:O[1]}) : null;
+  var rB = s.__n('line', {'class':'ak-r b on', x1:O[0], y1:O[1]});
+  var sq = s.__n('path', {'class':'ak-sq'});
+  s.__n('circle', {'class':'ak-o', cx:O[0], cy:O[1], r:5});
+  var tA = s.__n('text', {'class':'ak-l'}), tO = s.__n('text', {'class':'ak-l'}), tB = s.__n('text', {'class':'ak-l'});
+  var tC = split ? s.__n('text', {'class':'ak-l'}) : null;
+  tA.textContent = split ? L[2] : L[0]; tO.textContent = L[1]; tB.textContent = split ? L[3] : L[2];
+  if(tC) tC.textContent = L[0];
+  var nm = el('div', 'ak-n'); box.appendChild(nm);
+  var o = L[1], F;
+  if(split){
+    var K = L[3], kod = '∠' + K + o + L[2], cok = '∠' + L[0] + o + K;
+    F = [
+      {a: AC, say: 'Розгорнутий кут ' + L[0] + o + L[2] + '. Промінь ' + o + K + ' ділить його на два кути: ' + kod + ' і ' + cok + '.', nm: kod + ' і ' + cok},
+      {a: AC, say: 'Штрих — прямий кут, половина розгорнутого. ' + o + K + ' всередині прямого, тому ' + kod + ' — гострий. А який ' + cok + '?', nm: kod + ' — гострий, ' + cok + ' — ?', gh: 1},
+      {a: AC, say: cok + ' містить увесь прямий кут і ще шматок — він більший за прямий, але менший за розгорнутий: тупий.', nm: kod + ' — гострий → ' + cok + ' — тупий', gh: 1},
+      {a: 90, say: 'Промінь ' + o + K + ' ліг на штрих — обидва кути прямі.', nm: 'обидва — прямі', gh: 1},
+      {a: OB, say: 'Тепер ' + kod + ' — тупий, і другий кут став гострим. Розгорнутий кут ділиться на гострий і тупий або на два прямі.', nm: kod + ' — тупий → ' + cok + ' — гострий', gh: 1}
+    ];
+  } else {
+    var ab = '∠' + L[0] + o + L[2];
+    F = [
+      {a: 90, say: 'Дано промінь ' + o + L[0] + '. Від нього будуємо кути з вершиною ' + o + '.', nm: 'промінь ' + o + L[0], hideB: 1},
+      {a: 90, say: 'Прикладаємо косинець: його прямий кут — у точку ' + o + ', один катет — уздовж ' + o + L[0] + '.', nm: 'косинець — у вершину', hideB: 1, tri: 1},
+      {a: 90, say: 'Уздовж другого катета проводимо промінь ' + o + L[2] + '. Кут ' + ab + ' — прямий.', nm: ab + ' — прямий', tri: 1},
+      {a: 90, say: 'Прибираємо косинець і ставимо у вершині квадратик — знак прямого кута.', nm: ab + ' — прямий', sq: 1},
+      {a: AC, say: 'Гострий: другу сторону проводимо всередині прямого кута (штрих).', nm: 'гострий — всередині прямого', gh: 1},
+      {a: OB, say: 'Тупий: другу сторону — поза прямим кутом, але не на продовженні ' + o + L[0] + '.', nm: 'тупий — поза прямим', gh: 1},
+      {a: 180, say: 'Розгорнутий: друга сторона — продовження променя ' + o + L[0] + ' за вершину, по лінійці.', nm: 'розгорнутий — одна пряма', gh: 1}
+    ];
+  }
+  function draw(a, st){
+    var f = F[st], pa = P(0, R), pb = P(a, split ? R - 10 : R);
+    rA.setAttribute('x2', pa[0].toFixed(1)); rA.setAttribute('y2', pa[1].toFixed(1));
+    if(rC){ var pc = P(180, R); rC.setAttribute('x2', pc[0].toFixed(1)); rC.setAttribute('y2', pc[1].toFixed(1)); trAt(tC, P(180, R + 4), -4, 22); }
+    rB.setAttribute('x2', pb[0].toFixed(1)); rB.setAttribute('y2', pb[1].toFixed(1));
+    rB.style.opacity = f.hideB ? 0 : 1;
+    var right = Math.abs(a - 90) < .5;
+    sec.setAttribute('d', arc(0, a, 42));
+    sec.style.opacity = (f.hideB || (right && !split)) ? 0 : 1;
+    sec2.setAttribute('d', arc(a, 180, 34));
+    sec2.style.opacity = split && !right ? 1 : 0;
+    sq.setAttribute('d', 'M' + (O[0] + 20) + ' ' + O[1] + ' L' + (O[0] + 20) + ' ' + (O[1] - 20) + ' L' + O[0] + ' ' + (O[1] - 20) + (split ? ' L' + (O[0] - 20) + ' ' + (O[1] - 20) + ' L' + (O[0] - 20) + ' ' + O[1] : ''));
+    sq.style.opacity = (right && (f.sq || split)) ? 1 : 0;
+    if(split && right) sec.style.opacity = 0;
+    ghost.style.opacity = f.gh && !right ? 1 : 0;
+    if(tri) tri.classList.toggle('on', !!f.tri);
+    trAt(tA, P(0, R + 4), 4, 22); trAt(tB, P(a, (split ? R - 10 : R) + 18), 0, 6); trAt(tO, O, 0, 26);
+    tB.style.opacity = f.hideB ? 0 : 1;
+  }
+  var marks = el('div', 'hmk');
+  marks.innerHTML = new Array(F.length).join('<i class="hide"></i>');
+  box.appendChild(marks);
+  var say = asay(box);
+  box.__at = -1;
+  box.__paint = function(){
+    var st = trStep(marks, F.length);
+    if(st === box.__at) return;
+    var prev = box.__at, from = prev >= 0 ? F[prev].a : F[st].a; box.__at = st;
+    say.textContent = F[st].say;
+    nm.textContent = F[st].nm || '';
+    if(prev === st - 1 && from !== F[st].a) atween(box, from, F[st].a, 900, function(v){ if(box.__at === st) draw(v, st); });
+    else { if(box.__tw) cancelAnimationFrame(box.__tw); draw(F[st].a, st); }
+    fit();
+  };
+  box.__paint();
+}
 $$('.akind').forEach(function(box){
+  if(box.dataset.mode === 'build' || box.dataset.mode === 'split'){ akMode(box); return; }
   var L = (box.dataset.labels || 'A,O,B').split(',');
   var TU = (box.dataset.turn || '50,130').split(',').map(Number);
   var AC = Math.max(15, Math.min(80, TU[0] || 50)), OB = Math.max(100, Math.min(165, TU[1] || 130));
