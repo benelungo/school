@@ -2568,6 +2568,13 @@ dialog textarea{width:100%;min-height:150px;border:var(--bw) solid var(--edge);b
 .hyp .hy-hl.p,.hyp .hy-xs.p{stroke:var(--check)}
 .hyp .hy-xs{stroke-width:6;stroke-linecap:round;opacity:.75}
 .hyp .hy-k{fill:var(--sun);fill-opacity:.22;stroke:var(--sun);stroke-width:2}
+/* .hyp data-fn="sq" — парабола y = x² (8-К алг. 50) */
+.hyp .hy-pr{stroke:var(--sun);stroke-width:2.5;stroke-dasharray:5 5}
+.hyp .hy-no{fill:var(--marker);opacity:0;transition:opacity .4s}
+.hyp .hy-no.on{opacity:.14}
+.hyp .hy-ax.sym{stroke:var(--pen);stroke-width:5}
+.hyp .hy-ax.touch{stroke:var(--marker);stroke-width:3.5}
+.hyp .hy-c,.hyp .hy-f,.hyp .hy-a,.hyp .hy-dot{transition:opacity .3s}
 /* C65 · .akind — кут і види кутів (5 кл., без градусів) */
 .akind{display:grid;grid-template-columns:auto minmax(10em,24em);grid-template-areas:"g n" "g s";justify-content:center;align-items:center;column-gap:clamp(10px,2vw,28px)}/*compat{*/@supports not ((width:clamp(1px,2px,3px)) and (gap:1px)){.akind{grid-column-gap:10px}}/*}compat*//*compat{*/@supports not ((width:clamp(1px,2px,3px))){.akind{column-gap:10px}}/*}compat*/
 .akind .hmk{display:none}
@@ -3284,6 +3291,28 @@ h1{font-weight:700} h2{font-weight:650}
 :root:not([data-proj="1"]) #bar button{background:transparent;border-color:transparent;box-shadow:none;border-radius:var(--r-pill)}
 :root:not([data-proj="1"]) #bar #next{background:var(--mm-btn);border-radius:var(--r-pill)}
 :root:not([data-proj="1"]) #rail i.cur{background:var(--mm-btn);box-shadow:0 0 0 3px color-mix(in srgb,var(--pen) 20%,transparent)}/*compat{*/@supports not ((color:color-mix(in srgb,red,blue))){:root:not([data-proj="1"]) #rail i.cur{box-shadow:0 0 0 3px transparent}}/*}compat*/
+
+/* C66 · .wire — периметр як довжина дроту (5-З мат. 84) */
+.wire{display:grid;grid-template-columns:minmax(0,30em) minmax(10em,22em);grid-template-areas:"g s" "f f";justify-content:center;align-items:center;column-gap:clamp(10px,2vw,28px)}/*compat{*/@supports not ((width:clamp(1px,2px,3px)) and (gap:1px)){.wire{grid-column-gap:10px}}/*}compat*//*compat{*/@supports not ((width:clamp(1px,2px,3px))){.wire{column-gap:10px}}/*}compat*/
+.wire .tr-svg{grid-area:g}
+.wire .tr-svg svg{display:block;width:100%;height:auto;max-height:var(--fh,40vh)}
+.wire .hmk{display:none}
+.wire .asay{grid-area:s;text-align:left;min-height:2.8em;font-size:clamp(15px,calc(1.8*var(--u)),22px);line-height:1.4}/*compat{*/@supports not ((width:clamp(1px,2px,3px))){.wire .asay{font-size:15px}}/*}compat*/
+.wire .wi-f{grid-area:f;text-align:center;min-height:1.6em;font:700 clamp(16px,calc(2.1*var(--u)),26px) "JetBrains Mono",monospace;color:var(--ink)}/*compat{*/@supports not ((width:clamp(1px,2px,3px))){.wire .wi-f{font:700 16px "JetBrains Mono",monospace}}/*}compat*/
+.wire .wi-f i{font-family:"Charter",Georgia,serif}
+.wire .wi-s{stroke-width:7;stroke-linecap:round;transition:stroke .4s}
+.wire .wi-0{stroke:#b87333}
+.wire .wa{stroke:var(--pen);fill:var(--pen)}
+.wire .wb{stroke:var(--sun);fill:var(--sun)}
+.wire .ws{stroke:var(--check);fill:var(--check)}
+.wire .wi-d{fill:var(--paper);stroke:var(--ink);stroke-width:1.5;opacity:.8}
+.wire .wi-cr path{fill:none;stroke:var(--ink);stroke-width:1.6}
+.wire .wi-l{font:800 15px "JetBrains Mono",monospace;text-anchor:middle;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:4px}
+.wire .wi-l.wa{fill:var(--pen)}.wire .wi-l.wb{fill:var(--sun)}.wire .wi-l.ws{fill:var(--check)}
+.wire .wi-v{font:italic 700 17px "Charter",Georgia,serif;fill:var(--ink);transition:opacity .3s}
+.wire .wi-br{fill:none;stroke:var(--marker);stroke-width:2}
+.wire .wi-p{font:800 16px "JetBrains Mono",monospace;fill:var(--marker);text-anchor:middle}
+@media (max-width:700px){.wire{grid-template-columns:minmax(0,1fr);grid-template-areas:"g" "f" "s"}}
 /*=/ENGINE-CSS=*/</style>
 <style>/*=LESSON-CSS=*/
 /*=/LESSON-CSS=*/</style>
@@ -4116,6 +4145,18 @@ h1{font-weight:700} h2{font-weight:650}
   <div class="hyp" data-mode="read" data-notab data-k="6" data-xs="-6;-3;-2;-1;1;2;3;6" data-ask="x:3|y:-2|neg|pos|k:1;3;-2"></div>
 </section>
 
+<section class="slide" data-t="Парабола" data-chapter="Нова тема">
+  <h2>Графік y = x² — парабола <span class="mut">(.hyp data-fn="sq" — анімація)</span></h2>
+  <div class="modes"><span class="mode listen"><span class="dot"></span>слухаємо пояснення</span></div>
+  <div class="hyp" data-fn="sq" data-xs="-3;-2;-1;0;1;2;3" data-ask="x:-2,5;1,5|y:4;3"></div>
+</section>
+
+<section class="slide" data-t="Периметр — дріт" data-chapter="Нова тема">
+  <h2>Периметр прямокутника й квадрата <span class="mut">(.wire — анімація)</span></h2>
+  <div class="modes"><span class="mode listen"><span class="dot"></span>слухаємо пояснення</span></div>
+  <div class="wire" data-a="6" data-b="4" data-sq></div>
+</section>
+
 <section class="slide" data-t="Середня лінія" data-chapter="Нова тема">
   <h2>Середня лінія трикутника <span class="mut">(.midline — анімація)</span></h2>
   <div class="modes"><span class="mode listen"><span class="dot"></span>слухаємо пояснення</span></div>
@@ -4881,7 +4922,7 @@ function syncSteps(s){
     });
     sts.forEach(function(st,i){ st.classList.toggle('now', i === lastOn); });
   });
-  $$('.conv,.colsub,.colmul,.cnv,.coldiv,.packs,.powop,.parax,.setsq,.transv,.shl,.fan,.vang,.dom,.req,.ordops,.frm,.sqdiag,.subst,.sgn,.hist,.ocr,.rainbow,.regroup,.pow,.sqcube,.tr180,.trisos,.trkind,.qinsc,.qcirc,.thales,.thgen,.simtri,.polysim,.divseg,.ruler,.midline,.sepia,.poster,.srch,.ppt,.flip,.zz,.vst,.river,.arr,.bal,.receipt,.eqop,.wrd,.typ,.ifx,.hyp,.akind', s).forEach(function(b){ if(b.__paint) b.__paint(); });
+  $$('.conv,.colsub,.colmul,.cnv,.coldiv,.packs,.powop,.parax,.setsq,.transv,.shl,.fan,.vang,.dom,.req,.ordops,.frm,.sqdiag,.subst,.sgn,.hist,.ocr,.rainbow,.regroup,.pow,.sqcube,.tr180,.trisos,.trkind,.qinsc,.qcirc,.thales,.thgen,.simtri,.polysim,.divseg,.ruler,.midline,.sepia,.poster,.srch,.ppt,.flip,.zz,.vst,.river,.arr,.bal,.receipt,.eqop,.wrd,.typ,.ifx,.hyp,.akind,.wire', s).forEach(function(b){ if(b.__paint) b.__paint(); });
 }
 
 /* ─────────────────────────────────────────────────────────────────────
@@ -15495,7 +15536,177 @@ $$('.ifx').forEach(function(box){
    ───────────────────────────────────────────────────────────────────── */
 function hyNum(t){ return parseFloat(String(t).trim().replace('−', '-').replace(',', '.')); }
 function hyTxt(v){ return (v < 0 ? '−' : '') + anum(Math.abs(v)); }
+/* .hyp data-fn="sq" — графік y = x² (8-К алг. 50, 18.12.2026): той самий принцип, що в гіперболи.
+     <div class="hyp" data-fn="sq" data-xs="-3;-2;-1;0;1;2;3"></div>
+     Пробіл: таблиця y = x · x → x ≥ 0 точками → відʼємні x: ті самі y, точки дзеркальні (пунктир пар)
+     → права гілка від вершини → ліва гілка, парабола, вершина (0; 0) → вісь y — вісь симетрії →
+     y ≥ 0: нижня півплощина порожня. data-mode="read" — графік одразу; data-ask="x:-2,5;1,5|y:4;3,5"
+     — від x до параболи й до осі y; від y — до обох гілок і вниз до осі x (два значення ±). */
+function hySq(box){
+  var raw = box.dataset.xs || '-3;-2;-1;0;1;2;3';
+  var XS = raw.split(';').map(hyNum).filter(function(x){ return isFinite(x); }).sort(function(a, b){ return a - b; });
+  var RD = box.dataset.mode === 'read';
+  var ASK = (box.dataset.ask || '').split('|').map(function(a){ return a.trim(); }).filter(Boolean).map(function(a){
+    var p = a.split(':');
+    return {t:p[0].trim(), v:(p[1] || '').split(';').map(hyNum).filter(function(v){ return isFinite(v); })};
+  });
+  var mx = 0, my = 0;
+  XS.forEach(function(x){ mx = Math.max(mx, Math.abs(x)); });
+  ASK.forEach(function(a){ a.v.forEach(function(v){
+    if(a.t === 'x') mx = Math.max(mx, Math.abs(v)); else my = Math.max(my, v);
+  }); });
+  var RX = Math.max(2, +box.dataset.r || Math.ceil(mx) + 1);
+  var RY = Math.max(Math.ceil(mx*mx) + 1, Math.ceil(my) + 1), YB = 2;
+  var S = Math.min(34, 380/(RY + YB), 400/(2*RX));
+  var PL = 24, PR = 30, PT = 30, PB = 16, W = 2*RX*S + PL + PR, H = (RY + YB)*S + PT + PB;
+  function X(x){ return PL + (x + RX)*S; } function Y(y){ return PT + (RY - y)*S; }
+  var CX = X(0), CY = Y(0), stx = RX > 6 ? 2 : 1, sty = RY > 12 ? 2 : 1;
+  var sq = function(x){ return Math.round(x*x*10000)/10000; };
+  box.textContent = '';
+  var tb = el('table', 'hy-t'), r1 = el('tr'), r2 = el('tr');
+  var thx = el('th'); thx.textContent = 'x'; r1.appendChild(thx);
+  var thy = el('th'); thy.textContent = 'y'; r2.appendChild(thy);
+  var cols = [];
+  XS.forEach(function(x){
+    var a = el('td'), b = el('td'); a.textContent = hyTxt(x); r1.appendChild(a); r2.appendChild(b);
+    cols.push({x:x, a:a, b:b});
+  });
+  tb.appendChild(r1); tb.appendChild(r2); box.appendChild(tb);
+  if(box.hasAttribute('data-notab')) tb.style.display = 'none';
+  var s = trSvg(box, '0 0 ' + W.toFixed(0) + ' ' + H.toFixed(0), 'Графік функції y = x² на координатній площині');
+  var low = s.__n('rect', {'class':'hy-no', x:X(-RX), y:CY, width:2*RX*S, height:YB*S});
+  var g;
+  for(g = -RX; g <= RX; g++) if(g) s.__n('line', {'class':'hy-g', x1:X(g), y1:Y(-YB), x2:X(g), y2:Y(RY)});
+  for(g = -YB; g <= RY; g++) if(g) s.__n('line', {'class':'hy-g', x1:X(-RX), y1:Y(g), x2:X(RX), y2:Y(g)});
+  var axX = s.__n('line', {'class':'hy-ax', x1:X(-RX) - 6, y1:CY, x2:X(RX) + 10, y2:CY});
+  var axY = s.__n('line', {'class':'hy-ax', x1:CX, y1:Y(-YB) + 6, x2:CX, y2:Y(RY) - 10});
+  s.__n('path', {'class':'hy-ar', d:'M' + (X(RX) + 16) + ' ' + CY + ' l-10 -5 v10 z'});
+  s.__n('path', {'class':'hy-ar', d:'M' + CX + ' ' + (Y(RY) - 16) + ' l-5 10 h10 z'});
+  var tx = s.__n('text', {'class':'hy-l', x:X(RX) + 4, y:CY + 20}); tx.textContent = 'x';
+  var ty = s.__n('text', {'class':'hy-l', x:CX + 10, y:Y(RY) - 4}); ty.textContent = 'y';
+  var t;
+  for(t = stx; t < RX; t += stx) [t, -t].forEach(function(v){ var a = s.__n('text', {'class':'hy-n', x:X(v), y:CY + 15}); a.textContent = hyTxt(v); });
+  for(t = sty; t < RY; t += sty){ var b = s.__n('text', {'class':'hy-n', x:CX - 12, y:Y(t) + 4}); b.textContent = hyTxt(t); }
+  var o = s.__n('text', {'class':'hy-n', x:CX - 9, y:CY + 15}); o.textContent = '0';
+  var sym = s.__n('text', {'class':'hy-a', x:CX + 8, y:Y(RY*.62), 'text-anchor':'start'}); sym.textContent = 'вісь симетрії';
+  var cv = [s.__n('path', {'class':'hy-c'}), s.__n('path', {'class':'hy-c'})];   /* x > 0, x < 0 */
+  var pr = s.__n('g');
+  var fn = s.__n('text', {'class':'hy-f'}); fn.textContent = 'y = x²';
+  var vx = s.__n('circle', {'class':'hy-dot', cx:CX, cy:CY, r:6});
+  var vt = s.__n('text', {'class':'hy-a', x:CX + 10, y:CY - 10, 'text-anchor':'start'}); vt.textContent = 'вершина (0; 0)';
+  cols.forEach(function(c){ c.p = s.__n('circle', {'class':'hy-p', r:5.5, cx:X(c.x).toFixed(1), cy:Y(sq(c.x)).toFixed(1)}); });
+  var ov = s.__n('g', {'class':'hy-ov'});
+  function on(par, tg, at, txt){
+    var e = D.createElementNS('http://www.w3.org/2000/svg', tg);
+    for(var k in at) e.setAttribute(k, at[k]);
+    if(txt != null) e.textContent = txt;
+    par.appendChild(e); return e;
+  }
+  var XM = Math.min(RX, Math.sqrt(RY));
+  function branch(sign, fr){
+    var n = 60, m = Math.max(2, Math.round(n*fr)), d = '';
+    for(var i = 0; i < m; i++){ var x = sign*XM*i/(n - 1); d += (i ? ' L' : 'M') + X(x).toFixed(1) + ' ' + Y(x*x).toFixed(1); }
+    return fr > .001 ? d : '';
+  }
+  var F = [
+    'Будуємо графік y = x². Складаємо таблицю: y = x · x.',
+    'x ≥ 0: 0² = 0, 1² = 1, 2² = 4… Кожна пара (x; y) — точка на площині.',
+    'Відʼємні x: (−2)² = 4, як і 2². Протилежні x дають той самий y — точки дзеркальні.',
+    'Зʼєднуємо точки плавною лінією від (0; 0) праворуч: що далі від нуля, то крутіше вгору.',
+    'Ліва частина — дзеркально. Графік y = x² — парабола, (0; 0) — її вершина, дві частини — гілки.',
+    'Вісь y ділить параболу навпіл: (−x)² = x². Вісь y — вісь симетрії параболи.',
+    'x² ≥ 0 для будь-якого x: нижче осі x графіка немає. Вісь x він лише торкається — у вершині. y ≥ 0.'
+  ];
+  if(RD) F = ['Графік y = x² — парабола. Читаємо його: від однієї осі — до параболи — до другої осі.'];
+  var NB = F.length;
+  var rt = function(v){ var r = Math.sqrt(v), q = Math.round(r*10)/10; return Math.abs(q*q - v) < 1e-9 ? hyTxt(q) : '≈ ' + hyTxt(q); };
+  ASK.forEach(function(a){
+    if(a.t === 'x') F.push('Значення функції: від x на осі x — до параболи, звідти — до осі y. ' +
+      a.v.map(function(v){ return 'x = ' + hyTxt(v) + ' → y = ' + hyTxt(sq(v)); }).join('; ') + '.');
+    else if(a.t === 'y') F.push('Значення аргументу: від y на осі y — до обох гілок, звідти — до осі x. ' +
+      a.v.map(function(v){ return v ? 'y = ' + hyTxt(v) + ' → x = −' + rt(v).replace('≈ ', '') + ' або x = ' + rt(v).replace('≈ ', '') + (rt(v).charAt(0) === '≈' ? ' (приблизно)' : '') : 'y = 0 → x = 0'; }).join('; ') + '.');
+  });
+  function show(e, v){ e.style.opacity = v ? 1 : 0; }
+  function draw(st, gg){
+    var pos = cols.filter(function(c){ return c.x >= 0; });
+    var neg = cols.filter(function(c){ return c.x < 0; }).reverse();
+    function lit(list, from){
+      list.forEach(function(c, i){
+        var v = st > from || (st === from && gg >= (i + .5)/list.length);
+        c.b.textContent = v ? hyTxt(sq(c.x)) : '';
+        c.b.classList.toggle('on', st === from && v); c.a.classList.toggle('on', st === from && v);
+        show(c.p, v); c.v = v;
+      });
+    }
+    lit(pos, 1); lit(neg, 2);
+    while(pr.firstChild) pr.removeChild(pr.firstChild);
+    if(st === 2) neg.forEach(function(c){
+      if(c.v && pos.some(function(p){ return Math.abs(p.x + c.x) < 1e-9; }))
+        on(pr, 'line', {'class':'hy-pr', x1:X(c.x).toFixed(1), y1:Y(sq(c.x)).toFixed(1), x2:X(-c.x).toFixed(1), y2:Y(sq(c.x)).toFixed(1)});
+    });
+    cv[0].setAttribute('d', st >= 3 ? branch(1, st === 3 ? gg : 1) : '');
+    cv[1].setAttribute('d', st >= 4 ? branch(-1, st === 4 ? gg : 1) : '');
+    show(vx, st >= 4); show(vt, st >= 4 && st < 7); show(fn, st >= 4);
+    trAt(fn, [X(XM*.78), Y(XM*XM*.6)], 10, 0);
+    axY.classList.toggle('sym', st === 5); show(sym, st === 5);
+    low.classList.toggle('on', st === 6); axX.classList.toggle('touch', st === 6);
+  }
+  function seg(p, q, f){
+    if(f <= 0) return;
+    on(ov, 'line', {'class':'hy-d', x1:p[0].toFixed(1), y1:p[1].toFixed(1),
+      x2:(p[0] + (q[0] - p[0])*Math.min(1, f)).toFixed(1), y2:(p[1] + (q[1] - p[1])*Math.min(1, f)).toFixed(1)});
+  }
+  function lab(p, txt, anc, dx, dy){ on(ov, 'text', {'class':'hy-a', x:(p[0] + dx).toFixed(1), y:(p[1] + dy).toFixed(1), 'text-anchor':anc}, txt); }
+  function dot(p, cl){ on(ov, 'circle', {'class':'hy-dot' + (cl || ''), cx:p[0].toFixed(1), cy:p[1].toFixed(1), r:cl ? 5 : 6}); }
+  function ask(a, gg){
+    while(ov.firstChild) ov.removeChild(ov.firstChild);
+    if(!a) return;
+    var n = a.v.length;
+    a.v.forEach(function(v, i){
+      var li = Math.max(0, Math.min(1, gg*n - i)); if(li <= 0) return;
+      if(a.t === 'x'){
+        var w = sq(v), p0 = [X(v), CY], p1 = [X(v), Y(w)], p2 = [CX, Y(w)];
+        dot(p0, ' s'); lab(p0, hyTxt(v), 'middle', 0, 18);
+        seg(p0, p1, li*2);
+        if(li >= .5){ dot(p1); seg(p1, p2, (li - .5)*2); }
+        if(li >= 1){ dot(p2, ' s'); lab(p2, hyTxt(w), v > 0 ? 'end' : 'start', v > 0 ? -8 : 8, 5); }
+        return;
+      }
+      var r = Math.sqrt(v), q0 = [CX, Y(v)];
+      dot(q0, ' s'); lab(q0, hyTxt(v), 'end', -8, -6);
+      [-1, 1].forEach(function(sg){
+        if(!r && sg < 0) return;
+        var q1 = [X(sg*r), Y(v)], q2 = [X(sg*r), CY];
+        seg(q0, q1, li*2);
+        if(li >= .5){ dot(q1); seg(q1, q2, (li - .5)*2); }
+        if(li >= 1){ dot(q2, ' s'); lab(q2, (sg < 0 && r ? '−' : '') + rt(v).replace('≈ ', '≈'), 'middle', 0, 18); }
+      });
+    });
+  }
+  function frame(st, gg){
+    if(st < NB && !RD){ ask(null); draw(st, gg); return; }
+    draw(4, 1); show(vt, false); ask(st >= NB ? ASK[st - NB] : null, gg);
+  }
+  var marks = el('div', 'hmk');
+  marks.innerHTML = new Array(F.length).join('<i class="hide"></i>');
+  box.appendChild(marks);
+  var say = asay(box);
+  var TW = RD ? {} : {1:900, 2:900, 3:900, 4:900};
+  ASK.forEach(function(a, i){ TW[NB + i] = 500 + 700*Math.max(1, a.v.length); });
+  box.__at = -1;
+  box.__paint = function(){
+    var st = trStep(marks, F.length);
+    if(st === box.__at) return;
+    var prev = box.__at; box.__at = st;
+    say.textContent = F[st];
+    if(TW[st] && prev === st - 1) atween(box, 0, 1, TW[st], function(v){ if(box.__at === st) frame(st, v); });
+    else { if(box.__tw) cancelAnimationFrame(box.__tw); frame(st, 1); }
+    fit();
+  };
+  box.__paint();
+}
 $$('.hyp').forEach(function(box){
+  if(box.dataset.fn === 'sq'){ hySq(box); return; }
   var K = hyNum(box.dataset.k || '6'); if(!K || !isFinite(K)) K = 6;
   var raw = box.dataset.xs || '-6;-4;-3;-2;-1;1;2;3;4;6';
   var XS = raw.split(raw.indexOf(';') >= 0 ? ';' : ',').map(hyNum)
@@ -15697,6 +15908,134 @@ $$('.hyp').forEach(function(box){
       if(box.__tw) cancelAnimationFrame(box.__tw);
       frame(st, 1);
     }
+    fit();
+  };
+  box.__paint();
+});
+
+/* ─────────────────────────────────────────────────────────────────────
+   C66 · .wire — периметр як довжина дроту (5-З мат. 84, 18.12.2026)
+     <div class="wire" data-a="6" data-b="4" data-sq></div>   data-unit="см"
+     Пробіл: прямокутник ABCD з дроту, кути прямі → протилежні сторони рівні (пари кольорів)
+     → дріт розрізають у A і розгинають у пряму: P — довжина дроту → P = a + b + a + b
+     → однакові кольори зʼїжджаються: P = 2a + 2b = 2(a + b);
+     data-sq — з того самого дроту квадрат: дріт ділиться на 4 рівні частини (P : 4),
+     згинається — P = 4a.
+   ───────────────────────────────────────────────────────────────────── */
+$$('.wire').forEach(function(box){
+  var A = hyNum(box.dataset.a || '6'), B = hyNum(box.dataset.b || '4'), U = box.dataset.unit || 'см';
+  if(!(A > 0)) A = 6; if(!(B > 0)) B = 4;
+  var P = 2*(A + B), SQ = box.hasAttribute('data-sq'), SS = P/4;
+  var W = 440, X0 = 20, Y0 = 46;
+  var sc = Math.min((W - 2*X0)/P, 150/Math.max(B, SQ ? SS : 0, 1), 150/Math.max(A, 1)*3);
+  var N = function(v){ return anum(Math.round(v*1000)/1000); };
+  box.textContent = '';
+  var s = trSvg(box, '0 0 ' + W + ' ' + Math.round(Y0 + Math.max(B, SQ ? SS : 0)*sc + 40), 'Прямокутник з дроту розгинається в пряму');
+  var crn = s.__n('g', {'class':'wi-cr'});
+  var segs = [0, 1, 2, 3].map(function(i){ return s.__n('line', {'class':'wi-s'}); });
+  var dots = [0, 1, 2, 3].map(function(){ return s.__n('circle', {'class':'wi-d', r:4.5}); });
+  var lab = [0, 1, 2, 3].map(function(){ return s.__n('text', {'class':'wi-l'}); });
+  var vl = ['A', 'B', 'C', 'D'].map(function(t){ var e = s.__n('text', {'class':'wi-v'}); e.textContent = t; return e; });
+  var br = s.__n('path', {'class':'wi-br'}), brt = s.__n('text', {'class':'wi-p'});
+  var fx = el('div', 'wi-f'); box.appendChild(fx);
+  var LEN = [A, B, A, B], NM = ['a', 'b', 'a', 'b'];
+  var F = [
+    {say:'Прямокутник ABCD зігнули з дроту. Усі кути прямі. Довжина a = ' + N(A) + ' ' + U + ', ширина b = ' + N(B) + ' ' + U + '.', f:''},
+    {say:'Протилежні сторони прямокутника рівні: AB = DC = a, BC = AD = b.', f:'AB = DC = <i>a</i>, &nbsp;BC = AD = <i>b</i>'},
+    {say:'Розрізаємо дріт у вершині A і розгинаємо. Довжина всього дроту — це периметр P.', f:'<i>P</i> — довжина всього дроту'},
+    {say:'Дріт — це всі чотири сторони підряд.', f:'<i>P</i> = <i>a</i> + <i>b</i> + <i>a</i> + <i>b</i> = ' + [A, B, A, B].map(N).join(' + ') + ' = ' + N(P) + ' ' + U},
+    {say:'Однакові сторони — разом: дві a і дві b.', f:'<i>P</i> = 2<i>a</i> + 2<i>b</i> = 2(<i>a</i> + <i>b</i>) = 2 · (' + N(A) + ' + ' + N(B) + ') = ' + N(P) + ' ' + U}
+  ];
+  if(SQ){
+    F.push({say:'З того самого дроту — квадрат: ділимо дріт на 4 рівні частини.', f:N(P) + ' : 4 = ' + N(SS) + ' ' + U});
+    F.push({say:'Згинаємо. У квадрата всі сторони рівні, тому P = 4a.', f:'<i>P</i> = <i>a</i> + <i>a</i> + <i>a</i> + <i>a</i> = 4<i>a</i> = 4 · ' + N(SS) + ' = ' + N(P) + ' ' + U});
+  }
+  function lerp(p, q, t){ return p + (q - p)*t; }
+  function sm(t){ return t*t*(3 - 2*t); }
+  /* стан → 4 відрізки: довжини, кути, зсуви вздовж прямої */
+  function geom(st, g){
+    var L = LEN.slice(), th = [0, 90, 180, 270], t = 0, ord = null, sw = 0, cl = ['wi-0', 'wi-0', 'wi-0', 'wi-0'], sq = 0;
+    if(st >= 1) cl = ['wa', 'wb', 'wa', 'wb'];
+    if(st === 2) t = sm(g); if(st >= 3) t = 1;
+    if(st === 4){ ord = sm(g); sw = Math.sin(Math.PI*g); }
+    if(st >= 5){ ord = 1; }
+    if(st === 5){ var k = sm(g); L = L.map(function(l){ return lerp(l, SS, k); }); if(g > .5) cl = ['ws', 'ws', 'ws', 'ws']; }
+    if(st >= 6){ L = [SS, SS, SS, SS]; cl = ['ws', 'ws', 'ws', 'ws']; t = 1 - sm(st === 6 ? g : 1); sq = 1; }
+    var out = [];
+    if(ord === null){
+      var x = X0, y = Y0;
+      for(var i = 0; i < 4; i++){
+        var a = th[i]*(1 - t)*Math.PI/180, x2 = x + L[i]*sc*Math.cos(a), y2 = y + L[i]*sc*Math.sin(a);
+        out.push({x1:x, y1:y, x2:x2, y2:y2, c:cl[i], n:i}); x = x2; y = y2;
+      }
+      return {seg:out, rect:t === 0 && st <= 1, sq:false};
+    }
+    /* пряма з перестановкою a, b, a, b → a, a, b, b; для квадрата — згинання з тієї ж послідовності */
+    var o1 = [0, 2, 1, 3], pos0 = [], pos1 = [], c0 = X0, c1 = X0, j;
+    for(j = 0; j < 4; j++){ pos0[j] = c0; c0 += L[j]*sc; }
+    for(j = 0; j < 4; j++){ pos1[o1[j]] = c1; c1 += L[o1[j]]*sc; }
+    if(sq){
+      var x3 = X0, y3 = Y0;
+      for(j = 0; j < 4; j++){
+        var a3 = th[j]*(1 - t)*Math.PI/180, n = o1[j], xx = x3 + L[n]*sc*Math.cos(a3), yy = y3 + L[n]*sc*Math.sin(a3);
+        out[n] = {x1:x3, y1:y3, x2:xx, y2:yy, c:cl[n], n:n}; x3 = xx; y3 = yy;
+      }
+      return {seg:out, rect:false, sq:t === 0};
+    }
+    for(j = 0; j < 4; j++){
+      var xs = lerp(pos0[j], pos1[j], ord), dy = (j === 1 || j === 2) ? -26*sw*(j === 1 ? 1 : -1) : 0;
+      out[j] = {x1:xs, y1:Y0 + dy, x2:xs + L[j]*sc, y2:Y0 + dy, c:cl[j], n:j};
+    }
+    return {seg:out, rect:false, sq:false};
+  }
+  function draw(st, g){
+    var G = geom(st, g);
+    G.seg.forEach(function(q, i){
+      var e = segs[i];
+      e.setAttribute('x1', q.x1.toFixed(1)); e.setAttribute('y1', q.y1.toFixed(1));
+      e.setAttribute('x2', q.x2.toFixed(1)); e.setAttribute('y2', q.y2.toFixed(1));
+      e.setAttribute('class', 'wi-s ' + q.c);
+      dots[i].setAttribute('cx', q.x1.toFixed(1)); dots[i].setAttribute('cy', q.y1.toFixed(1));
+      var dx = q.x2 - q.x1, dy = q.y2 - q.y1, d = Math.sqrt(dx*dx + dy*dy) || 1, nx = dy/d, ny = -dx/d;
+      var t = lab[i];
+      t.setAttribute('x', ((q.x1 + q.x2)/2 + nx*16).toFixed(1)); t.setAttribute('y', ((q.y1 + q.y2)/2 + ny*16 + 5).toFixed(1));
+      var len = Math.round(d/sc*100)/100;
+      t.textContent = st >= 5 ? N(st === 5 && g < 1 ? Math.round(len) : SS) : (st >= 1 ? NM[i] + ' = ' : '') + N(LEN[i]);
+      t.setAttribute('class', 'wi-l ' + (q.c === 'wi-0' ? '' : q.c));
+      vl[i].style.opacity = G.rect ? 1 : 0;
+    });
+    if(G.rect){
+      var cs = [[X0, Y0, 1, 1], [X0 + A*sc, Y0, -1, 1], [X0 + A*sc, Y0 + B*sc, -1, -1], [X0, Y0 + B*sc, 1, -1]];
+      cs.forEach(function(c, i){ trAt(vl[i], [c[0], c[1]], c[2] < 0 ? 8 : -16, c[3] < 0 ? 18 : -8); });
+    }
+    var k = '', ss = G.sq ? SS*sc : B*sc, aa = G.sq ? SS*sc : A*sc;
+    if(G.rect || G.sq){
+      var m = 11;
+      k = 'M' + (X0 + m) + ' ' + Y0 + ' v' + m + ' h-' + m +
+          ' M' + (X0 + aa - m) + ' ' + Y0 + ' v' + m + ' h' + m +
+          ' M' + (X0 + aa - m) + ' ' + (Y0 + ss) + ' v-' + m + ' h' + m +
+          ' M' + (X0 + m) + ' ' + (Y0 + ss) + ' v-' + m + ' h-' + m;
+    }
+    while(crn.firstChild) crn.removeChild(crn.firstChild);
+    if(k){ var pth = D.createElementNS('http://www.w3.org/2000/svg', 'path'); pth.setAttribute('d', k); crn.appendChild(pth); }
+    var line = st >= 3 && st <= 5 || (st === 2 && g >= 1);
+    br.setAttribute('d', line ? 'M' + X0 + ' ' + (Y0 + 40) + ' v8 H' + (X0 + P*sc) + ' v-8' : '');
+    brt.textContent = line ? 'P = ' + N(P) + ' ' + U : '';
+    trAt(brt, [X0 + P*sc/2, Y0 + 70], 0, 0);
+  }
+  var marks = el('div', 'hmk');
+  marks.innerHTML = new Array(F.length).join('<i class="hide"></i>');
+  box.appendChild(marks);
+  var say = asay(box);
+  var TW = {2:1600, 4:1100, 5:1000, 6:1500};
+  box.__at = -1;
+  box.__paint = function(){
+    var st = trStep(marks, F.length);
+    if(st === box.__at) return;
+    var prev = box.__at; box.__at = st;
+    say.textContent = F[st].say; fx.innerHTML = F[st].f;
+    if(TW[st] && prev === st - 1) atween(box, 0, 1, TW[st], function(v){ if(box.__at === st) draw(st, v); });
+    else { if(box.__tw) cancelAnimationFrame(box.__tw); draw(st, 1); }
     fit();
   };
   box.__paint();

@@ -2537,6 +2537,13 @@ dialog textarea{width:100%;min-height:150px;border:var(--bw) solid var(--edge);b
 .hyp .hy-hl.p,.hyp .hy-xs.p{stroke:var(--check)}
 .hyp .hy-xs{stroke-width:6;stroke-linecap:round;opacity:.75}
 .hyp .hy-k{fill:var(--sun);fill-opacity:.22;stroke:var(--sun);stroke-width:2}
+/* .hyp data-fn="sq" — парабола y = x² (8-К алг. 50) */
+.hyp .hy-pr{stroke:var(--sun);stroke-width:2.5;stroke-dasharray:5 5}
+.hyp .hy-no{fill:var(--marker);opacity:0;transition:opacity .4s}
+.hyp .hy-no.on{opacity:.14}
+.hyp .hy-ax.sym{stroke:var(--pen);stroke-width:5}
+.hyp .hy-ax.touch{stroke:var(--marker);stroke-width:3.5}
+.hyp .hy-c,.hyp .hy-f,.hyp .hy-a,.hyp .hy-dot{transition:opacity .3s}
 /* C65 · .akind — кут і види кутів (5 кл., без градусів) */
 .akind{display:grid;grid-template-columns:auto minmax(10em,24em);grid-template-areas:"g n" "g s";justify-content:center;align-items:center;column-gap:clamp(10px,2vw,28px)}/*compat{*/@supports not (display:grid){.akind{display:block;text-align:center}}/*}compat*/
 .akind .hmk{display:none}
@@ -3253,3 +3260,26 @@ h1{font-weight:700} h2{font-weight:650}
 :root:not([data-proj="1"]) #bar button{background:transparent;border-color:transparent;box-shadow:none;border-radius:var(--r-pill)}
 :root:not([data-proj="1"]) #bar #next{background:var(--mm-btn);border-radius:var(--r-pill)}
 :root:not([data-proj="1"]) #rail i.cur{background:var(--mm-btn);box-shadow:0 0 0 3px color-mix(in srgb,var(--pen) 20%,transparent)}
+
+/* C66 · .wire — периметр як довжина дроту (5-З мат. 84) */
+.wire{display:grid;grid-template-columns:minmax(0,30em) minmax(10em,22em);grid-template-areas:"g s" "f f";justify-content:center;align-items:center;column-gap:clamp(10px,2vw,28px)}/*compat{*/@supports not (display:grid){.wire{display:block;text-align:center}}/*}compat*/
+.wire .tr-svg{grid-area:g}
+.wire .tr-svg svg{display:block;width:100%;height:auto;max-height:var(--fh,40vh)}
+.wire .hmk{display:none}
+.wire .asay{grid-area:s;text-align:left;min-height:2.8em;font-size:clamp(15px,calc(1.8*var(--u)),22px);line-height:1.4}
+.wire .wi-f{grid-area:f;text-align:center;min-height:1.6em;font:700 clamp(16px,calc(2.1*var(--u)),26px) "JetBrains Mono",monospace;color:var(--ink)}
+.wire .wi-f i{font-family:"Charter",Georgia,serif}
+.wire .wi-s{stroke-width:7;stroke-linecap:round;transition:stroke .4s}
+.wire .wi-0{stroke:#b87333}
+.wire .wa{stroke:var(--pen);fill:var(--pen)}
+.wire .wb{stroke:var(--sun);fill:var(--sun)}
+.wire .ws{stroke:var(--check);fill:var(--check)}
+.wire .wi-d{fill:var(--paper);stroke:var(--ink);stroke-width:1.5;opacity:.8}
+.wire .wi-cr path{fill:none;stroke:var(--ink);stroke-width:1.6}
+.wire .wi-l{font:800 15px "JetBrains Mono",monospace;text-anchor:middle;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:4px}
+.wire .wi-l.wa{fill:var(--pen)}.wire .wi-l.wb{fill:var(--sun)}.wire .wi-l.ws{fill:var(--check)}
+.wire .wi-v{font:italic 700 17px "Charter",Georgia,serif;fill:var(--ink);transition:opacity .3s}
+.wire .wi-br{fill:none;stroke:var(--marker);stroke-width:2}
+.wire .wi-p{font:800 16px "JetBrains Mono",monospace;fill:var(--marker);text-anchor:middle}
+@media (max-width:700px){.wire{grid-template-columns:minmax(0,1fr);grid-template-areas:"g" "f" "s"}}
+
