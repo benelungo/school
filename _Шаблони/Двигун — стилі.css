@@ -2544,6 +2544,68 @@ dialog textarea{width:100%;min-height:150px;border:var(--bw) solid var(--edge);b
 .hyp .hy-ax.sym{stroke:var(--pen);stroke-width:5}
 .hyp .hy-ax.touch{stroke:var(--marker);stroke-width:3.5}
 .hyp .hy-c,.hyp .hy-f,.hyp .hy-a,.hyp .hy-dot{transition:opacity .3s}
+/* .hyp data-mode="eq" — другий графік (8-К алг. 51) */
+.hyp .hy-c.g2{stroke:var(--check)}
+.hyp .hy-f.g2{fill:var(--check)}
+.hyp .hy-p.g2{fill:var(--check)}
+.hyp .hy-hole{fill:var(--paper);stroke:var(--marker);stroke-width:3}
+/* C67 · .pyth — теорема Піфагора площами (8-К геом. 34) */
+.pyth{display:grid;grid-template-columns:minmax(0,26em) minmax(10em,22em);grid-template-areas:"g s" "f f";justify-content:center;align-items:center;column-gap:clamp(10px,2vw,28px)}/*compat{*/@supports not (display:grid){.pyth{display:block;text-align:center}}/*}compat*/
+.pyth .tr-svg{grid-area:g}
+.pyth .tr-svg svg{display:block;width:100%;height:auto;max-height:var(--fh,44vh)}
+.pyth .hmk{display:none}
+.pyth .asay{grid-area:s;text-align:left;min-height:2.8em;font-size:clamp(15px,calc(1.8*var(--u)),22px);line-height:1.4}
+.pyth .py-f{grid-area:f;text-align:center;min-height:1.6em;font:700 clamp(16px,calc(2.1*var(--u)),26px) "JetBrains Mono",monospace;color:var(--ink)}
+.pyth .py-f i{font-family:"Charter",Georgia,serif}
+.pyth .py-t{fill:var(--card);stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
+.pyth .py-rc{fill:none;stroke:var(--ink);stroke-width:1.6}
+.pyth .py-sq{stroke-width:2;transition:opacity .3s,fill-opacity .4s}
+.pyth .py-sq.a{fill:var(--pen);fill-opacity:.28;stroke:var(--pen)}
+.pyth .py-sq.b{fill:var(--sun);fill-opacity:.3;stroke:var(--sun)}
+.pyth .py-sq.c{fill:none;stroke:var(--ink);stroke-dasharray:6 5}
+.pyth .py-sq.done{fill-opacity:.08}
+.pyth .py-sq.c.win{fill:var(--check);fill-opacity:.12;stroke:var(--check);stroke-dasharray:none;stroke-width:3}
+.pyth .py-r{fill-opacity:0;stroke:none;transition:fill-opacity .4s}
+.pyth .py-r.on{stroke-width:2;stroke-dasharray:4 4;fill-opacity:.06}
+.pyth .py-r.a{fill:var(--pen);stroke:var(--pen)}
+.pyth .py-r.b{fill:var(--sun);stroke:var(--sun)}
+.pyth .py-r.full{fill-opacity:.32;stroke-dasharray:none}
+.pyth .py-m{stroke-width:2;transition:none}
+.pyth .py-m.a{fill:var(--pen);fill-opacity:.35;stroke:var(--pen)}
+.pyth .py-m.b{fill:var(--sun);fill-opacity:.38;stroke:var(--sun)}
+.pyth .py-h{stroke:var(--marker);stroke-width:2.5;stroke-dasharray:7 5;transition:opacity .3s}
+.pyth .py-n{font:800 15px "JetBrains Mono",monospace;text-anchor:middle;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:4px;transition:opacity .3s}
+.pyth .py-n.a{fill:var(--pen)}.pyth .py-n.b{fill:var(--sun)}
+.pyth .py-s{font:italic 700 16px "Charter",Georgia,serif;text-anchor:middle;fill:var(--ink)}
+.pyth .py-s.a{fill:var(--pen)}.pyth .py-s.b{fill:var(--sun)}
+.pyth .py-v{font:italic 700 17px "Charter",Georgia,serif;text-anchor:middle;fill:var(--ink);transition:opacity .3s}
+/* C68 · .sqsum — квадрат суми / різниці площами (7-І алг. 51) */
+.sqsum{display:grid;grid-template-columns:minmax(0,22em) minmax(10em,24em);grid-template-areas:"g s" "f f";justify-content:center;align-items:center;column-gap:clamp(10px,2vw,28px)}/*compat{*/@supports not (display:grid){.sqsum{display:block;text-align:center}}/*}compat*/
+.sqsum .tr-svg{grid-area:g}
+.sqsum .tr-svg svg{display:block;width:100%;height:auto;max-height:var(--fh,40vh)}
+.sqsum .hmk{display:none}
+.sqsum .asay{grid-area:s;text-align:left;min-height:2.8em;font-size:clamp(15px,calc(1.8*var(--u)),22px);line-height:1.4}
+.sqsum .sq-f{grid-area:f;text-align:center;min-height:1.6em;font:700 clamp(16px,calc(2.2*var(--u)),28px) "JetBrains Mono",monospace;color:var(--ink)}
+.sqsum .sq-f i{font-family:"Charter",Georgia,serif}
+.sqsum .sq-r{fill:transparent;stroke:none;transition:fill .4s,fill-opacity .4s,opacity .4s}
+.sqsum .sq-r.big{fill:none;stroke:var(--ink);stroke-width:3}
+.sqsum .sq-r.big.bad{stroke:var(--marker);stroke-dasharray:8 6}
+.sqsum .sq-r.a.on{fill:var(--pen);fill-opacity:.3}
+.sqsum .sq-r.b.on{fill:var(--sun);fill-opacity:.35}
+.sqsum .sq-r.ab.on{fill:var(--check);fill-opacity:.28}
+.sqsum .sq-r.ab.pair{fill-opacity:.5;stroke:var(--check);stroke-width:3}
+.sqsum .sq-r.ab.gap{fill:var(--marker);fill-opacity:.12}
+.sqsum .sq-r.res.on{fill:var(--check);fill-opacity:.32;stroke:var(--check);stroke-width:2.5}
+.sqsum .sq-r.cutv.on,.sqsum .sq-r.cuth.on{fill:var(--marker);fill-opacity:.16;stroke:var(--marker);stroke-width:2;stroke-dasharray:6 4}
+.sqsum .sq-r.corner.twice{fill:var(--marker);fill-opacity:.45}
+.sqsum .sq-r.corner.back{fill:var(--sun);fill-opacity:.55;stroke:var(--sun);stroke-width:2.5}
+.sqsum .sq-l{stroke:var(--ink);stroke-width:2.5;transition:opacity .3s}
+.sqsum .sq-l.dim{stroke-width:1.3;opacity:.6}
+.sqsum .sq-t{font:italic 700 26px "Charter",Georgia,serif;text-anchor:middle;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:4px;transition:opacity .3s}
+.sqsum .sq-t.sd{font-size:20px;fill:var(--soft)}
+.sqsum .sq-t.all{font-size:30px}
+.sqsum .sq-t.m{fill:var(--marker)}
+.sqsum .sq-t.p{fill:var(--sun);font-size:22px}
 /* C65 · .akind — кут і види кутів (5 кл., без градусів) */
 .akind{display:grid;grid-template-columns:auto minmax(10em,24em);grid-template-areas:"g n" "g s";justify-content:center;align-items:center;column-gap:clamp(10px,2vw,28px)}/*compat{*/@supports not (display:grid){.akind{display:block;text-align:center}}/*}compat*/
 .akind .hmk{display:none}

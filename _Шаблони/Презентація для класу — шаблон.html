@@ -2575,6 +2575,68 @@ dialog textarea{width:100%;min-height:150px;border:var(--bw) solid var(--edge);b
 .hyp .hy-ax.sym{stroke:var(--pen);stroke-width:5}
 .hyp .hy-ax.touch{stroke:var(--marker);stroke-width:3.5}
 .hyp .hy-c,.hyp .hy-f,.hyp .hy-a,.hyp .hy-dot{transition:opacity .3s}
+/* .hyp data-mode="eq" — другий графік (8-К алг. 51) */
+.hyp .hy-c.g2{stroke:var(--check)}
+.hyp .hy-f.g2{fill:var(--check)}
+.hyp .hy-p.g2{fill:var(--check)}
+.hyp .hy-hole{fill:var(--paper);stroke:var(--marker);stroke-width:3}
+/* C67 · .pyth — теорема Піфагора площами (8-К геом. 34) */
+.pyth{display:grid;grid-template-columns:minmax(0,26em) minmax(10em,22em);grid-template-areas:"g s" "f f";justify-content:center;align-items:center;column-gap:clamp(10px,2vw,28px)}/*compat{*/@supports not ((width:clamp(1px,2px,3px)) and (gap:1px)){.pyth{grid-column-gap:10px}}/*}compat*//*compat{*/@supports not ((width:clamp(1px,2px,3px))){.pyth{column-gap:10px}}/*}compat*/
+.pyth .tr-svg{grid-area:g}
+.pyth .tr-svg svg{display:block;width:100%;height:auto;max-height:var(--fh,44vh)}
+.pyth .hmk{display:none}
+.pyth .asay{grid-area:s;text-align:left;min-height:2.8em;font-size:clamp(15px,calc(1.8*var(--u)),22px);line-height:1.4}/*compat{*/@supports not ((width:clamp(1px,2px,3px))){.pyth .asay{font-size:15px}}/*}compat*/
+.pyth .py-f{grid-area:f;text-align:center;min-height:1.6em;font:700 clamp(16px,calc(2.1*var(--u)),26px) "JetBrains Mono",monospace;color:var(--ink)}/*compat{*/@supports not ((width:clamp(1px,2px,3px))){.pyth .py-f{font:700 16px "JetBrains Mono",monospace}}/*}compat*/
+.pyth .py-f i{font-family:"Charter",Georgia,serif}
+.pyth .py-t{fill:var(--card);stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
+.pyth .py-rc{fill:none;stroke:var(--ink);stroke-width:1.6}
+.pyth .py-sq{stroke-width:2;transition:opacity .3s,fill-opacity .4s}
+.pyth .py-sq.a{fill:var(--pen);fill-opacity:.28;stroke:var(--pen)}
+.pyth .py-sq.b{fill:var(--sun);fill-opacity:.3;stroke:var(--sun)}
+.pyth .py-sq.c{fill:none;stroke:var(--ink);stroke-dasharray:6 5}
+.pyth .py-sq.done{fill-opacity:.08}
+.pyth .py-sq.c.win{fill:var(--check);fill-opacity:.12;stroke:var(--check);stroke-dasharray:none;stroke-width:3}
+.pyth .py-r{fill-opacity:0;stroke:none;transition:fill-opacity .4s}
+.pyth .py-r.on{stroke-width:2;stroke-dasharray:4 4;fill-opacity:.06}
+.pyth .py-r.a{fill:var(--pen);stroke:var(--pen)}
+.pyth .py-r.b{fill:var(--sun);stroke:var(--sun)}
+.pyth .py-r.full{fill-opacity:.32;stroke-dasharray:none}
+.pyth .py-m{stroke-width:2;transition:none}
+.pyth .py-m.a{fill:var(--pen);fill-opacity:.35;stroke:var(--pen)}
+.pyth .py-m.b{fill:var(--sun);fill-opacity:.38;stroke:var(--sun)}
+.pyth .py-h{stroke:var(--marker);stroke-width:2.5;stroke-dasharray:7 5;transition:opacity .3s}
+.pyth .py-n{font:800 15px "JetBrains Mono",monospace;text-anchor:middle;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:4px;transition:opacity .3s}
+.pyth .py-n.a{fill:var(--pen)}.pyth .py-n.b{fill:var(--sun)}
+.pyth .py-s{font:italic 700 16px "Charter",Georgia,serif;text-anchor:middle;fill:var(--ink)}
+.pyth .py-s.a{fill:var(--pen)}.pyth .py-s.b{fill:var(--sun)}
+.pyth .py-v{font:italic 700 17px "Charter",Georgia,serif;text-anchor:middle;fill:var(--ink);transition:opacity .3s}
+/* C68 · .sqsum — квадрат суми / різниці площами (7-І алг. 51) */
+.sqsum{display:grid;grid-template-columns:minmax(0,22em) minmax(10em,24em);grid-template-areas:"g s" "f f";justify-content:center;align-items:center;column-gap:clamp(10px,2vw,28px)}/*compat{*/@supports not ((width:clamp(1px,2px,3px)) and (gap:1px)){.sqsum{grid-column-gap:10px}}/*}compat*//*compat{*/@supports not ((width:clamp(1px,2px,3px))){.sqsum{column-gap:10px}}/*}compat*/
+.sqsum .tr-svg{grid-area:g}
+.sqsum .tr-svg svg{display:block;width:100%;height:auto;max-height:var(--fh,40vh)}
+.sqsum .hmk{display:none}
+.sqsum .asay{grid-area:s;text-align:left;min-height:2.8em;font-size:clamp(15px,calc(1.8*var(--u)),22px);line-height:1.4}/*compat{*/@supports not ((width:clamp(1px,2px,3px))){.sqsum .asay{font-size:15px}}/*}compat*/
+.sqsum .sq-f{grid-area:f;text-align:center;min-height:1.6em;font:700 clamp(16px,calc(2.2*var(--u)),28px) "JetBrains Mono",monospace;color:var(--ink)}/*compat{*/@supports not ((width:clamp(1px,2px,3px))){.sqsum .sq-f{font:700 16px "JetBrains Mono",monospace}}/*}compat*/
+.sqsum .sq-f i{font-family:"Charter",Georgia,serif}
+.sqsum .sq-r{fill:transparent;stroke:none;transition:fill .4s,fill-opacity .4s,opacity .4s}
+.sqsum .sq-r.big{fill:none;stroke:var(--ink);stroke-width:3}
+.sqsum .sq-r.big.bad{stroke:var(--marker);stroke-dasharray:8 6}
+.sqsum .sq-r.a.on{fill:var(--pen);fill-opacity:.3}
+.sqsum .sq-r.b.on{fill:var(--sun);fill-opacity:.35}
+.sqsum .sq-r.ab.on{fill:var(--check);fill-opacity:.28}
+.sqsum .sq-r.ab.pair{fill-opacity:.5;stroke:var(--check);stroke-width:3}
+.sqsum .sq-r.ab.gap{fill:var(--marker);fill-opacity:.12}
+.sqsum .sq-r.res.on{fill:var(--check);fill-opacity:.32;stroke:var(--check);stroke-width:2.5}
+.sqsum .sq-r.cutv.on,.sqsum .sq-r.cuth.on{fill:var(--marker);fill-opacity:.16;stroke:var(--marker);stroke-width:2;stroke-dasharray:6 4}
+.sqsum .sq-r.corner.twice{fill:var(--marker);fill-opacity:.45}
+.sqsum .sq-r.corner.back{fill:var(--sun);fill-opacity:.55;stroke:var(--sun);stroke-width:2.5}
+.sqsum .sq-l{stroke:var(--ink);stroke-width:2.5;transition:opacity .3s}
+.sqsum .sq-l.dim{stroke-width:1.3;opacity:.6}
+.sqsum .sq-t{font:italic 700 26px "Charter",Georgia,serif;text-anchor:middle;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:4px;transition:opacity .3s}
+.sqsum .sq-t.sd{font-size:20px;fill:var(--soft)}
+.sqsum .sq-t.all{font-size:30px}
+.sqsum .sq-t.m{fill:var(--marker)}
+.sqsum .sq-t.p{fill:var(--sun);font-size:22px}
 /* C65 · .akind — кут і види кутів (5 кл., без градусів) */
 .akind{display:grid;grid-template-columns:auto minmax(10em,24em);grid-template-areas:"g n" "g s";justify-content:center;align-items:center;column-gap:clamp(10px,2vw,28px)}/*compat{*/@supports not ((width:clamp(1px,2px,3px)) and (gap:1px)){.akind{grid-column-gap:10px}}/*}compat*//*compat{*/@supports not ((width:clamp(1px,2px,3px))){.akind{column-gap:10px}}/*}compat*/
 .akind .hmk{display:none}
@@ -4157,6 +4219,24 @@ h1{font-weight:700} h2{font-weight:650}
   <div class="wire" data-a="6" data-b="4" data-sq></div>
 </section>
 
+<section class="slide" data-t="Графічний розвʼязок" data-chapter="Нова тема">
+  <h2>Графічний розвʼязок x² = g(x) <span class="mut">(.hyp data-mode="eq" — анімація)</span></h2>
+  <div class="modes"><span class="mode listen"><span class="dot"></span>слухаємо пояснення</span></div>
+  <div class="hyp" data-fn="sq" data-mode="eq" data-eq="line:-2;3" data-gt="3 − 2x" data-r="4" data-ry="10" data-yb="3"></div>
+</section>
+
+<section class="slide" data-t="Теорема Піфагора" data-chapter="Нова тема">
+  <h2>Теорема Піфагора площами <span class="mut">(.pyth — анімація)</span></h2>
+  <div class="modes"><span class="mode listen"><span class="dot"></span>слухаємо пояснення</span></div>
+  <div class="pyth" data-a="3" data-b="4"></div>
+</section>
+
+<section class="slide" data-t="Квадрат суми" data-chapter="Нова тема">
+  <h2>Квадрат суми і різниці площами <span class="mut">(.sqsum — анімація)</span></h2>
+  <div class="modes"><span class="mode listen"><span class="dot"></span>слухаємо пояснення</span></div>
+  <div class="row c2"><div class="sqsum" data-a="3" data-b="2"></div><div class="sqsum" data-mode="diff" data-a="3" data-b="1"></div></div>
+</section>
+
 <section class="slide" data-t="Середня лінія" data-chapter="Нова тема">
   <h2>Середня лінія трикутника <span class="mut">(.midline — анімація)</span></h2>
   <div class="modes"><span class="mode listen"><span class="dot"></span>слухаємо пояснення</span></div>
@@ -4922,7 +5002,7 @@ function syncSteps(s){
     });
     sts.forEach(function(st,i){ st.classList.toggle('now', i === lastOn); });
   });
-  $$('.conv,.colsub,.colmul,.cnv,.coldiv,.packs,.powop,.parax,.setsq,.transv,.shl,.fan,.vang,.dom,.req,.ordops,.frm,.sqdiag,.subst,.sgn,.hist,.ocr,.rainbow,.regroup,.pow,.sqcube,.tr180,.trisos,.trkind,.qinsc,.qcirc,.thales,.thgen,.simtri,.polysim,.divseg,.ruler,.midline,.sepia,.poster,.srch,.ppt,.flip,.zz,.vst,.river,.arr,.bal,.receipt,.eqop,.wrd,.typ,.ifx,.hyp,.akind,.wire', s).forEach(function(b){ if(b.__paint) b.__paint(); });
+  $$('.conv,.colsub,.colmul,.cnv,.coldiv,.packs,.powop,.parax,.setsq,.transv,.shl,.fan,.vang,.dom,.req,.ordops,.frm,.sqdiag,.subst,.sgn,.hist,.ocr,.rainbow,.regroup,.pow,.sqcube,.tr180,.trisos,.trkind,.qinsc,.qcirc,.thales,.thgen,.simtri,.polysim,.divseg,.ruler,.midline,.sepia,.poster,.srch,.ppt,.flip,.zz,.vst,.river,.arr,.bal,.receipt,.eqop,.wrd,.typ,.ifx,.hyp,.akind,.wire,.pyth,.sqsum', s).forEach(function(b){ if(b.__paint) b.__paint(); });
 }
 
 /* ─────────────────────────────────────────────────────────────────────
@@ -15542,7 +15622,167 @@ function hyTxt(v){ return (v < 0 ? '−' : '') + anum(Math.abs(v)); }
      → права гілка від вершини → ліва гілка, парабола, вершина (0; 0) → вісь y — вісь симетрії →
      y ≥ 0: нижня півплощина порожня. data-mode="read" — графік одразу; data-ask="x:-2,5;1,5|y:4;3,5"
      — від x до параболи й до осі y; від y — до обох гілок і вниз до осі x (два значення ±). */
+/* .hyp data-fn="sq" data-mode="eq" — графічний розвʼязок рівняння x² = g(x) (8-К алг. 51, 21.12.2026).
+     <div class="hyp" data-fn="sq" data-mode="eq" data-eq="line:-2;3" data-gt="3 − 2x"></div>
+     data-eq: "line:k;b" — пряма y = kx + b; "hyp:k" — гіпербола y = k/x. data-gt — як записано праву частину.
+     Пробіл: ліва й права частини — дві функції → парабола → другий графік за точками → спільні точки
+     (зупинка: скільки?) → пунктир до осі x: корені — абсциси (x, не y) → перевірка підстановкою
+     (для неточних — «між цілими»). data-mode="eqr" — усе намальовано одразу (малюнок-відповідь).
+     data-r — межа x, data-ry / data-yb — межі y вгору / вниз. */
+function hyEq(box){
+  var RD = box.dataset.mode === 'eqr';
+  var q = (box.dataset.eq || 'line:-2;3').split(':'), KIND = q[0].trim() === 'hyp' ? 'hyp' : 'line';
+  var pr = (q[1] || '').split(';').map(hyNum);
+  var K = isFinite(pr[0]) ? pr[0] : 1, B = KIND === 'line' && isFinite(pr[1]) ? pr[1] : 0;
+  if(KIND === 'hyp' && !K) K = 1;
+  var g = KIND === 'line' ? function(x){ return K*x + B; } : function(x){ return K/x; };
+  var GT = box.dataset.gt || (KIND === 'line' ? (K ? hyTxt(K) + 'x' : '') + (B ? (K ? (B < 0 ? ' − ' : ' + ') + anum(Math.abs(B)) : hyTxt(B)) : (K ? '' : '0')) : hyTxt(K) + '/x');
+  var r6 = function(v){ return Math.round(v*1e6)/1e6; };
+  var R = [];
+  if(KIND === 'line'){
+    var Dd = K*K + 4*B;
+    if(Math.abs(Dd) < 1e-9) R = [K/2];
+    else if(Dd > 0) R = [(K - Math.sqrt(Dd))/2, (K + Math.sqrt(Dd))/2];
+  } else R = [Math.cbrt(K)];
+  R = R.map(r6);
+  var mxr = 0, myr = 1;
+  R.forEach(function(x){ mxr = Math.max(mxr, Math.abs(x)); myr = Math.max(myr, x*x); });
+  var RX = Math.max(3, +box.dataset.r || Math.ceil(mxr) + 1);
+  var RY = +box.dataset.ry || Math.max(5, Math.ceil(myr) + 2);
+  var lo = 0;
+  if(KIND === 'line') [-RX, RX].forEach(function(x){ lo = Math.min(lo, g(x)); });
+  else if(K < 0) lo = -4;
+  var YB = +box.dataset.yb || Math.max(2, Math.min(5, Math.ceil(-lo)));
+  var S = Math.min(34, 380/(RY + YB), 400/(2*RX));
+  var PL = 24, PR = 30, PT = 30, PB = 16, W = 2*RX*S + PL + PR, H = (RY + YB)*S + PT + PB;
+  function X(x){ return PL + (x + RX)*S; } function Y(y){ return PT + (RY - y)*S; }
+  var CX = X(0), CY = Y(0), stx = RX > 6 ? 2 : 1, sty = RY > 12 ? 2 : 1;
+  box.textContent = '';
+  var s = trSvg(box, '0 0 ' + W.toFixed(0) + ' ' + H.toFixed(0), 'Графічний розвʼязок рівняння x² = ' + GT);
+  var t, gg;
+  for(gg = -RX; gg <= RX; gg++) if(gg) s.__n('line', {'class':'hy-g', x1:X(gg), y1:Y(-YB), x2:X(gg), y2:Y(RY)});
+  for(gg = -YB; gg <= RY; gg++) if(gg) s.__n('line', {'class':'hy-g', x1:X(-RX), y1:Y(gg), x2:X(RX), y2:Y(gg)});
+  var axX = s.__n('line', {'class':'hy-ax', x1:X(-RX) - 6, y1:CY, x2:X(RX) + 10, y2:CY});
+  s.__n('line', {'class':'hy-ax', x1:CX, y1:Y(-YB) + 6, x2:CX, y2:Y(RY) - 10});
+  s.__n('path', {'class':'hy-ar', d:'M' + (X(RX) + 16) + ' ' + CY + ' l-10 -5 v10 z'});
+  s.__n('path', {'class':'hy-ar', d:'M' + CX + ' ' + (Y(RY) - 16) + ' l-5 10 h10 z'});
+  var tx = s.__n('text', {'class':'hy-l', x:X(RX) + 4, y:CY + 20}); tx.textContent = 'x';
+  var ty = s.__n('text', {'class':'hy-l', x:CX + 10, y:Y(RY) - 4}); ty.textContent = 'y';
+  for(t = stx; t < RX; t += stx) [t, -t].forEach(function(v){ var a = s.__n('text', {'class':'hy-n', x:X(v), y:CY + 15}); a.textContent = hyTxt(v); });
+  for(t = sty; t < RY; t += sty){ var b = s.__n('text', {'class':'hy-n', x:CX - 12, y:Y(t) + 4}); b.textContent = hyTxt(t); }
+  for(t = sty; t < YB; t += sty){ var b2 = s.__n('text', {'class':'hy-n', x:CX - 12, y:Y(-t) + 4}); b2.textContent = hyTxt(-t); }
+  var o = s.__n('text', {'class':'hy-n', x:CX - 9, y:CY + 15}); o.textContent = '0';
+  var pa = s.__n('path', {'class':'hy-c'}), gb = s.__n('path', {'class':'hy-c g2'});
+  var f1 = s.__n('text', {'class':'hy-f'}); f1.textContent = 'y = x²';
+  var f2 = s.__n('text', {'class':'hy-f g2'}); f2.textContent = 'y = ' + GT;
+  var ov = s.__n('g', {'class':'hy-ov'});
+  function on(tg, at, txt){
+    var e = D.createElementNS('http://www.w3.org/2000/svg', tg);
+    for(var k in at) e.setAttribute(k, at[k]);
+    if(txt != null) e.textContent = txt;
+    ov.appendChild(e); return e;
+  }
+  /* крива f на [a, b], частка fr; поза полем — розрив */
+  function curve(f, a, b, fr){
+    var n = 140, m = Math.round(n*fr), d = '', pen = false;
+    for(var i = 0; i <= m; i++){
+      var x = a + (b - a)*i/n, y = f(x);
+      if(!isFinite(y) || y > RY + .05 || y < -YB - .05){ pen = false; continue; }
+      d += (pen ? ' L' : ' M') + X(x).toFixed(1) + ' ' + Y(y).toFixed(1); pen = true;
+    }
+    return d;
+  }
+  function gpath(fr){
+    if(KIND === 'line') return curve(g, -RX, RX, fr);
+    var e = .02;
+    return curve(g, -RX, -e, Math.min(1, fr*2)) + (fr > .5 ? curve(g, e, RX, (fr - .5)*2) : '');
+  }
+  /* точки для побудови другого графіка */
+  var PTS = [];
+  if(KIND === 'line'){
+    [0, 1, 2, -1, -2, 3, -3].forEach(function(x){
+      if(PTS.length < 2 && Math.abs(x) < RX && g(x) <= RY && g(x) >= -YB && (PTS.length === 0 || x !== PTS[0])) PTS.push(x);
+    });
+  } else [-4, -2, -1, 1, 2, 4].forEach(function(x){ if(Math.abs(x) < RX && Math.abs(g(x)) <= (g(x) > 0 ? RY : YB) && Math.abs(K/x) === Math.abs(r6(K/x))) PTS.push(x); });
+  var pz = function(v){ return v < 0 ? '(' + hyTxt(v) + ')' : hyTxt(v); };
+  var pt = function(x){ return '(' + hyTxt(x) + '; ' + hyTxt(r6(g(x))) + ')'; };
+  var exact = function(x){ return Math.abs(x*10 - Math.round(x*10)) < 1e-6; };
+  var rtx = function(x){ return exact(x) ? hyTxt(Math.round(x*10)/10) : '≈ ' + hyTxt(Math.round(x*10)/10); };
+  var NR = R.length;
+  var F = [
+    'Розвʼязуємо графічно x² = ' + GT + '. Ліва частина — функція y = x², права — функція y = ' + GT + '. Будуємо обидва графіки в одній системі координат.',
+    'y = x² — парабола: вершина (0; 0), точки (±1; 1), (±2; 4).',
+    KIND === 'line' ? 'y = ' + GT + ' — пряма. Досить двох точок: ' + PTS.map(pt).join(' і ') + '.'
+                    : 'y = ' + GT + ' — гіпербола, k = ' + hyTxt(K) + ': точки ' + PTS.map(pt).join(', ') + '.',
+    NR ? 'Скільки спільних точок у графіків? — ' + (NR === 1 ? 'Одна' : 'Дві') + '. Кожна спільна точка дає корінь рівняння.'
+       : 'Скільки спільних точок у графіків? — Жодної. Отже, рівняння коренів не має.'
+  ];
+  if(NR){
+    F.push('Корінь — це x спільної точки (не y!): опускаємо пунктир на вісь x. ' +
+      (NR === 1 ? 'x ' + (exact(R[0]) ? '= ' : '') + rtx(R[0]) : 'x = ' + rtx(R[0]) + ', x = ' + rtx(R[1])) + '.');
+    var ex = R.filter(exact), ap = R.filter(function(x){ return !exact(x); });
+    var chk = ex.map(function(x){ var v = Math.round(x*10)/10;
+      return 'x = ' + hyTxt(v) + ': ' + pz(v) + '² = ' + hyTxt(r6(v*v)) + ', права частина = ' + hyTxt(r6(g(v))) + ' ✓'; });
+    var bt = ap.map(function(x){ return 'корінь між ' + hyTxt(Math.floor(x)) + ' і ' + hyTxt(Math.floor(x) + 1) + ' — точніше з графіка не видно'; });
+    F.push('Перевірка підстановкою — графік міг бути неточним. ' + chk.concat(bt).join('; ') + '.');
+  }
+  if(RD) F = ['Графіки y = x² і y = ' + GT + ' в одній системі координат. ' + (NR ? 'Корені — x спільних точок: ' + R.map(rtx).join('; ') + '.' : 'Спільних точок немає — коренів немає.')];
+  function show(e, v){ e.style.opacity = v ? 1 : 0; }
+  function seg(p, q2, f){
+    if(f <= 0) return;
+    on('line', {'class':'hy-d', x1:p[0].toFixed(1), y1:p[1].toFixed(1),
+      x2:(p[0] + (q2[0] - p[0])*Math.min(1, f)).toFixed(1), y2:(p[1] + (q2[1] - p[1])*Math.min(1, f)).toFixed(1)});
+  }
+  function draw(st, gq){
+    if(RD) st = 9, gq = 1;
+    while(ov.firstChild) ov.removeChild(ov.firstChild);
+    var xm = Math.min(RX, Math.sqrt(RY));
+    pa.setAttribute('d', st >= 1 ? curve(function(x){ return x*x; }, -xm, xm, st === 1 ? gq : 1) : '');
+    show(f1, st >= 1 && !(st === 1 && gq < 1));
+    trAt(f1, [X(-xm*.92), Y(Math.min(RY, xm*xm)*.86)], -6, 0);
+    if(st >= 2){
+      PTS.forEach(function(x, i){ if(st > 2 || gq >= (i + .5)/(PTS.length + 1)) on('circle', {'class':'hy-p g2', cx:X(x).toFixed(1), cy:Y(g(x)).toFixed(1), r:5.5}); });
+      var gf = st > 2 ? 1 : Math.max(0, (gq*(PTS.length + 1) - PTS.length));
+      gb.setAttribute('d', gf > 0 ? gpath(gf) : '');
+    } else gb.setAttribute('d', '');
+    var lx = KIND === 'line' ? (g(RX*.8) <= RY && g(RX*.8) >= -YB ? RX*.8 : -RX*.8) : (K > 0 ? RX*.75 : RX*.75);
+    var ly = Math.max(-YB + .5, Math.min(RY - .5, g(lx)));
+    show(f2, st > 2 || (st === 2 && gq >= 1));
+    trAt(f2, [X(lx), Y(ly)], lx > 0 ? -40 : 10, ly > 0 ? -12 : 22);
+    if(st >= 3) R.forEach(function(x, i){
+      if(st === 3 && gq < (i + .5)/NR) return;
+      on('circle', {'class':'hy-dot', cx:X(x).toFixed(1), cy:Y(x*x).toFixed(1), r:7});
+    });
+    axX.classList.toggle('touch', st === 4);
+    if(st >= 4) R.forEach(function(x, i){
+      var li = st > 4 ? 1 : Math.max(0, Math.min(1, gq*NR - i)); if(li <= 0) return;
+      var p0 = [X(x), Y(x*x)], p1 = [X(x), CY];
+      seg(p0, p1, li);
+      if(li >= 1){
+        on('circle', {'class':'hy-dot s', cx:p1[0].toFixed(1), cy:p1[1].toFixed(1), r:5});
+        on('text', {'class':'hy-a', x:p1[0].toFixed(1), y:(CY + 20).toFixed(1), 'text-anchor':'middle'}, 'x = ' + rtx(x).replace('≈ ', '≈'));
+      }
+    });
+  }
+  var marks = el('div', 'hmk');
+  marks.innerHTML = new Array(F.length).join('<i class="hide"></i>');
+  box.appendChild(marks);
+  var say = asay(box);
+  var TW = RD ? {} : {1:900, 2:1400, 3:700, 4:900};
+  box.__at = -1;
+  box.__paint = function(){
+    var st = trStep(marks, F.length);
+    if(st === box.__at) return;
+    var prev = box.__at; box.__at = st;
+    say.textContent = F[st];
+    if(TW[st] && prev === st - 1) atween(box, 0, 1, TW[st], function(v){ if(box.__at === st) draw(st, v); });
+    else { if(box.__tw) cancelAnimationFrame(box.__tw); draw(st, 1); }
+    fit();
+  };
+  box.__paint();
+}
 function hySq(box){
+  if(box.dataset.mode === 'eq' || box.dataset.mode === 'eqr'){ hyEq(box); return; }
   var raw = box.dataset.xs || '-3;-2;-1;0;1;2;3';
   var XS = raw.split(';').map(hyNum).filter(function(x){ return isFinite(x); }).sort(function(a, b){ return a - b; });
   var RD = box.dataset.mode === 'read';
@@ -15553,7 +15793,7 @@ function hySq(box){
   var mx = 0, my = 0;
   XS.forEach(function(x){ mx = Math.max(mx, Math.abs(x)); });
   ASK.forEach(function(a){ a.v.forEach(function(v){
-    if(a.t === 'x') mx = Math.max(mx, Math.abs(v)); else my = Math.max(my, v);
+    if(a.t === 'x' || a.t === 'o') mx = Math.max(mx, Math.abs(v)); else my = Math.max(my, v);
   }); });
   var RX = Math.max(2, +box.dataset.r || Math.ceil(mx) + 1);
   var RY = Math.max(Math.ceil(mx*mx) + 1, Math.ceil(my) + 1), YB = 2;
@@ -15625,6 +15865,9 @@ function hySq(box){
       a.v.map(function(v){ return 'x = ' + hyTxt(v) + ' → y = ' + hyTxt(sq(v)); }).join('; ') + '.');
     else if(a.t === 'y') F.push('Значення аргументу: від y на осі y — до обох гілок, звідти — до осі x. ' +
       a.v.map(function(v){ return v ? 'y = ' + hyTxt(v) + ' → x = −' + rt(v).replace('≈ ', '') + ' або x = ' + rt(v).replace('≈ ', '') + (rt(v).charAt(0) === '≈' ? ' (приблизно)' : '') : 'y = 0 → x = 0'; }).join('; ') + '.');
+    else if(a.t === 'o') F.push('Знаменник дорівнює нулю при ' + a.v.map(function(v){ return 'x = ' + hyTxt(v); }).join(' і ') +
+      ' — ці x не можна брати. Точк' + (a.v.length > 1 ? 'и ' : 'у ') + a.v.map(function(v){ return '(' + hyTxt(v) + '; ' + hyTxt(sq(v)) + ')'; }).join(', ') +
+      ' виколюємо: порожній кружечок на параболі.');
   });
   function show(e, v){ e.style.opacity = v ? 1 : 0; }
   function draw(st, gg){
@@ -15664,6 +15907,12 @@ function hySq(box){
     var n = a.v.length;
     a.v.forEach(function(v, i){
       var li = Math.max(0, Math.min(1, gg*n - i)); if(li <= 0) return;
+      if(a.t === 'o'){
+        var ph = [X(v), Y(sq(v))];
+        on(ov, 'circle', {'class':'hy-hole', cx:ph[0].toFixed(1), cy:ph[1].toFixed(1), r:(7*Math.min(1, li*1.5)).toFixed(1)});
+        if(li >= 1) lab(ph, 'x ≠ ' + hyTxt(v), v < 0 ? 'end' : 'start', v < 0 ? -11 : 11, 5);
+        return;
+      }
       if(a.t === 'x'){
         var w = sq(v), p0 = [X(v), CY], p1 = [X(v), Y(w)], p2 = [CX, Y(w)];
         dot(p0, ' s'); lab(p0, hyTxt(v), 'middle', 0, 18);
@@ -16035,6 +16284,216 @@ $$('.wire').forEach(function(box){
     var prev = box.__at; box.__at = st;
     say.textContent = F[st].say; fx.innerHTML = F[st].f;
     if(TW[st] && prev === st - 1) atween(box, 0, 1, TW[st], function(v){ if(box.__at === st) draw(st, v); });
+    else { if(box.__tw) cancelAnimationFrame(box.__tw); draw(st, 1); }
+    fit();
+  };
+  box.__paint();
+});
+
+/* ─────────────────────────────────────────────────────────────────────
+   C67 · .pyth — теорема Піфагора площами, доведення як у підручнику (8-К геом. 34, 21.12.2026)
+     <div class="pyth" data-a="3" data-b="4"></div>   data-labels="A,B,C,D"  ·  data-unit="см"
+     Пробіл: △ABC, ∠C = 90°, катети a = BC, b = AC, гіпотенуза c = AB → на сторонах ростуть квадрати
+     a², b², c² → висота CD, продовжена, ріже квадрат на гіпотенузі на два прямокутники
+     (зупинка: яка площа лівого?) → AC² = AB · AD: квадрат b² перетікає в лівий прямокутник
+     → BC² = AB · BD: квадрат a² — у правий → разом увесь квадрат: c² = a² + b².
+   ───────────────────────────────────────────────────────────────────── */
+$$('.pyth').forEach(function(box){
+  var A = hyNum(box.dataset.a || '3'), B = hyNum(box.dataset.b || '4'), U = box.dataset.unit || '';
+  if(!(A > 0)) A = 3; if(!(B > 0)) B = 4;
+  var L = (box.dataset.labels || 'A,B,C,D').split(',').map(function(t){ return t.trim(); });
+  var C = Math.sqrt(A*A + B*B), AD = B*B/C, BD = A*A/C, H = A*B/C;
+  var N = function(v){ return anum(Math.round(v*100)/100); };
+  var u2 = U ? ' ' + U + '²' : '';
+  /* координати (y — вгору): A(0;0), B(c;0), C над AB */
+  var pA = [0, 0], pB = [C, 0], pC = [AD, H], pD = [AD, 0];
+  function sqOut(p, q, far){
+    var dx = q[0] - p[0], dy = q[1] - p[1], n = [-dy, dx];
+    var mx = (p[0] + q[0])/2, my = (p[1] + q[1])/2;
+    if((far[0] - mx)*n[0] + (far[1] - my)*n[1] > 0) n = [dy, -dx];
+    return [p, q, [q[0] + n[0], q[1] + n[1]], [p[0] + n[0], p[1] + n[1]]];
+  }
+  var sqB = sqOut(pA, pC, pB), sqA = sqOut(pB, pC, pA), sqC = sqOut(pA, pB, pC);
+  var rL = [pA, pD, [AD, -C], [0, -C]], rR = [pB, pD, [AD, -C], [C, -C]];
+  var all = sqB.concat(sqA, sqC), x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+  all.forEach(function(p){ x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); });
+  var W = 420, M = 26, S = (W - 2*M)/(x1 - x0), Hh = (y1 - y0)*S + 2*M;
+  function P(p){ return [M + (p[0] - x0)*S, M + (y1 - p[1])*S]; }
+  function pts(q){ return q.map(function(p){ var r = P(p); return r[0].toFixed(1) + ',' + r[1].toFixed(1); }).join(' '); }
+  function mix(q1, q2, t){ return q1.map(function(p, i){ return [p[0] + (q2[i][0] - p[0])*t, p[1] + (q2[i][1] - p[1])*t]; }); }
+  function cen(q){ var x = 0, y = 0; q.forEach(function(p){ x += p[0]; y += p[1]; }); return [x/q.length, y/q.length]; }
+  box.textContent = '';
+  var s = trSvg(box, '0 0 ' + W + ' ' + Math.round(Hh), 'Теорема Піфагора: квадрати на сторонах прямокутного трикутника');
+  var gC = s.__n('polygon', {'class':'py-sq c'}), gL = s.__n('polygon', {'class':'py-r b'}), gR = s.__n('polygon', {'class':'py-r a'});
+  var gB = s.__n('polygon', {'class':'py-sq b'}), gA = s.__n('polygon', {'class':'py-sq a'});
+  var mB = s.__n('polygon', {'class':'py-m b'}), mA = s.__n('polygon', {'class':'py-m a'});
+  var cut = s.__n('line', {'class':'py-h'});
+  var tri = s.__n('polygon', {'class':'py-t', points:pts([pA, pB, pC])});
+  var rc = s.__n('path', {'class':'py-rc'});
+  var tA = s.__n('text', {'class':'py-n a'}), tB = s.__n('text', {'class':'py-n b'}), tC = s.__n('text', {'class':'py-n c'});
+  var tL = s.__n('text', {'class':'py-n b'}), tR = s.__n('text', {'class':'py-n a'});
+  var la = s.__n('text', {'class':'py-s a'}), lb = s.__n('text', {'class':'py-s b'}), lc = s.__n('text', {'class':'py-s c'});
+  var vt = [pA, pB, pC, pD].map(function(p, i){ var e = s.__n('text', {'class':'py-v'}); e.textContent = L[i] || ''; return e; });
+  /* прямий кут у C */
+  (function(){
+    var k = Math.min(A, B)*.16, ua = [(pA[0] - pC[0])/B, (pA[1] - pC[1])/B], ub = [(pB[0] - pC[0])/A, (pB[1] - pC[1])/A];
+    var p1 = [pC[0] + ua[0]*k, pC[1] + ua[1]*k], p2 = [p1[0] + ub[0]*k, p1[1] + ub[1]*k], p3 = [pC[0] + ub[0]*k, pC[1] + ub[1]*k];
+    var q1 = P(p1), q2 = P(p2), q3 = P(p3);
+    rc.setAttribute('d', 'M' + q1[0].toFixed(1) + ' ' + q1[1].toFixed(1) + ' L' + q2[0].toFixed(1) + ' ' + q2[1].toFixed(1) + ' L' + q3[0].toFixed(1) + ' ' + q3[1].toFixed(1));
+  })();
+  function put(e, p, dx, dy){ var r = P(p); e.setAttribute('x', (r[0] + (dx || 0)).toFixed(1)); e.setAttribute('y', (r[1] + (dy || 0)).toFixed(1)); }
+  function mid(p, q){ return [(p[0] + q[0])/2, (p[1] + q[1])/2]; }
+  put(vt[0], pA, -14, 6); put(vt[1], pB, 14, 6); put(vt[2], pC, 0, -10); put(vt[3], pD, 9, 18);
+  la.textContent = 'a'; lb.textContent = 'b'; lc.textContent = 'c';
+  put(la, mid(pB, pC), 12, -4); put(lb, mid(pA, pC), -12, -4); put(lc, mid(pA, pB), -16, -6);
+  var fx = el('div', 'py-f'); box.appendChild(fx);
+  var nA = N(A*A), nB = N(B*B), nC = N(C*C);
+  var F = [
+    {say:'△' + L[0] + L[1] + L[2] + ' — прямокутний, ∠' + L[2] + ' = 90°. Катети a = ' + L[1] + L[2] + ' = ' + N(A) + ', b = ' + L[0] + L[2] + ' = ' + N(B) + '; гіпотенуза c = ' + L[0] + L[1] + ' = ' + N(C) + '.', f:''},
+    {say:'На кожній стороні будуємо квадрат. Їхні площі: a², b² і c².', f:'a² = ' + nA + ', &nbsp;b² = ' + nB + ', &nbsp;c² = ' + nC},
+    {say:'Проводимо висоту ' + L[2] + L[3] + ' і продовжуємо її: квадрат на гіпотенузі ділиться на два прямокутники. Яка площа лівого?', f:''},
+    {say:'Лівий прямокутник має сторони ' + L[0] + L[1] + ' і ' + L[0] + L[3] + ': його площа ' + L[0] + L[1] + ' · ' + L[0] + L[3] + '.', f:L[0] + L[1] + ' · ' + L[0] + L[3] + ' = ' + N(C) + ' · ' + N(AD) + ' = ' + nB},
+    {say:'За теоремою про середні пропорційні: ' + L[0] + L[2] + '² = ' + L[0] + L[1] + ' · ' + L[0] + L[3] + '. Квадрат на катеті b має ту саму площу, що й лівий прямокутник.', f:L[0] + L[2] + '² = ' + L[0] + L[1] + ' · ' + L[0] + L[3] + ' &nbsp;(' + nB + ' = ' + nB + ')'},
+    {say:'Так само ' + L[1] + L[2] + '² = ' + L[0] + L[1] + ' · ' + L[1] + L[3] + ': квадрат на катеті a — це правий прямокутник.', f:L[1] + L[2] + '² = ' + L[0] + L[1] + ' · ' + L[1] + L[3] + ' &nbsp;(' + nA + ' = ' + N(C) + ' · ' + N(BD) + ')'},
+    {say:'Два прямокутники разом — увесь квадрат на гіпотенузі. Отже, квадрат гіпотенузи дорівнює сумі квадратів катетів.', f:'<i>c</i>² = <i>a</i>² + <i>b</i>² &nbsp;&nbsp;' + nC + ' = ' + nA + ' + ' + nB}
+  ];
+  function show(e, v){ e.style.opacity = v ? 1 : 0; }
+  function grow(q, base, t){ return [q[0], q[1], [q[1][0] + (q[2][0] - q[1][0])*t, q[1][1] + (q[2][1] - q[1][1])*t], [q[0][0] + (q[3][0] - q[0][0])*t, q[0][1] + (q[3][1] - q[0][1])*t]]; }
+  function sm(t){ return t*t*(3 - 2*t); }
+  function draw(st, g){
+    var gr = st === 1 ? sm(g) : (st > 1 ? 1 : 0);
+    [[gA, sqA], [gB, sqB], [gC, sqC]].forEach(function(z){ z[0].setAttribute('points', pts(grow(z[1], 0, Math.max(gr, .001)))); show(z[0], st >= 1); });
+    put(tA, cen(sqA), 0, 6); put(tB, cen(sqB), 0, 6); put(tC, cen(sqC), 0, 6);
+    tA.textContent = 'a² = ' + nA; tB.textContent = 'b² = ' + nB; tC.textContent = 'c² = ' + nC;
+    show(tA, st >= 1 && gr >= 1); show(tB, st >= 1 && gr >= 1); show(tC, st >= 1 && st < 2 && gr >= 1);
+    var ct = st === 2 ? sm(g) : (st > 2 ? 1 : 0), c0 = P(pC), c1 = P([AD, -C*ct]);
+    cut.setAttribute('x1', c0[0].toFixed(1)); cut.setAttribute('y1', c0[1].toFixed(1));
+    cut.setAttribute('x2', c1[0].toFixed(1)); cut.setAttribute('y2', c1[1].toFixed(1));
+    show(cut, st >= 2); show(vt[3], st >= 2);
+    gL.setAttribute('points', pts(rL)); gR.setAttribute('points', pts(rR));
+    gL.classList.toggle('on', st >= 3); gR.classList.toggle('on', st >= 5);
+    gL.classList.toggle('full', st >= 4 && (st > 4 || g >= 1)); gR.classList.toggle('full', st >= 5 && (st > 5 || g >= 1));
+    put(tL, cen(rL), 0, 6); put(tR, cen(rR), 0, 6);
+    tL.textContent = L[0] + L[1] + ' · ' + L[0] + L[3]; tR.textContent = L[0] + L[1] + ' · ' + L[1] + L[3];
+    show(tL, st >= 3); show(tR, st >= 5);
+    if(st >= 4){ tL.textContent = nB; } if(st >= 5 && (st > 5 || g >= 1)){ tR.textContent = nA; }
+    if(st === 3) tL.textContent = L[0] + L[1] + ' · ' + L[0] + L[3];
+    var mb = st === 4 ? sm(g) : (st > 4 ? 1 : 0), ma = st === 5 ? sm(g) : (st > 5 ? 1 : 0);
+    mB.setAttribute('points', pts(mix(sqB, rL, mb))); show(mB, st === 4 && g < 1);
+    mA.setAttribute('points', pts(mix(sqA, rR, ma))); show(mA, st === 5 && g < 1);
+    gB.classList.toggle('done', st >= 4); gA.classList.toggle('done', st >= 5);
+    gC.classList.toggle('win', st >= 6);
+    if(st >= 6){ tC.textContent = 'c² = ' + nC; show(tC, true); show(tL, false); show(tR, false); }
+  }
+  var marks = el('div', 'hmk');
+  marks.innerHTML = new Array(F.length).join('<i class="hide"></i>');
+  box.appendChild(marks);
+  var say = asay(box);
+  var TW = {1:1100, 2:900, 4:1500, 5:1500, 6:700};
+  box.__at = -1;
+  box.__paint = function(){
+    var st = trStep(marks, F.length);
+    if(st === box.__at) return;
+    var prev = box.__at; box.__at = st;
+    say.textContent = F[st].say; fx.innerHTML = F[st].f;
+    if(TW[st] && prev === st - 1) atween(box, 0, 1, TW[st], function(v){ if(box.__at === st) draw(st, v); });
+    else { if(box.__tw) cancelAnimationFrame(box.__tw); draw(st, 1); }
+    fit();
+  };
+  box.__paint();
+});
+
+/* ─────────────────────────────────────────────────────────────────────
+   C68 · .sqsum — квадрат суми площами (7-І алг. 51, 21.12.2026)
+     <div class="sqsum" data-a="3" data-b="2"></div>   data-a / data-b — пропорції сторін (і числа, якщо data-num)
+     Пробіл: квадрат зі стороною a + b, площа (a + b)² → дві лінії ділять його на чотири частини
+     (зупинка: які площі?) → a² і b² → два прямокутники ab → разом 2ab → (a + b)² = a² + 2ab + b²;
+     прямокутники гаснуть — без них a² + b² не заповнює квадрат (типова помилка).
+     data-mode="diff" — квадрат різниці: квадрат a → у куті (a − b)² → відрізаємо праву смугу ab →
+     нижню смугу ab → кутовий b² відрізали двічі, повертаємо один → (a − b)² = a² − 2ab + b².
+     data-num — замість букв числа: (3 + 2)² = 9 + 12 + 4 = 25.
+   ───────────────────────────────────────────────────────────────────── */
+$$('.sqsum').forEach(function(box){
+  var A = hyNum(box.dataset.a || '3'), B = hyNum(box.dataset.b || '2');
+  if(!(A > 0)) A = 3; if(!(B > 0)) B = 2;
+  var DF = box.dataset.mode === 'diff', NUM = box.hasAttribute('data-num');
+  if(DF && B >= A) B = A/2;
+  var Wd = 330, M = 34, side = DF ? A : A + B, S = (Wd - 2*M)/side;
+  var na = NUM ? anum(A) : 'a', nb = NUM ? anum(B) : 'b';
+  var sq = function(v){ return anum(Math.round(v*v*1000)/1000); };
+  box.textContent = '';
+  var s = trSvg(box, '0 0 ' + Wd + ' ' + Wd, DF ? 'Квадрат різниці площами' : 'Квадрат суми площами');
+  function R(x, y, w, h, cls){ return s.__n('rect', {'class':'sq-r ' + cls, x:(M + x*S).toFixed(1), y:(M + y*S).toFixed(1), width:(w*S).toFixed(1), height:(h*S).toFixed(1)}); }
+  function T(x, y, txt, cls){ var e = s.__n('text', {'class':'sq-t ' + (cls || ''), x:(M + x*S).toFixed(1), y:(M + y*S + 6).toFixed(1)}); e.innerHTML = txt; return e; }
+  function Ln(x1, y1, x2, y2, cls){ return s.__n('line', {'class':'sq-l ' + (cls || ''), x1:(M + x1*S).toFixed(1), y1:(M + y1*S).toFixed(1), x2:(M + x2*S).toFixed(1), y2:(M + y2*S).toFixed(1)}); }
+  var fx = el('div', 'sq-f'); box.appendChild(fx);
+  var F, parts, draw;
+  if(!DF){
+    var big = R(0, 0, A + B, A + B, 'big');
+    var pa = R(0, 0, A, A, 'a'), pb = R(A, A, B, B, 'b'), p1 = R(A, 0, B, A, 'ab'), p2 = R(0, A, A, B, 'ab');
+    var l1 = Ln(A, 0, A, A + B, 'cut'), l2 = Ln(0, A, A + B, A, 'cut');
+    var ta = T(A/2, A/2, na + '²'), tb = T(A + B/2, A + B/2, nb + '²'), t1 = T(A + B/2, A/2, na + nb === 'ab' ? 'ab' : na + '·' + nb), t2 = T(A/2, A + B/2, na + nb === 'ab' ? 'ab' : na + '·' + nb);
+    T(A/2, -.42, na, 'sd'); T(A + B/2, -.42, nb, 'sd'); T(-.42, A/2, na, 'sd'); T(-.42, A + B/2, nb, 'sd');
+    Ln(0, -.2, A + B, -.2, 'dim'); Ln(-.2, 0, -.2, A + B, 'dim');
+    var tt = T((A + B)/2, (A + B)/2, '(' + na + ' + ' + nb + ')²', 'all');
+    var two = NUM ? '2 · ' + na + ' · ' + nb : '2ab';
+    F = [
+      {say:'Квадрат зі стороною ' + na + ' + ' + nb + '. Його площа — (' + na + ' + ' + nb + ')².', f:'(<i>' + na + '</i> + <i>' + nb + '</i>)²'},
+      {say:'Ділимо кожну сторону на ' + na + ' і ' + nb + ' й проводимо дві лінії: квадрат розпався на чотири частини. Які в них площі?', f:'(<i>' + na + '</i> + <i>' + nb + '</i>)² = ?'},
+      {say:'Два квадрати: ' + na + ' на ' + na + ' і ' + nb + ' на ' + nb + ' — площі ' + na + '² і ' + nb + '².', f:'(<i>' + na + '</i> + <i>' + nb + '</i>)² = <i>' + na + '</i>² + … + <i>' + nb + '</i>²'},
+      {say:'Ще два прямокутники ' + na + ' на ' + nb + ' — їх два, і вони однакові.', f:'(<i>' + na + '</i> + <i>' + nb + '</i>)² = <i>' + na + '</i>² + <i>' + na + nb + '</i> + <i>' + na + nb + '</i> + <i>' + nb + '</i>²'},
+      {say:'Два однакові прямокутники разом — подвоєний добуток.', f:'(<i>' + na + '</i> + <i>' + nb + '</i>)² = <i>' + na + '</i>² + ' + (NUM ? two : '2<i>ab</i>') + ' + <i>' + nb + '</i>²' + (NUM ? ' = ' + sq(A) + ' + ' + anum(2*A*B) + ' + ' + sq(B) + ' = ' + sq(A + B) : '')},
+      {say:'Типова помилка — «' + na + '² + ' + nb + '²»: без двох прямокутників квадрат неповний. Квадрат суми дорівнює квадрату першого, плюс подвоєний добуток, плюс квадрат другого.', f:'(<i>' + na + '</i> + <i>' + nb + '</i>)² ≠ <i>' + na + '</i>² + <i>' + nb + '</i>²'}
+    ];
+    draw = function(st, g){
+      function sh(e, v){ e.style.opacity = v; }
+      sh(tt, st === 0 ? 1 : 0);
+      sh(l1, st >= 1 ? (st === 1 ? g : 1) : 0); sh(l2, st >= 1 ? (st === 1 ? g : 1) : 0);
+      [pa, pb].forEach(function(e){ e.classList.toggle('on', st >= 2); });
+      [ta, tb].forEach(function(e){ sh(e, st >= 2 ? 1 : 0); });
+      [p1, p2].forEach(function(e){ e.classList.toggle('on', st >= 3 && st !== 5); e.classList.toggle('pair', st === 4); e.classList.toggle('gap', st === 5); });
+      [t1, t2].forEach(function(e){ sh(e, st >= 3 && st !== 5 ? 1 : 0); });
+      big.classList.toggle('bad', st === 5);
+    };
+  } else {
+    var c = A - B;
+    var big2 = R(0, 0, A, A, 'big a on');
+    var core = R(0, 0, c, c, 'res');
+    var sr = R(c, 0, B, A, 'cutv'), sb = R(0, c, A, B, 'cuth'), cr = R(c, c, B, B, 'corner');
+    var dl = [T(c/2, -.42, na + ' − ' + nb, 'sd'), T(c + B/2, -.42, nb, 'sd'), T(-.62, c/2, na + ' − ' + nb, 'sd'), T(-.42, c + B/2, nb, 'sd')];
+    var dA = [T(A/2, -.42, na, 'sd'), T(-.42, A/2, na, 'sd')];
+    Ln(0, -.2, A, -.2, 'dim'); Ln(-.2, 0, -.2, A, 'dim');
+    var tA = T(A/2, A/2, na + '²', 'all'), tc = T(c/2, c/2, '(' + na + ' − ' + nb + ')²');
+    var tr = T(c + B/2, (A)/2 - .3, '−' + (NUM ? na + '·' + nb : 'ab'), 'm'), tbt = T(c/2, c + B/2, '−' + (NUM ? na + '·' + nb : 'ab'), 'm'), tcr = T(c + B/2, c + B/2, '+' + nb + '²', 'p');
+    F = [
+      {say:'Квадрат зі стороною ' + na + ', площа ' + na + '².', f:'<i>' + na + '</i>²'},
+      {say:'Від кожної сторони відкладаємо ' + nb + ': у куті лишається квадрат зі стороною ' + na + ' − ' + nb + '. Шукаємо його площу.', f:'(<i>' + na + '</i> − <i>' + nb + '</i>)² = ?'},
+      {say:'Відрізаємо праву смугу: ' + na + ' на ' + nb + ', площа ' + na + nb + '.', f:'(<i>' + na + '</i> − <i>' + nb + '</i>)² = <i>' + na + '</i>² − <i>' + na + nb + '</i> …'},
+      {say:'Відрізаємо нижню смугу — теж ' + na + ' на ' + nb + '. Стоп: що з кутовим квадратиком?', f:'(<i>' + na + '</i> − <i>' + nb + '</i>)² = <i>' + na + '</i>² − <i>' + na + nb + '</i> − <i>' + na + nb + '</i> …'},
+      {say:'Кутовий квадрат ' + nb + '² ми відрізали двічі — у обох смугах. Один раз повертаємо: + ' + nb + '².', f:'(<i>' + na + '</i> − <i>' + nb + '</i>)² = <i>' + na + '</i>² − 2<i>' + na + nb + '</i> + <i>' + nb + '</i>²'},
+      {say:'Квадрат різниці дорівнює квадрату першого, мінус подвоєний добуток, плюс квадрат другого. Наприкінці «плюс», не «мінус»!', f:'(<i>' + na + '</i> − <i>' + nb + '</i>)² = <i>' + na + '</i>² − 2<i>' + na + nb + '</i> + <i>' + nb + '</i>²'}
+    ];
+    draw = function(st, g){
+      function sh(e, v){ e.style.opacity = v; }
+      sh(tA, st === 0 ? 1 : 0); sh(tc, st >= 1 ? 1 : 0);
+      dl.forEach(function(e){ sh(e, st >= 1 ? 1 : 0); }); dA.forEach(function(e){ sh(e, st === 0 ? 1 : 0); });
+      core.classList.toggle('on', st >= 1);
+      sr.classList.toggle('on', st >= 2); sb.classList.toggle('on', st >= 3);
+      cr.classList.toggle('twice', st === 3); cr.classList.toggle('back', st >= 4);
+      sh(tr, st >= 2 ? 1 : 0); sh(tbt, st >= 3 ? 1 : 0); sh(tcr, st >= 4 ? 1 : 0);
+    };
+  }
+  var marks = el('div', 'hmk');
+  marks.innerHTML = new Array(F.length).join('<i class="hide"></i>');
+  box.appendChild(marks);
+  var say = asay(box);
+  box.__at = -1;
+  box.__paint = function(){
+    var st = trStep(marks, F.length);
+    if(st === box.__at) return;
+    var prev = box.__at; box.__at = st;
+    say.textContent = F[st].say; fx.innerHTML = F[st].f;
+    if(st === 1 && prev === 0) atween(box, 0, 1, 700, function(v){ if(box.__at === st) draw(st, v); });
     else { if(box.__tw) cancelAnimationFrame(box.__tw); draw(st, 1); }
     fit();
   };
