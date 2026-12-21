@@ -3345,3 +3345,41 @@ h1{font-weight:700} h2{font-weight:650}
 .wire .wi-p{font:800 16px "JetBrains Mono",monospace;fill:var(--marker);text-anchor:middle}
 @media (max-width:700px){.wire{grid-template-columns:minmax(0,1fr);grid-template-areas:"g" "f" "s"}}
 
+
+/* C69 · .fnc — виклик функції стрибком (9-А інф. 17) */
+.fnc{font-variant-ligatures:none}
+.fnc .hmk{display:none}
+.fnc .fn-wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(12px,2vw,28px);align-items:start}
+@media(max-width:820px){.fnc .fn-wrap{grid-template-columns:1fr}}
+.fnc .fn-code{display:flex;flex-direction:column;gap:clamp(6px,.8vw,10px)}
+.fnc .fn-blk{font-family:"JetBrains Mono",monospace;font-size:clamp(12px,calc(1.6*var(--u)),20px);line-height:1.4;
+  border:2px solid var(--edge);border-radius:var(--r-m);background:var(--card);padding:clamp(4px,.7vw,9px) clamp(10px,1.4vw,16px);transition:border-color .3s,opacity .3s,box-shadow .3s}
+.fnc .fn-blk.act{border-color:var(--pen);box-shadow:0 0 0 3px var(--pen-soft)}
+.fnc .fn-blk.wait{opacity:.55}
+.fnc .fn-cap{font-family:"Manrope",sans-serif;font-size:clamp(11px,calc(1.2*var(--u)),15px);color:var(--soft);text-transform:uppercase;letter-spacing:.08em;margin-bottom:2px}
+.fnc .fn-ln{white-space:pre;padding:.05em .35em;border-radius:5px;transition:background .3s;display:flex;flex-wrap:wrap;column-gap:1em}
+.fnc .fn-ln.now{background:var(--sun-soft);color:var(--ink);box-shadow:inset 4px 0 0 var(--sun)}
+.fnc .fn-ln.call{box-shadow:inset 4px 0 0 var(--pen)}
+.fnc .fn-nt{color:var(--check);font-weight:700}
+.fnc .fn-right{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(6px,.8vw,10px);align-content:start}
+.fnc .fn-right .fn-outp{grid-column:1 / -1}
+.fnc .fn-pan{border:2px dashed var(--edge);border-radius:var(--r-m);padding:clamp(6px,.9vw,10px) clamp(8px,1.2vw,14px);transition:opacity .35s,border-color .35s}
+.fnc .fn-room{border-color:var(--pen);border-style:solid}
+.fnc .fn-room.off{opacity:.45;border-color:var(--edge);border-style:dashed}
+.fnc .fn-room.gone{opacity:.6;border-color:var(--marker);border-style:dashed}
+.fnc .fn-room.gone .fn-empty{color:var(--marker);font-style:normal;font-weight:700}
+.fnc .fn-mem{display:flex;flex-wrap:wrap;gap:clamp(6px,1vw,12px);align-items:flex-end;min-height:clamp(38px,calc(4.6*var(--u)),62px)}
+.fnc .fn-empty{color:var(--soft);font-style:italic;align-self:center}
+.fnc .fn-box{display:flex;flex-direction:column;align-items:center;min-width:clamp(56px,calc(7*var(--u)),96px)}
+.fnc .fn-nm{font-family:"JetBrains Mono",monospace;font-weight:800;font-size:clamp(12px,calc(1.5*var(--u)),19px);color:var(--ink)}
+.fnc .fn-v{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;min-height:clamp(28px,calc(3.4*var(--u)),44px);padding:0 .5em;
+  font-family:"JetBrains Mono",monospace;font-size:clamp(14px,calc(1.9*var(--u)),24px);border:2.5px solid var(--pen);border-radius:6px 6px 10px 10px;
+  background:var(--card);color:var(--pen);white-space:nowrap;transition:transform .35s,box-shadow .35s}
+.fnc .fn-box.fnv .fn-v{border-color:var(--check);color:var(--check);font-family:"Manrope",sans-serif;font-size:clamp(12px,calc(1.5*var(--u)),18px)}
+.fnc .fn-box.chg .fn-v{transform:translateY(-4px);box-shadow:0 0 0 4px var(--sun-soft)}
+.fnc .fn-outp{display:flex;align-items:baseline;gap:.8em}
+.fnc .fn-outp .fn-cap{margin:0}
+.fnc .fn-print{font-family:"JetBrains Mono",monospace;font-weight:700;color:var(--check);white-space:pre;min-height:1.5em;font-size:clamp(14px,calc(1.8*var(--u)),22px)}
+.fnc .fn-fly{position:absolute;z-index:5;pointer-events:none;padding:.1em .5em;border-radius:var(--r-pill);background:var(--sun);color:var(--ink);
+  font:800 clamp(13px,calc(1.7*var(--u)),21px) "JetBrains Mono",monospace;box-shadow:var(--sh2);transition:transform .9s cubic-bezier(.5,0,.3,1),opacity .2s;white-space:nowrap}
+.fnc .asay{margin-top:clamp(6px,.9vw,10px);min-height:2.8em;text-align:center;font-size:clamp(12px,calc(1.5*var(--u)),18px);color:var(--ink)}

@@ -3375,6 +3375,45 @@ h1{font-weight:700} h2{font-weight:650}
 .wire .wi-br{fill:none;stroke:var(--marker);stroke-width:2}
 .wire .wi-p{font:800 16px "JetBrains Mono",monospace;fill:var(--marker);text-anchor:middle}
 @media (max-width:700px){.wire{grid-template-columns:minmax(0,1fr);grid-template-areas:"g" "f" "s"}}
+
+
+/* C69 · .fnc — виклик функції стрибком (9-А інф. 17) */
+.fnc{font-variant-ligatures:none}
+.fnc .hmk{display:none}
+.fnc .fn-wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(12px,2vw,28px);align-items:start}/*compat{*/@supports not ((width:clamp(1px,2px,3px)) and (gap:1px)){.fnc .fn-wrap{grid-gap:12px}}/*}compat*//*compat{*/@supports not ((width:clamp(1px,2px,3px))){.fnc .fn-wrap{gap:12px}}/*}compat*/
+@media(max-width:820px){.fnc .fn-wrap{grid-template-columns:1fr}}
+.fnc .fn-code{display:flex;flex-direction:column;gap:clamp(6px,.8vw,10px)}/*compat{*/@supports not ((width:clamp(1px,2px,3px))){.fnc .fn-code{gap:6px}}/*}compat*//*compat{*/.no-fgap .fnc .fn-code>*{margin-bottom:6px}.no-fgap .fnc .fn-code>*:last-child{margin-bottom:0}/*}compat*/
+.fnc .fn-blk{font-family:"JetBrains Mono",monospace;font-size:clamp(12px,calc(1.6*var(--u)),20px);line-height:1.4;
+  border:2px solid var(--edge);border-radius:var(--r-m);background:var(--card);padding:clamp(4px,.7vw,9px) clamp(10px,1.4vw,16px);transition:border-color .3s,opacity .3s,box-shadow .3s}/*compat{*/@supports not ((width:clamp(1px,2px,3px))){.fnc .fn-blk{font-size:12px;padding:4px 10px}}/*}compat*/
+.fnc .fn-blk.act{border-color:var(--pen);box-shadow:0 0 0 3px var(--pen-soft)}
+.fnc .fn-blk.wait{opacity:.55}
+.fnc .fn-cap{font-family:"Manrope",sans-serif;font-size:clamp(11px,calc(1.2*var(--u)),15px);color:var(--soft);text-transform:uppercase;letter-spacing:.08em;margin-bottom:2px}/*compat{*/@supports not ((width:clamp(1px,2px,3px))){.fnc .fn-cap{font-size:11px}}/*}compat*/
+.fnc .fn-ln{white-space:pre;padding:.05em .35em;border-radius:5px;transition:background .3s;display:flex;flex-wrap:wrap;column-gap:1em}/*compat{*/.no-fgap .fnc .fn-ln>*{margin-right:1em}/*}compat*/
+.fnc .fn-ln.now{background:var(--sun-soft);color:var(--ink);box-shadow:inset 4px 0 0 var(--sun)}
+.fnc .fn-ln.call{box-shadow:inset 4px 0 0 var(--pen)}
+.fnc .fn-nt{color:var(--check);font-weight:700}
+.fnc .fn-right{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(6px,.8vw,10px);align-content:start}/*compat{*/@supports not ((width:clamp(1px,2px,3px)) and (gap:1px)){.fnc .fn-right{grid-gap:6px}}/*}compat*//*compat{*/@supports not ((width:clamp(1px,2px,3px))){.fnc .fn-right{gap:6px}}/*}compat*/
+.fnc .fn-right .fn-outp{grid-column:1 / -1}
+.fnc .fn-pan{border:2px dashed var(--edge);border-radius:var(--r-m);padding:clamp(6px,.9vw,10px) clamp(8px,1.2vw,14px);transition:opacity .35s,border-color .35s}/*compat{*/@supports not ((width:clamp(1px,2px,3px))){.fnc .fn-pan{padding:6px 8px}}/*}compat*/
+.fnc .fn-room{border-color:var(--pen);border-style:solid}
+.fnc .fn-room.off{opacity:.45;border-color:var(--edge);border-style:dashed}
+.fnc .fn-room.gone{opacity:.6;border-color:var(--marker);border-style:dashed}
+.fnc .fn-room.gone .fn-empty{color:var(--marker);font-style:normal;font-weight:700}
+.fnc .fn-mem{display:flex;flex-wrap:wrap;gap:clamp(6px,1vw,12px);align-items:flex-end;min-height:clamp(38px,calc(4.6*var(--u)),62px)}/*compat{*/@supports not ((width:clamp(1px,2px,3px))){.fnc .fn-mem{gap:6px;min-height:38px}}/*}compat*//*compat{*/.no-fgap .fnc .fn-mem>*{margin-right:6px;margin-bottom:6px}/*}compat*/
+.fnc .fn-empty{color:var(--soft);font-style:italic;align-self:center}
+.fnc .fn-box{display:flex;flex-direction:column;align-items:center;min-width:clamp(56px,calc(7*var(--u)),96px)}/*compat{*/@supports not ((width:clamp(1px,2px,3px))){.fnc .fn-box{min-width:56px}}/*}compat*/
+.fnc .fn-nm{font-family:"JetBrains Mono",monospace;font-weight:800;font-size:clamp(12px,calc(1.5*var(--u)),19px);color:var(--ink)}/*compat{*/@supports not ((width:clamp(1px,2px,3px))){.fnc .fn-nm{font-size:12px}}/*}compat*/
+.fnc .fn-v{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;min-height:clamp(28px,calc(3.4*var(--u)),44px);padding:0 .5em;
+  font-family:"JetBrains Mono",monospace;font-size:clamp(14px,calc(1.9*var(--u)),24px);border:2.5px solid var(--pen);border-radius:6px 6px 10px 10px;
+  background:var(--card);color:var(--pen);white-space:nowrap;transition:transform .35s,box-shadow .35s}/*compat{*/@supports not ((width:clamp(1px,2px,3px))){.fnc .fn-v{min-height:28px;font-size:14px}}/*}compat*/
+.fnc .fn-box.fnv .fn-v{border-color:var(--check);color:var(--check);font-family:"Manrope",sans-serif;font-size:clamp(12px,calc(1.5*var(--u)),18px)}/*compat{*/@supports not ((width:clamp(1px,2px,3px))){.fnc .fn-box.fnv .fn-v{font-size:12px}}/*}compat*/
+.fnc .fn-box.chg .fn-v{transform:translateY(-4px);box-shadow:0 0 0 4px var(--sun-soft)}
+.fnc .fn-outp{display:flex;align-items:baseline;gap:.8em}/*compat{*/.no-fgap .fnc .fn-outp>*{margin-right:.8em}.no-fgap .fnc .fn-outp>*:last-child{margin-right:0}/*}compat*/
+.fnc .fn-outp .fn-cap{margin:0}
+.fnc .fn-print{font-family:"JetBrains Mono",monospace;font-weight:700;color:var(--check);white-space:pre;min-height:1.5em;font-size:clamp(14px,calc(1.8*var(--u)),22px)}/*compat{*/@supports not ((width:clamp(1px,2px,3px))){.fnc .fn-print{font-size:14px}}/*}compat*/
+.fnc .fn-fly{position:absolute;z-index:5;pointer-events:none;padding:.1em .5em;border-radius:var(--r-pill);background:var(--sun);color:var(--ink);
+  font:800 clamp(13px,calc(1.7*var(--u)),21px) "JetBrains Mono",monospace;box-shadow:var(--sh2);transition:transform .9s cubic-bezier(.5,0,.3,1),opacity .2s;white-space:nowrap}/*compat{*/@supports not ((width:clamp(1px,2px,3px))){.fnc .fn-fly{font:800 13px "JetBrains Mono",monospace}}/*}compat*/
+.fnc .asay{margin-top:clamp(6px,.9vw,10px);min-height:2.8em;text-align:center;font-size:clamp(12px,calc(1.5*var(--u)),18px);color:var(--ink)}/*compat{*/@supports not ((width:clamp(1px,2px,3px))){.fnc .asay{margin-top:6px;font-size:12px}}/*}compat*/
 /*=/ENGINE-CSS=*/</style>
 <style>/*=LESSON-CSS=*/
 /*=/LESSON-CSS=*/</style>
@@ -4237,6 +4276,12 @@ h1{font-weight:700} h2{font-weight:650}
   <div class="row c2"><div class="sqsum" data-a="3" data-b="2"></div><div class="sqsum" data-mode="diff" data-a="3" data-b="1"></div></div>
 </section>
 
+<section class="slide" data-t="Виклик функції" data-chapter="Нова тема">
+  <h2>Виклик функції стрибком <span class="mut">(.fnc — анімація)</span></h2>
+  <div class="modes"><span class="mode listen"><span class="dot"></span>слухаємо пояснення</span></div>
+  <div class="fnc" data-name="per" data-def="def per(a, b):|    p = 2 * (a + b)|    return p" data-main="r = per(3, 5)|print(r)" data-steps="d1; def|m1; call; a=3; b=5|d2; p=16|d3; ret 16|m1; r=16|m2; out 16"></div>
+</section>
+
 <section class="slide" data-t="Середня лінія" data-chapter="Нова тема">
   <h2>Середня лінія трикутника <span class="mut">(.midline — анімація)</span></h2>
   <div class="modes"><span class="mode listen"><span class="dot"></span>слухаємо пояснення</span></div>
@@ -5002,7 +5047,7 @@ function syncSteps(s){
     });
     sts.forEach(function(st,i){ st.classList.toggle('now', i === lastOn); });
   });
-  $$('.conv,.colsub,.colmul,.cnv,.coldiv,.packs,.powop,.parax,.setsq,.transv,.shl,.fan,.vang,.dom,.req,.ordops,.frm,.sqdiag,.subst,.sgn,.hist,.ocr,.rainbow,.regroup,.pow,.sqcube,.tr180,.trisos,.trkind,.qinsc,.qcirc,.thales,.thgen,.simtri,.polysim,.divseg,.ruler,.midline,.sepia,.poster,.srch,.ppt,.flip,.zz,.vst,.river,.arr,.bal,.receipt,.eqop,.wrd,.typ,.ifx,.hyp,.akind,.wire,.pyth,.sqsum', s).forEach(function(b){ if(b.__paint) b.__paint(); });
+  $$('.conv,.colsub,.colmul,.cnv,.coldiv,.packs,.powop,.parax,.setsq,.transv,.shl,.fan,.vang,.dom,.req,.ordops,.frm,.sqdiag,.subst,.sgn,.hist,.ocr,.rainbow,.regroup,.pow,.sqcube,.tr180,.trisos,.trkind,.qinsc,.qcirc,.thales,.thgen,.simtri,.polysim,.divseg,.ruler,.midline,.sepia,.poster,.srch,.ppt,.flip,.zz,.vst,.river,.arr,.bal,.receipt,.eqop,.wrd,.typ,.ifx,.hyp,.akind,.wire,.pyth,.sqsum,.fnc', s).forEach(function(b){ if(b.__paint) b.__paint(); });
 }
 
 /* ─────────────────────────────────────────────────────────────────────
@@ -16496,6 +16541,146 @@ $$('.sqsum').forEach(function(box){
     if(st === 1 && prev === 0) atween(box, 0, 1, 700, function(v){ if(box.__at === st) draw(st, v); });
     else { if(box.__tw) cancelAnimationFrame(box.__tw); draw(st, 1); }
     fit();
+  };
+  box.__paint();
+});
+
+/* ─────────────────────────────────────────────────────────────────────
+   C69 · .fnc — виклик функції «стрибком» (9-А інф. 17, 22.12.2026, вибір учителя)
+     <div class="fnc" data-name="total"
+          data-def="def total(a):|    s = 0|    for x in a:|        s = s + x|    return s"
+          data-main="b = [2, 4, 6]|r = total(b)|print(r)"
+          data-steps="d1; def|m1; b=[2, 4, 6]|m2; call; a=[2, 4, 6]|d2; s=0|…|d5; ret 12|m2; r=12|m3; out 12"></div>
+       Зліва код: угорі опис функції (def), унизу основна програма. Праворуч
+       «памʼять програми» і «кімната функції» — вона відкривається на виклику
+       й закривається після return (її змінні зникають).
+       data-steps — сценарій, крок = пробіл, кроки через «|»:
+         «dN» / «mN» — рядок N опису функції / основної програми (з 1);
+         далі через «;»: def — Python лише запамʼятовує функцію (тіло НЕ
+         виконується); call — виклик, аргумент перелітає в параметр;
+         ret V — return, V перелітає назад у рядок виклику; out V — print;
+         імʼя=значення — змінна в кімнаті (рядок d) чи в памʼяті програми (m);
+         «:: текст» у кінці — свій підпис (без нього — автоматичний).
+       Сценарій пише автор уроку: двигун Python не виконує, тож значення
+       рахувати скриптом.
+   ───────────────────────────────────────────────────────────────────── */
+$$('.fnc').forEach(function(box){
+  var name = box.dataset.name || 'f';
+  var defL = String(box.dataset.def || '').split('|'), mainL = String(box.dataset.main || '').split('|');
+  var steps = String(box.dataset.steps || '').split('|').map(function(s){
+    var p = s.split('::'), say = p.slice(1).join('::').trim(), t = p[0].split(';').map(function(x){ return x.trim(); }).filter(Boolean);
+    var o = { at: t[0] || '', say: say, def: false, call: false, ret: null, out: null, set: [] };
+    t.slice(1).forEach(function(x){
+      var m;
+      if(x === 'def') o.def = true;
+      else if(x === 'call') o.call = true;
+      else if((m = /^ret\s+(.*)$/.exec(x))) o.ret = m[1];
+      else if((m = /^out\s+(.*)$/.exec(x))) o.out = m[1];
+      else if((m = /^([A-Za-z_Ѐ-ӿ][\wЀ-ӿ]*)\s*=\s*(.*)$/.exec(x))) o.set.push([m[1], m[2]]);
+    });
+    return o;
+  });
+  box.textContent = '';
+  var wrap = el('div', 'fn-wrap'), code = el('div', 'fn-code'), right = el('div', 'fn-right');
+  var lines = {};
+  function block(cls, cap, arr, pre){
+    var b = el('div', 'fn-blk ' + cls); b.appendChild(el('div', 'fn-cap', cap));
+    arr.forEach(function(t, i){
+      var d = el('div', 'fn-ln'), tx = el('span', 'fn-tx'), nt = el('span', 'fn-nt');
+      tx.textContent = t; d.appendChild(tx); d.appendChild(nt); b.appendChild(d); lines[pre + (i + 1)] = d;
+    });
+    code.appendChild(b); return b;
+  }
+  var bDef = block('fn-def', 'опис функції', defL, 'd'), bMain = block('fn-main', 'основна програма', mainL, 'm');
+  var pMain = el('div', 'fn-pan'), memMain = el('div', 'fn-mem');
+  pMain.appendChild(el('div', 'fn-cap', 'памʼять програми')); pMain.appendChild(memMain);
+  var pRoom = el('div', 'fn-pan fn-room'), capRoom = el('div', 'fn-cap'), memRoom = el('div', 'fn-mem');
+  pRoom.appendChild(capRoom); pRoom.appendChild(memRoom);
+  var pOut = el('div', 'fn-pan fn-outp'), outBox = el('div', 'fn-print');
+  pOut.appendChild(el('div', 'fn-cap', 'вивід')); pOut.appendChild(outBox);
+  right.appendChild(pMain); right.appendChild(pRoom); right.appendChild(pOut);
+  wrap.appendChild(code); wrap.appendChild(right); box.appendChild(wrap);
+  var say = asay(box);
+  var marks = el('div', 'hmk');
+  marks.innerHTML = new Array(steps.length + 1).join('<i class="hide"></i>');
+  box.appendChild(marks);
+
+  function boxes(mem, order, vals, chg){
+    mem.textContent = '';
+    order.forEach(function(nm){
+      var b = el('div', 'fn-box' + (nm === chg ? ' chg' : '') + (vals[nm] === null ? ' fnv' : ''));
+      var n1 = el('span', 'fn-nm'), v = el('b', 'fn-v');
+      n1.textContent = nm; v.textContent = vals[nm] === null ? 'функція' : vals[nm];
+      b.appendChild(n1); b.appendChild(v); mem.appendChild(b);
+    });
+    if(!order.length) mem.appendChild(el('div', 'fn-empty', 'порожньо'));
+  }
+  function fly(from, to, text){
+    if(!from || !to) return;
+    var w = wrap.getBoundingClientRect(), k = w.width / (wrap.offsetWidth || 1) || 1;
+    var a = from.getBoundingClientRect(), b = to.getBoundingClientRect();
+    var c = el('span', 'fn-fly'); c.textContent = text; wrap.appendChild(c);
+    c.style.left = ((a.left - w.left) / k + 8) + 'px'; c.style.top = ((a.top - w.top) / k) + 'px';
+    var dx = (b.left - a.left) / k, dy = (b.top - a.top) / k;
+    void c.offsetWidth;
+    c.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
+    setTimeout(function(){ if(c.parentNode) c.parentNode.removeChild(c); }, 1100);
+  }
+
+  box.__at = -1;
+  box.__paint = function(){
+    var st = 0;
+    $$('i.hide', marks).forEach(function(x){ if(x.classList.contains('on')) st++; });
+    if(st === box.__at) return;
+    var prev = box.__at; box.__at = st;
+    var mo = [], mv = {}, ro = [], rv = {}, open = false, closed = null, callAt = null, notes = {}, outs = [];
+    var cur = null, chg = null, retd = false, auto = '', args = '';
+    for(var k = 0; k < st; k++){
+      var s = steps[k], inDef = s.at.charAt(0) === 'd';
+      chg = null; cur = s.at; closed = null;
+      if(!inDef && retd){ closed = ro.slice(); open = false; ro = []; rv = {}; retd = false; }
+      if(s.def){ if(mo.indexOf(name) < 0) mo.push(name); mv[name] = null; chg = name;
+        auto = 'def лише описує функцію ' + name + ': Python запамʼятовує її, а рядки всередині поки НЕ виконує.'; }
+      if(s.call){ open = true; ro = []; rv = {}; callAt = s.at; args = s.set.map(function(p){ return p[0] + ' = ' + p[1]; }).join(', ');
+        auto = 'Виклик ' + name + '(…): Python стрибає в опис функції, аргумент лягає в параметр: ' + args + '.'; }
+      s.set.forEach(function(p){
+        var o = (inDef || s.call) ? ro : mo, v = (inDef || s.call) ? rv : mv;
+        if(o.indexOf(p[0]) < 0) o.push(p[0]); v[p[0]] = p[1]; chg = p[0];
+      });
+      if(!s.call && !s.def && s.set.length){
+        var a1 = s.set.map(function(p){ return p[0] + ' = ' + p[1]; }).join(', ');
+        auto = inDef ? 'У кімнаті функції: ' + a1 + '.' : (closed ? 'Результат виклику записуємо: ' + a1 + '. Кімната функції закрилась — її змінні зникли.' : a1 + '.');
+      }
+      if(s.ret != null){ retd = true; if(callAt) notes[callAt] = '→ ' + s.ret;
+        auto = 'return ' + s.ret + ': функція закінчилась, значення ' + s.ret + ' повертається туди, звідки її викликали.'; }
+      if(s.out != null){ outs.push(s.out); notes[s.at] = (notes[s.at] ? notes[s.at] + '  ' : '') + '⇒ ' + s.out;
+        if(!s.set.length && s.ret == null) auto = 'Python друкує: ' + s.out + '.'; }
+      if(!s.def && !s.call && !s.set.length && s.ret == null && s.out == null) auto = inDef ? 'Виконується рядок функції.' : 'Виконується рядок програми.';
+      if(k === st - 1) auto = s.say || auto;
+    }
+    var inFn = open && cur && cur.charAt(0) === 'd';
+    Object.keys(lines).forEach(function(key){
+      var d = lines[key];
+      d.classList.toggle('now', key === cur);
+      d.classList.toggle('call', open && key === callAt && key !== cur);
+      d.lastChild.textContent = notes[key] || '';
+    });
+    bDef.classList.toggle('act', inFn);
+    bMain.classList.toggle('wait', inFn);
+    boxes(memMain, mo, mv, inFn ? null : chg);
+    if(open){ pRoom.className = 'fn-pan fn-room'; capRoom.textContent = 'кімната функції ' + name; boxes(memRoom, ro, rv, chg); }
+    else if(closed){ pRoom.className = 'fn-pan fn-room gone'; capRoom.textContent = 'кімната ' + name + ' закрилась'; memRoom.textContent = '';
+      memRoom.appendChild(el('div', 'fn-empty', (closed.length ? closed.join(', ') + ' — зникли' : 'порожньо'))); }
+    else { pRoom.className = 'fn-pan fn-room off'; capRoom.textContent = 'кімната функції ' + name; memRoom.textContent = '';
+      memRoom.appendChild(el('div', 'fn-empty', 'зачинена — функцію ще не викликали')); }
+    outBox.textContent = outs.join('\n');
+    say.textContent = st === 0 ? 'Прогноз: який рядок Python виконає першим? Потім пробіл.' : auto;
+    fit();
+    if(st === prev + 1 && st > 0){
+      var s1 = steps[st - 1];
+      if(s1.call) fly(lines[s1.at], memRoom.firstChild, s1.set.length ? s1.set[0][1] : '…');
+      else if(s1.ret != null) fly(lines[s1.at], lines[callAt], s1.ret);
+    }
   };
   box.__paint();
 });

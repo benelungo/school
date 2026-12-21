@@ -563,7 +563,7 @@ function syncSteps(s){
     });
     sts.forEach(function(st,i){ st.classList.toggle('now', i === lastOn); });
   });
-  $$('.conv,.colsub,.colmul,.cnv,.coldiv,.packs,.powop,.parax,.setsq,.transv,.shl,.fan,.vang,.dom,.req,.ordops,.frm,.sqdiag,.subst,.sgn,.hist,.ocr,.rainbow,.regroup,.pow,.sqcube,.tr180,.trisos,.trkind,.qinsc,.qcirc,.thales,.thgen,.simtri,.polysim,.divseg,.ruler,.midline,.sepia,.poster,.srch,.ppt,.flip,.zz,.vst,.river,.arr,.bal,.receipt,.eqop,.wrd,.typ,.ifx,.hyp,.akind,.wire,.pyth,.sqsum', s).forEach(function(b){ if(b.__paint) b.__paint(); });
+  $$('.conv,.colsub,.colmul,.cnv,.coldiv,.packs,.powop,.parax,.setsq,.transv,.shl,.fan,.vang,.dom,.req,.ordops,.frm,.sqdiag,.subst,.sgn,.hist,.ocr,.rainbow,.regroup,.pow,.sqcube,.tr180,.trisos,.trkind,.qinsc,.qcirc,.thales,.thgen,.simtri,.polysim,.divseg,.ruler,.midline,.sepia,.poster,.srch,.ppt,.flip,.zz,.vst,.river,.arr,.bal,.receipt,.eqop,.wrd,.typ,.ifx,.hyp,.akind,.wire,.pyth,.sqsum,.fnc', s).forEach(function(b){ if(b.__paint) b.__paint(); });
 }
 
 /* ─────────────────────────────────────────────────────────────────────
@@ -12057,6 +12057,146 @@ $$('.sqsum').forEach(function(box){
     if(st === 1 && prev === 0) atween(box, 0, 1, 700, function(v){ if(box.__at === st) draw(st, v); });
     else { if(box.__tw) cancelAnimationFrame(box.__tw); draw(st, 1); }
     fit();
+  };
+  box.__paint();
+});
+
+/* ─────────────────────────────────────────────────────────────────────
+   C69 · .fnc — виклик функції «стрибком» (9-А інф. 17, 22.12.2026, вибір учителя)
+     <div class="fnc" data-name="total"
+          data-def="def total(a):|    s = 0|    for x in a:|        s = s + x|    return s"
+          data-main="b = [2, 4, 6]|r = total(b)|print(r)"
+          data-steps="d1; def|m1; b=[2, 4, 6]|m2; call; a=[2, 4, 6]|d2; s=0|…|d5; ret 12|m2; r=12|m3; out 12"></div>
+       Зліва код: угорі опис функції (def), унизу основна програма. Праворуч
+       «памʼять програми» і «кімната функції» — вона відкривається на виклику
+       й закривається після return (її змінні зникають).
+       data-steps — сценарій, крок = пробіл, кроки через «|»:
+         «dN» / «mN» — рядок N опису функції / основної програми (з 1);
+         далі через «;»: def — Python лише запамʼятовує функцію (тіло НЕ
+         виконується); call — виклик, аргумент перелітає в параметр;
+         ret V — return, V перелітає назад у рядок виклику; out V — print;
+         імʼя=значення — змінна в кімнаті (рядок d) чи в памʼяті програми (m);
+         «:: текст» у кінці — свій підпис (без нього — автоматичний).
+       Сценарій пише автор уроку: двигун Python не виконує, тож значення
+       рахувати скриптом.
+   ───────────────────────────────────────────────────────────────────── */
+$$('.fnc').forEach(function(box){
+  var name = box.dataset.name || 'f';
+  var defL = String(box.dataset.def || '').split('|'), mainL = String(box.dataset.main || '').split('|');
+  var steps = String(box.dataset.steps || '').split('|').map(function(s){
+    var p = s.split('::'), say = p.slice(1).join('::').trim(), t = p[0].split(';').map(function(x){ return x.trim(); }).filter(Boolean);
+    var o = { at: t[0] || '', say: say, def: false, call: false, ret: null, out: null, set: [] };
+    t.slice(1).forEach(function(x){
+      var m;
+      if(x === 'def') o.def = true;
+      else if(x === 'call') o.call = true;
+      else if((m = /^ret\s+(.*)$/.exec(x))) o.ret = m[1];
+      else if((m = /^out\s+(.*)$/.exec(x))) o.out = m[1];
+      else if((m = /^([A-Za-z_Ѐ-ӿ][\wЀ-ӿ]*)\s*=\s*(.*)$/.exec(x))) o.set.push([m[1], m[2]]);
+    });
+    return o;
+  });
+  box.textContent = '';
+  var wrap = el('div', 'fn-wrap'), code = el('div', 'fn-code'), right = el('div', 'fn-right');
+  var lines = {};
+  function block(cls, cap, arr, pre){
+    var b = el('div', 'fn-blk ' + cls); b.appendChild(el('div', 'fn-cap', cap));
+    arr.forEach(function(t, i){
+      var d = el('div', 'fn-ln'), tx = el('span', 'fn-tx'), nt = el('span', 'fn-nt');
+      tx.textContent = t; d.appendChild(tx); d.appendChild(nt); b.appendChild(d); lines[pre + (i + 1)] = d;
+    });
+    code.appendChild(b); return b;
+  }
+  var bDef = block('fn-def', 'опис функції', defL, 'd'), bMain = block('fn-main', 'основна програма', mainL, 'm');
+  var pMain = el('div', 'fn-pan'), memMain = el('div', 'fn-mem');
+  pMain.appendChild(el('div', 'fn-cap', 'памʼять програми')); pMain.appendChild(memMain);
+  var pRoom = el('div', 'fn-pan fn-room'), capRoom = el('div', 'fn-cap'), memRoom = el('div', 'fn-mem');
+  pRoom.appendChild(capRoom); pRoom.appendChild(memRoom);
+  var pOut = el('div', 'fn-pan fn-outp'), outBox = el('div', 'fn-print');
+  pOut.appendChild(el('div', 'fn-cap', 'вивід')); pOut.appendChild(outBox);
+  right.appendChild(pMain); right.appendChild(pRoom); right.appendChild(pOut);
+  wrap.appendChild(code); wrap.appendChild(right); box.appendChild(wrap);
+  var say = asay(box);
+  var marks = el('div', 'hmk');
+  marks.innerHTML = new Array(steps.length + 1).join('<i class="hide"></i>');
+  box.appendChild(marks);
+
+  function boxes(mem, order, vals, chg){
+    mem.textContent = '';
+    order.forEach(function(nm){
+      var b = el('div', 'fn-box' + (nm === chg ? ' chg' : '') + (vals[nm] === null ? ' fnv' : ''));
+      var n1 = el('span', 'fn-nm'), v = el('b', 'fn-v');
+      n1.textContent = nm; v.textContent = vals[nm] === null ? 'функція' : vals[nm];
+      b.appendChild(n1); b.appendChild(v); mem.appendChild(b);
+    });
+    if(!order.length) mem.appendChild(el('div', 'fn-empty', 'порожньо'));
+  }
+  function fly(from, to, text){
+    if(!from || !to) return;
+    var w = wrap.getBoundingClientRect(), k = w.width / (wrap.offsetWidth || 1) || 1;
+    var a = from.getBoundingClientRect(), b = to.getBoundingClientRect();
+    var c = el('span', 'fn-fly'); c.textContent = text; wrap.appendChild(c);
+    c.style.left = ((a.left - w.left) / k + 8) + 'px'; c.style.top = ((a.top - w.top) / k) + 'px';
+    var dx = (b.left - a.left) / k, dy = (b.top - a.top) / k;
+    void c.offsetWidth;
+    c.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
+    setTimeout(function(){ if(c.parentNode) c.parentNode.removeChild(c); }, 1100);
+  }
+
+  box.__at = -1;
+  box.__paint = function(){
+    var st = 0;
+    $$('i.hide', marks).forEach(function(x){ if(x.classList.contains('on')) st++; });
+    if(st === box.__at) return;
+    var prev = box.__at; box.__at = st;
+    var mo = [], mv = {}, ro = [], rv = {}, open = false, closed = null, callAt = null, notes = {}, outs = [];
+    var cur = null, chg = null, retd = false, auto = '', args = '';
+    for(var k = 0; k < st; k++){
+      var s = steps[k], inDef = s.at.charAt(0) === 'd';
+      chg = null; cur = s.at; closed = null;
+      if(!inDef && retd){ closed = ro.slice(); open = false; ro = []; rv = {}; retd = false; }
+      if(s.def){ if(mo.indexOf(name) < 0) mo.push(name); mv[name] = null; chg = name;
+        auto = 'def лише описує функцію ' + name + ': Python запамʼятовує її, а рядки всередині поки НЕ виконує.'; }
+      if(s.call){ open = true; ro = []; rv = {}; callAt = s.at; args = s.set.map(function(p){ return p[0] + ' = ' + p[1]; }).join(', ');
+        auto = 'Виклик ' + name + '(…): Python стрибає в опис функції, аргумент лягає в параметр: ' + args + '.'; }
+      s.set.forEach(function(p){
+        var o = (inDef || s.call) ? ro : mo, v = (inDef || s.call) ? rv : mv;
+        if(o.indexOf(p[0]) < 0) o.push(p[0]); v[p[0]] = p[1]; chg = p[0];
+      });
+      if(!s.call && !s.def && s.set.length){
+        var a1 = s.set.map(function(p){ return p[0] + ' = ' + p[1]; }).join(', ');
+        auto = inDef ? 'У кімнаті функції: ' + a1 + '.' : (closed ? 'Результат виклику записуємо: ' + a1 + '. Кімната функції закрилась — її змінні зникли.' : a1 + '.');
+      }
+      if(s.ret != null){ retd = true; if(callAt) notes[callAt] = '→ ' + s.ret;
+        auto = 'return ' + s.ret + ': функція закінчилась, значення ' + s.ret + ' повертається туди, звідки її викликали.'; }
+      if(s.out != null){ outs.push(s.out); notes[s.at] = (notes[s.at] ? notes[s.at] + '  ' : '') + '⇒ ' + s.out;
+        if(!s.set.length && s.ret == null) auto = 'Python друкує: ' + s.out + '.'; }
+      if(!s.def && !s.call && !s.set.length && s.ret == null && s.out == null) auto = inDef ? 'Виконується рядок функції.' : 'Виконується рядок програми.';
+      if(k === st - 1) auto = s.say || auto;
+    }
+    var inFn = open && cur && cur.charAt(0) === 'd';
+    Object.keys(lines).forEach(function(key){
+      var d = lines[key];
+      d.classList.toggle('now', key === cur);
+      d.classList.toggle('call', open && key === callAt && key !== cur);
+      d.lastChild.textContent = notes[key] || '';
+    });
+    bDef.classList.toggle('act', inFn);
+    bMain.classList.toggle('wait', inFn);
+    boxes(memMain, mo, mv, inFn ? null : chg);
+    if(open){ pRoom.className = 'fn-pan fn-room'; capRoom.textContent = 'кімната функції ' + name; boxes(memRoom, ro, rv, chg); }
+    else if(closed){ pRoom.className = 'fn-pan fn-room gone'; capRoom.textContent = 'кімната ' + name + ' закрилась'; memRoom.textContent = '';
+      memRoom.appendChild(el('div', 'fn-empty', (closed.length ? closed.join(', ') + ' — зникли' : 'порожньо'))); }
+    else { pRoom.className = 'fn-pan fn-room off'; capRoom.textContent = 'кімната функції ' + name; memRoom.textContent = '';
+      memRoom.appendChild(el('div', 'fn-empty', 'зачинена — функцію ще не викликали')); }
+    outBox.textContent = outs.join('\n');
+    say.textContent = st === 0 ? 'Прогноз: який рядок Python виконає першим? Потім пробіл.' : auto;
+    fit();
+    if(st === prev + 1 && st > 0){
+      var s1 = steps[st - 1];
+      if(s1.call) fly(lines[s1.at], memRoom.firstChild, s1.set.length ? s1.set[0][1] : '…');
+      else if(s1.ret != null) fly(lines[s1.at], lines[callAt], s1.ret);
+    }
   };
   box.__paint();
 });
