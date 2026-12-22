@@ -3343,6 +3343,11 @@ h1{font-weight:700} h2{font-weight:650}
 .wire .wi-v{font:italic 700 17px "Charter",Georgia,serif;fill:var(--ink);transition:opacity .3s}
 .wire .wi-br{fill:none;stroke:var(--marker);stroke-width:2}
 .wire .wi-p{font:800 16px "JetBrains Mono",monospace;fill:var(--marker);text-anchor:middle}
+.wire .wi-hb{fill:none;stroke:var(--pen);stroke-width:2}
+.wire .wi-ht{font:800 16px "JetBrains Mono",monospace;fill:var(--pen);text-anchor:middle}
+.wire .wi-x{stroke:var(--marker);stroke-width:11;stroke-linecap:butt;opacity:.85}
+.wire .wi-hk{stroke:var(--ink);stroke-width:3}
+.wire .wi-s{transition:opacity .4s}
 @media (max-width:700px){.wire{grid-template-columns:minmax(0,1fr);grid-template-areas:"g" "f" "s"}}
 
 

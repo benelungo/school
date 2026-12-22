@@ -11731,12 +11731,20 @@ $$('.hyp').forEach(function(box){
      → однакові кольори зʼїжджаються: P = 2a + 2b = 2(a + b);
      data-sq — з того самого дроту квадрат: дріт ділиться на 4 рівні частини (P : 4),
      згинається — P = 4a.
+     data-find — навпаки, шукаємо сторону (5-З мат. 85): b = «?» → дріт розгинається →
+       дужка над половиною дроту «P : 2 = a + b» (друга половина блякне) → b = P : 2 − a.
+     data-find="diff" data-d="3" — «одна сторона на 3 більша» (a = b + 3): обидві «?» →
+       половина дроту → від неї відрізаємо зайві 3 (червоне) → решта — дві однакові частини,
+       (P : 2 − 3) : 2 = b → a = b + 3.
    ───────────────────────────────────────────────────────────────────── */
 $$('.wire').forEach(function(box){
   var A = hyNum(box.dataset.a || '6'), B = hyNum(box.dataset.b || '4'), U = box.dataset.unit || 'см';
   if(!(A > 0)) A = 6; if(!(B > 0)) B = 4;
   var P = 2*(A + B), SQ = box.hasAttribute('data-sq'), SS = P/4;
-  var W = 440, X0 = 20, Y0 = 46;
+  var FIND = box.hasAttribute('data-find') ? (box.dataset.find === 'diff' ? 'diff' : 'b') : '', DD = hyNum(box.dataset.d || '0');
+  if(FIND === 'diff'){ if(!(DD > 0)) DD = A - B; A = B + DD; P = 2*(A + B); SQ = false; }
+  if(FIND) SQ = false;
+  var W = 440, X0 = 20, Y0 = FIND ? 74 : 46;
   var sc = Math.min((W - 2*X0)/P, 150/Math.max(B, SQ ? SS : 0, 1), 150/Math.max(A, 1)*3);
   var N = function(v){ return anum(Math.round(v*1000)/1000); };
   box.textContent = '';
@@ -11747,6 +11755,7 @@ $$('.wire').forEach(function(box){
   var lab = [0, 1, 2, 3].map(function(){ return s.__n('text', {'class':'wi-l'}); });
   var vl = ['A', 'B', 'C', 'D'].map(function(t){ var e = s.__n('text', {'class':'wi-v'}); e.textContent = t; return e; });
   var br = s.__n('path', {'class':'wi-br'}), brt = s.__n('text', {'class':'wi-p'});
+  var hx = s.__n('path', {'class':'wi-x'}), hb = s.__n('path', {'class':'wi-hb'}), ht = s.__n('text', {'class':'wi-ht'}), hk = s.__n('path', {'class':'wi-hk'});
   var fx = el('div', 'wi-f'); box.appendChild(fx);
   var LEN = [A, B, A, B], NM = ['a', 'b', 'a', 'b'];
   var F = [
@@ -11759,6 +11768,28 @@ $$('.wire').forEach(function(box){
   if(SQ){
     F.push({say:'З того самого дроту — квадрат: ділимо дріт на 4 рівні частини.', f:N(P) + ' : 4 = ' + N(SS) + ' ' + U});
     F.push({say:'Згинаємо. У квадрата всі сторони рівні, тому P = 4a.', f:'<i>P</i> = <i>a</i> + <i>a</i> + <i>a</i> + <i>a</i> = 4<i>a</i> = 4 · ' + N(SS) + ' = ' + N(P) + ' ' + U});
+  }
+  var H = P/2, REV = 99;
+  if(FIND === 'b'){
+    REV = 4;
+    F = [
+      {say:'Прямокутник ABCD з дроту. Відомо: P = ' + N(P) + ' ' + U + ', a = ' + N(A) + ' ' + U + '. Друга сторона b — невідома.', f:'<i>P</i> = ' + N(P) + ' ' + U + ', <i>a</i> = ' + N(A) + ' ' + U + ', <i>b</i> = ?'},
+      {say:'Протилежні сторони рівні: дві сторони a і дві сторони b.', f:'AB = DC = <i>a</i>, &nbsp;BC = AD = <i>b</i>'},
+      {say:'Розгинаємо дріт: уся його довжина — периметр, a + b + a + b.', f:'<i>P</i> = <i>a</i> + <i>b</i> + <i>a</i> + <i>b</i> = ' + N(P) + ' ' + U},
+      {say:'Половина дроту — це одна сторона a і одна сторона b. Ділимо периметр навпіл.', f:'<i>a</i> + <i>b</i> = <i>P</i> : 2 = ' + N(P) + ' : 2 = ' + N(H) + ' ' + U},
+      {say:'З половини забираємо відому сторону a — лишається b.', f:'<i>b</i> = ' + N(H) + ' − ' + N(A) + ' = ' + N(B) + ' ' + U}
+    ];
+  } else if(FIND === 'diff'){
+    REV = 6;
+    F = [
+      {say:'Прямокутник з дроту, P = ' + N(P) + ' ' + U + '. Обидві сторони невідомі, але одна на ' + N(DD) + ' ' + U + ' більша за іншу.', f:'<i>P</i> = ' + N(P) + ' ' + U + ', одна сторона на ' + N(DD) + ' ' + U + ' більша'},
+      {say:'Протилежні сторони рівні: дві довші й дві коротші.', f:'довша = коротша + ' + N(DD)},
+      {say:'Розгинаємо дріт: уся його довжина — периметр.', f:'<i>P</i> = ' + N(P) + ' ' + U},
+      {say:'Половина дроту — одна довша й одна коротша сторона.', f:'довша + коротша = ' + N(P) + ' : 2 = ' + N(H) + ' ' + U},
+      {say:'Довша має зайві ' + N(DD) + ' ' + U + '. Відрізаємо їх — що лишилось?', f:N(H) + ' − ' + N(DD) + ' = ' + N(H - DD) + ' ' + U},
+      {say:'Лишились дві ОДНАКОВІ частини — дві коротші сторони. Ділимо навпіл.', f:'коротша: ' + N(H - DD) + ' : 2 = ' + N(B) + ' ' + U},
+      {say:'Довша — на ' + N(DD) + ' більша. Перевірка: 2 · (' + N(A) + ' + ' + N(B) + ') = ' + N(P) + '.', f:'довша: ' + N(B) + ' + ' + N(DD) + ' = ' + N(A) + ' ' + U}
+    ];
   }
   function lerp(p, q, t){ return p + (q - p)*t; }
   function sm(t){ return t*t*(3 - 2*t); }
@@ -11799,7 +11830,7 @@ $$('.wire').forEach(function(box){
     return {seg:out, rect:false, sq:false};
   }
   function draw(st, g){
-    var G = geom(st, g);
+    var G = FIND ? geom(Math.min(st, 3), st > 3 ? 1 : g) : geom(st, g);
     G.seg.forEach(function(q, i){
       var e = segs[i];
       e.setAttribute('x1', q.x1.toFixed(1)); e.setAttribute('y1', q.y1.toFixed(1));
@@ -11811,6 +11842,10 @@ $$('.wire').forEach(function(box){
       t.setAttribute('x', ((q.x1 + q.x2)/2 + nx*16).toFixed(1)); t.setAttribute('y', ((q.y1 + q.y2)/2 + ny*16 + 5).toFixed(1));
       var len = Math.round(d/sc*100)/100;
       t.textContent = st >= 5 ? N(st === 5 && g < 1 ? Math.round(len) : SS) : (st >= 1 ? NM[i] + ' = ' : '') + N(LEN[i]);
+      if(FIND === 'b' && i % 2 === 1 && st < REV) t.textContent = 'b = ?';
+      if(FIND === 'b' && i % 2 === 0) t.textContent = 'a = ' + N(A);
+      if(FIND === 'diff') t.textContent = st >= REV ? N(LEN[i]) : (i % 2 ? '?' : '? + ' + N(DD));
+      e.style.opacity = t.style.opacity = FIND && st >= 3 && i >= 2 ? .22 : 1;
       t.setAttribute('class', 'wi-l ' + (q.c === 'wi-0' ? '' : q.c));
       vl[i].style.opacity = G.rect ? 1 : 0;
     });
@@ -11830,7 +11865,15 @@ $$('.wire').forEach(function(box){
     if(k){ var pth = D.createElementNS('http://www.w3.org/2000/svg', 'path'); pth.setAttribute('d', k); crn.appendChild(pth); }
     var line = st >= 3 && st <= 5 || (st === 2 && g >= 1);
     br.setAttribute('d', line ? 'M' + X0 + ' ' + (Y0 + 40) + ' v8 H' + (X0 + P*sc) + ' v-8' : '');
+    if(FIND) line = st >= 3 || (st === 2 && g >= 1);
     brt.textContent = line ? 'P = ' + N(P) + ' ' + U : '';
+    var yh = Y0 - 34, xh = X0 + H*sc;
+    hb.setAttribute('d', FIND && st >= 3 ? 'M' + X0 + ' ' + (yh + 6) + ' v-8 H' + xh.toFixed(1) + ' v8' : '');
+    ht.textContent = FIND && st >= 3 ? 'P : 2 = ' + N(H) + ' ' + U : '';
+    trAt(ht, [(X0 + xh)/2, yh - 8], 0, 0);
+    hx.setAttribute('d', FIND === 'diff' && st >= 4 ? 'M' + X0 + ' ' + Y0 + ' H' + (X0 + DD*sc).toFixed(1) : '');
+    var xm = X0 + (DD + B)*sc;
+    hk.setAttribute('d', FIND === 'diff' && st >= 5 ? 'M' + xm.toFixed(1) + ' ' + (Y0 - 12) + ' V' + (Y0 + 12) : '');
     trAt(brt, [X0 + P*sc/2, Y0 + 70], 0, 0);
   }
   var marks = el('div', 'hmk');
